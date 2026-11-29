@@ -1,0 +1,557 @@
+{
+  "note": "Synthetic corpus. Values are defined in mmrag/samples.py.",
+  "files": [
+    "norvane_annual_report_2025.pdf",
+    "hx_series_pump_manual.pdf"
+  ],
+  "tables": [
+    {
+      "doc": "norvane_annual_report_2025.pdf",
+      "page": 2,
+      "caption": "Table 1: Consolidated income statement (USD millions)",
+      "style": "ruled",
+      "header": [
+        "Line item",
+        "FY2023",
+        "FY2024",
+        "FY2025"
+      ],
+      "rows": [
+        [
+          "Revenue",
+          "1,186",
+          "1,297",
+          "1,412"
+        ],
+        [
+          "Cost of sales",
+          "742",
+          "801",
+          "858"
+        ],
+        [
+          "Gross profit",
+          "444",
+          "496",
+          "554"
+        ],
+        [
+          "Operating expenses",
+          "281",
+          "305",
+          "331"
+        ],
+        [
+          "Operating income",
+          "163",
+          "191",
+          "223"
+        ],
+        [
+          "Net income",
+          "118",
+          "139",
+          "164"
+        ]
+      ]
+    },
+    {
+      "doc": "norvane_annual_report_2025.pdf",
+      "page": 3,
+      "caption": "Table 2: FY2025 revenue by segment and region (USD millions)",
+      "style": "ruled",
+      "header": [
+        "Segment",
+        "Americas",
+        "EMEA",
+        "Asia-Pacific",
+        "Total"
+      ],
+      "rows": [
+        [
+          "Industrial Automation",
+          "212",
+          "248",
+          "131",
+          "591"
+        ],
+        [
+          "Energy Systems",
+          "96",
+          "141",
+          "178",
+          "415"
+        ],
+        [
+          "Mobility Components",
+          "118",
+          "74",
+          "62",
+          "254"
+        ],
+        [
+          "Services",
+          "61",
+          "55",
+          "36",
+          "152"
+        ],
+        [
+          "Total",
+          "487",
+          "518",
+          "407",
+          "1,412"
+        ]
+      ]
+    },
+    {
+      "doc": "norvane_annual_report_2025.pdf",
+      "page": 5,
+      "caption": "Table 3: Five-year summary",
+      "style": "borderless",
+      "header": [
+        "Year",
+        "Revenue (USD m)",
+        "Net income (USD m)",
+        "EPS (USD)",
+        "Dividend per share (USD)",
+        "Employees"
+      ],
+      "rows": [
+        [
+          "2021",
+          "1,038",
+          "92",
+          "1.84",
+          "0.60",
+          "5,420"
+        ],
+        [
+          "2022",
+          "1,104",
+          "104",
+          "2.08",
+          "0.68",
+          "5,710"
+        ],
+        [
+          "2023",
+          "1,186",
+          "118",
+          "2.36",
+          "0.76",
+          "6,050"
+        ],
+        [
+          "2024",
+          "1,297",
+          "139",
+          "2.78",
+          "0.88",
+          "6,480"
+        ],
+        [
+          "2025",
+          "1,412",
+          "164",
+          "3.28",
+          "1.04",
+          "6,930"
+        ]
+      ]
+    },
+    {
+      "doc": "norvane_annual_report_2025.pdf",
+      "page": 6,
+      "caption": "Table 4: Capital expenditure by category, FY2025 (USD millions)",
+      "style": "scanned",
+      "header": [
+        "Category",
+        "FY2025"
+      ],
+      "rows": [
+        [
+          "Machinery & equipment",
+          "84.5"
+        ],
+        [
+          "Buildings & facilities",
+          "37.2"
+        ],
+        [
+          "IT & software",
+          "21.8"
+        ],
+        [
+          "Vehicles",
+          "6.4"
+        ],
+        [
+          "Other",
+          "3.1"
+        ],
+        [
+          "Total",
+          "153.0"
+        ]
+      ]
+    },
+    {
+      "doc": "hx_series_pump_manual.pdf",
+      "page": 1,
+      "caption": "Table 1: Technical specifications",
+      "style": "ruled",
+      "header": [
+        "Parameter",
+        "HX-200",
+        "HX-250",
+        "HX-300"
+      ],
+      "rows": [
+        [
+          "Rated flow (m3/h)",
+          "45",
+          "68",
+          "95"
+        ],
+        [
+          "Max pressure (bar)",
+          "8.5",
+          "10.0",
+          "12.5"
+        ],
+        [
+          "Motor power (kW)",
+          "5.5",
+          "7.5",
+          "11.0"
+        ],
+        [
+          "Weight (kg)",
+          "86",
+          "104",
+          "137"
+        ],
+        [
+          "Noise level (dB(A))",
+          "68",
+          "71",
+          "74"
+        ],
+        [
+          "Inlet diameter (mm)",
+          "65",
+          "80",
+          "100"
+        ]
+      ]
+    },
+    {
+      "doc": "hx_series_pump_manual.pdf",
+      "page": 2,
+      "caption": "Table 2: Fastener torque settings",
+      "style": "ruled",
+      "header": [
+        "Fastener",
+        "Thread",
+        "Torque (Nm)",
+        "Tightening sequence"
+      ],
+      "rows": [
+        [
+          "Casing bolts",
+          "M12",
+          "78",
+          "Cross pattern"
+        ],
+        [
+          "Impeller lock nut",
+          "M20",
+          "185",
+          "Single pass"
+        ],
+        [
+          "Bearing housing bolts",
+          "M10",
+          "46",
+          "Cross pattern"
+        ],
+        [
+          "Seal gland nuts",
+          "M8",
+          "22",
+          "Alternate, 2 passes"
+        ],
+        [
+          "Motor mounting bolts",
+          "M16",
+          "160",
+          "Diagonal"
+        ],
+        [
+          "Coupling guard screws",
+          "M6",
+          "9",
+          "Any"
+        ],
+        [
+          "Drain plug",
+          "G 1/2",
+          "35",
+          "Single pass"
+        ],
+        [
+          "Vent plug",
+          "G 1/4",
+          "18",
+          "Single pass"
+        ],
+        [
+          "Suction flange bolts",
+          "M16",
+          "145",
+          "Cross pattern"
+        ],
+        [
+          "Discharge flange bolts",
+          "M16",
+          "150",
+          "Cross pattern"
+        ],
+        [
+          "Baseplate anchor bolts",
+          "M20",
+          "210",
+          "Diagonal"
+        ],
+        [
+          "Coupling hub set screws",
+          "M8",
+          "20",
+          "Single pass"
+        ],
+        [
+          "Bearing cover screws",
+          "M6",
+          "10",
+          "Cross pattern"
+        ],
+        [
+          "Wear ring retaining screws",
+          "M5",
+          "6",
+          "Alternate"
+        ],
+        [
+          "Terminal box cover screws",
+          "M5",
+          "4",
+          "Any"
+        ],
+        [
+          "Fan cover screws",
+          "M5",
+          "5",
+          "Any"
+        ],
+        [
+          "Lifting eye bolt",
+          "M12",
+          "60",
+          "Single pass"
+        ],
+        [
+          "Stuffing box bolts",
+          "M10",
+          "44",
+          "Alternate, 2 passes"
+        ],
+        [
+          "Shaft sleeve lock nut",
+          "M24",
+          "120",
+          "Single pass"
+        ],
+        [
+          "Oil sight glass",
+          "G 3/4",
+          "25",
+          "Single pass"
+        ],
+        [
+          "Oil filler cap",
+          "G 1/2",
+          "12",
+          "Hand tight plus quarter turn"
+        ],
+        [
+          "Pressure gauge fitting",
+          "G 1/4",
+          "16",
+          "Single pass"
+        ],
+        [
+          "Motor terminal nuts",
+          "M6",
+          "7",
+          "Single pass"
+        ],
+        [
+          "Earth stud nut",
+          "M8",
+          "14",
+          "Single pass"
+        ],
+        [
+          "Back plate bolts",
+          "M12",
+          "82",
+          "Cross pattern"
+        ],
+        [
+          "Diffuser retaining bolts",
+          "M8",
+          "24",
+          "Cross pattern"
+        ],
+        [
+          "Foot bracket bolts",
+          "M12",
+          "80",
+          "Diagonal"
+        ],
+        [
+          "Sensor port plug",
+          "M10x1",
+          "15",
+          "Single pass"
+        ]
+      ]
+    },
+    {
+      "doc": "hx_series_pump_manual.pdf",
+      "page": 3,
+      "caption": "Table 3: Maintenance intervals",
+      "style": "borderless",
+      "header": [
+        "Task",
+        "Interval (operating hours)",
+        "Duration (min)"
+      ],
+      "rows": [
+        [
+          "Check oil level",
+          "250",
+          "5"
+        ],
+        [
+          "Clean inlet strainer",
+          "500",
+          "15"
+        ],
+        [
+          "Inspect coupling alignment",
+          "1,000",
+          "20"
+        ],
+        [
+          "Replace oil",
+          "2,000",
+          "30"
+        ],
+        [
+          "Replace mechanical seal",
+          "8,000",
+          "90"
+        ],
+        [
+          "Replace bearings",
+          "16,000",
+          "150"
+        ]
+      ]
+    },
+    {
+      "doc": "hx_series_pump_manual.pdf",
+      "page": 4,
+      "caption": "Table 4: Controller error codes",
+      "style": "ruled",
+      "header": [
+        "Code",
+        "Meaning",
+        "Action"
+      ],
+      "rows": [
+        [
+          "E01",
+          "Dry run detected",
+          "Stop pump, prime the casing"
+        ],
+        [
+          "E03",
+          "Phase loss",
+          "Check supply and fuses"
+        ],
+        [
+          "E05",
+          "Bearing vibration high",
+          "Inspect bearings and alignment"
+        ],
+        [
+          "E07",
+          "Motor overtemperature",
+          "Let motor cool, clean fan cover"
+        ],
+        [
+          "E09",
+          "Seal leakage sensor wet",
+          "Replace mechanical seal"
+        ],
+        [
+          "E12",
+          "Discharge pressure low",
+          "Check impeller wear and valves"
+        ]
+      ]
+    }
+  ],
+  "charts": {
+    "quarterly_revenue": {
+      "Q1": 318,
+      "Q2": 342,
+      "Q3": 365,
+      "Q4": 387
+    },
+    "headcount_share_percent": {
+      "Engineering": 38,
+      "Manufacturing": 31,
+      "Sales & Marketing": 14,
+      "Services": 11,
+      "Corporate": 6
+    },
+    "operating_margin_percent": {
+      "2019": 11.2,
+      "2020": 9.8,
+      "2021": 12.1,
+      "2022": 13.0,
+      "2023": 13.7,
+      "2024": 14.7,
+      "2025": 15.8
+    },
+    "pump_curves_head_m": {
+      "HX-200": {
+        "shutoff": 30.0,
+        "k": 0.0075
+      },
+      "HX-250": {
+        "shutoff": 38.0,
+        "k": 0.005
+      },
+      "HX-300": {
+        "shutoff": 46.0,
+        "k": 0.0035
+      }
+    }
+  }
+}

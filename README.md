@@ -1,0 +1,171 @@
+# Multimodal RAG for tables and images
+
+A RAG system for PDFs whose answers live in tables, charts and images (annual reports,
+manuals). It answers questions that depend on a number inside a table or a figure and shows
+the page, table or figure it used.
+
+Plain RAG flattens each page to a text blob and cuts it into fixed-size chunks. A table
+becomes a stream of numbers with no row or column, a chart becomes nothing at all, and a
+scanned page is invisible. This project keeps the structure instead.
+
+## How it works
+
+```
+PDF page ──► parse ──► text passages ─────────────────────────────► embed ─┐
+                  ├──► tables (whole, Markdown + CSV) ─► summary ─► embed ─┤
+                  ├──► figures (PNG crop) ─► vision description ─► embed ─┤   Chroma
+                  └──► scanned page ─► OCR ─► tables / text ──────► embed ─┘
+                                                                           │
+question ─► retrieve (dense + lexical) ─► load the ORIGINAL table / image ─┘
+         ─► vision model answers from originals ─► answer + sources shown on the page
+```
+
+1. **Parse into text, tables and images** (`parse.py`, PyMuPDF). Ruled tables come from
+   `find_tables`. Figures are raster images plus clusters of vector drawings, so charts
+   drawn as paths are found too. Borderless tables are rebuilt from word positions
+   (`layout.py`). Text that sits inside a table or figure is not repeated as a passage.
+2. **Tables stay whole** (`tables.py`). One table is one retrieval unit, stored as Markdown
+   and CSV. A table too large for one passage is split only between rows, with the header
+   repeated on every part.
+3. **A vision model describes each chart and image** (`describe.py`, Claude).
+4. **What is embedded is short text; what it links to is the original** (`store.py`). Table
+   summaries (caption, column names, row labels), figure descriptions and passages go into
+   Chroma. Each vector carries the id of the original CSV or PNG kept beside the index.
+5. **At question time the original goes to the model** (`answer.py`): the whole table as
+   Markdown, the figure as an image. Retrieval fuses dense similarity with a lexical ranking,
+   because cell questions are made of exact labels such as `HX-250` or `FY2024`.
+6. **Sources are shown** (`app.py`): the original table or figure, next to the page render
+   with the source outlined.
+7. **Scanned pages go through OCR** (`ocr.py`): local RapidOCR, or Claude vision
+   transcription. The same layout code rebuilds their tables.
+
+## Quick start
+
+```powershell
+uv venv --python 3.13
+uv pip install -e ".[llm,ocr,dev]"
+.venv\Scripts\mmrag make-samples          # writes two synthetic PDFs to data\samples
+.venv\Scripts\mmrag ingest data\samples\norvane_annual_report_2025.pdf data\samples\hx_series_pump_manual.pdf
+.venv\Scripts\mmrag ask "What torque should the impeller lock nut be tightened to?"
+.venv\Scripts\streamlit run app.py
+```
+
+Run the evaluation and the tests:
+
+```powershell
+.venv\Scripts\mmrag eval                  # 20 questions, multimodal vs text-only baseline
+.venv\Scripts\python -m pytest
+```
+
+### With and without a vision model
+
+Set `ANTHROPIC_API_KEY` to use Claude (`claude-opus-5-5` by default; change it with
+`MMRAG_MODEL`). Figure descriptions, answers and optionally scanned-page transcription then
+go through the model, and costs are tracked from the API's token counts. Refusal fallbacks
+are enabled by default (`MMRAG_FALLBACKS=off` disables them). See `.env.example`.
+
+Without credentials everything still runs, offline and for free, with honest limits:
+
+| | With Claude | Offline |
+| --- | --- | --- |
+| Figure descriptions | written from the image | caption + text printed on the figure |
+| Reading a value off a chart | yes | **no** |
+| Table questions | model reads the whole table | cell lookup by row and column label |
+| Scanned pages | RapidOCR or vision transcription | RapidOCR |
+
+## Evaluation
+
+`mmrag eval` builds the corpus, ingests it, and asks 20 questions twice: once through the
+multimodal pipeline and once through a plain text-only baseline (per-page text blob, 900
+character chunks, no OCR). Gold answers are computed from the same constants that generate
+the PDFs (`samples.py`, `questions.py`), so they cannot drift from the documents.
+
+The corpus is synthetic and says so on every page: an annual report for a fictional company
+and a pump service manual, covering ruled tables, borderless tables, a 28-row table, raster
+charts with no data labels, a vector chart, a pie chart with printed labels, and a scanned
+page.
+
+Metrics: table question accuracy, number exact match, source correctness, parse time and
+cost per page, plus retrieval hit rate and whether the gold number is present in the
+evidence handed to the answerer.
+
+### Results so far: offline run only
+
+This run used **no vision model** (no API key was available), the hashing embedder (the
+MiniLM download timed out) and RapidOCR. Full output: `eval_results/report-offline.md`.
+
+| Metric | Multimodal | Text-only baseline |
+| --- | --- | --- |
+| Table question accuracy | 11/14 (79%) | 2/14 (14%) |
+| Number exact match | 11/15 (73%) | 3/15 (20%) |
+| Source correctness | 17/20 (85%) | 17/20 (85%) |
+| Right page retrieved | 20/20 | 18/20 |
+| Gold number present in evidence | 16/18 | 13/18 |
+| Chart questions | 0/5 | 0/5 |
+| Scanned-page questions | 2/2 | 0/2 |
+| Table extraction fidelity (cells identical to source) | 294/294 | not applicable |
+
+How to read this:
+
+- **The accuracy gap is inflated by the offline answerer.** The multimodal side does a cell
+  lookup in a real table; the baseline side can only pick the number nearest the question's
+  words in flattened text. A language model would recover many baseline answers. The
+  model-independent rows are "right page retrieved", "gold number present in evidence" and
+  the scanned-page row, where the baseline never sees the page at all.
+- **Chart questions are 0/5 on both sides** because nothing read the images. That is the
+  part a vision model is for, and it is not measured yet.
+- **Cost per page is $0 here** because no model was called. It is not a measurement.
+- The three multimodal table misses are questions the lookup heuristic cannot do: a
+  comparison across a row, a subtraction of two cells, and "earnings per share" against a
+  column headed "EPS".
+- Parse time was about 1 s/page for the manual and 4 to 6 s/page for the report across runs
+  on a heavily loaded machine; almost all of the report's time is OCR of its one scanned page.
+
+To get the real numbers, set `ANTHROPIC_API_KEY`, delete `.mmrag`, and run `mmrag eval`
+again. It writes `eval_results/report-<model>.md` beside the offline report. Expect roughly
+45 model calls (4 figure descriptions, 40 answers).
+
+### Checking numbers by hand
+
+`eval_results/hand-check-*.md` is a worksheet: each question, the system's answer, the cited
+source and the original table reproduced below it, with a box to tick once you have compared
+it with the PDF. The automated counterpart is the table-fidelity check above, which compares
+every parsed cell with the cell that was drawn.
+
+## Layout
+
+```
+app.py                 Streamlit app (Ask, Library, Evaluation)
+src/mmrag/parse.py     page -> text / tables / figures; scanned-page handling
+src/mmrag/layout.py    rows and columns from positioned text (borderless and OCR tables)
+src/mmrag/tables.py    cleaning, Markdown/CSV, row-safe splitting, summaries
+src/mmrag/ocr.py       RapidOCR and Claude transcription back ends
+src/mmrag/describe.py  figure descriptions (Claude, or offline fallback)
+src/mmrag/embed.py     MiniLM or hashing embedder
+src/mmrag/store.py     Chroma index + originals on disk + hybrid search
+src/mmrag/answer.py    Claude answerer (tables as Markdown, figures as images), offline answerer
+src/mmrag/pipeline.py  ingest / ask, and the text-only baseline
+src/mmrag/samples.py   synthetic corpus with known ground truth
+src/mmrag/questions.py the 20 questions
+src/mmrag/evaluate.py  scoring, report, hand-check worksheet
+tests/                 46 tests, all offline
+```
+
+## Known limits
+
+- Everything has been verified only on the synthetic corpus, which was written alongside the
+  parser. The 294/294 table fidelity is an upper bound, not a result on real-world PDFs.
+- The Claude path (descriptions, answers, vision OCR) is covered by tests against a stand-in
+  client and by a check of the SDK's request signature, but has not been run against the API.
+- RapidOCR read every number on the scanned page correctly but dropped spaces between some
+  words ("Machinery&equipment"). The table-fidelity check ignores spacing and punctuation,
+  so it does not show this.
+- Tables that continue across pages are indexed as one table per page.
+- Borderless-table detection relies on consistent column gaps; merged cells and multi-line
+  cells can shift a column.
+- Figure detection is geometric. A decorative vector graphic larger than 80 x 60 pt is
+  treated as a figure and described.
+- The offline embedder matches vocabulary, not meaning. With MiniLM unavailable the index is
+  built with it and keeps using it; delete `.mmrag` to rebuild with MiniLM.
+- Prices in `llm.py` are list prices as of 2026-11-03 and need checking before you quote a
+  cost.
