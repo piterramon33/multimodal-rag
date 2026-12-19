@@ -91,14 +91,16 @@ evidence handed to the answerer.
 
 ### Results so far: offline run only
 
-This run used **no vision model** (no API key was available), the hashing embedder (the
-MiniLM download timed out) and RapidOCR. Full output: `eval_results/report-offline.md`.
+These runs used **no vision model** (no API key was available) and RapidOCR for the scanned
+page. They were run twice, with the MiniLM embedder and with the model-free hashing
+embedder. Full output: `eval_results/report-offline-all-minilm-l6-v2.md` and
+`eval_results/report-offline-hashing-512.md`. The table shows the MiniLM run.
 
 | Metric | Multimodal | Text-only baseline |
 | --- | --- | --- |
 | Table question accuracy | 11/14 (79%) | 2/14 (14%) |
 | Number exact match | 11/15 (73%) | 3/15 (20%) |
-| Source correctness | 17/20 (85%) | 17/20 (85%) |
+| Source correctness | 17/20 (85%) | 16/20 (80%) |
 | Right page retrieved | 20/20 | 18/20 |
 | Gold number present in evidence | 16/18 | 13/18 |
 | Chart questions | 0/5 | 0/5 |
@@ -118,11 +120,16 @@ How to read this:
 - The three multimodal table misses are questions the lookup heuristic cannot do: a
   comparison across a row, a subtraction of two cells, and "earnings per share" against a
   column headed "EPS".
-- Parse time was about 1 s/page for the manual and 4 to 6 s/page for the report across runs
-  on a heavily loaded machine; almost all of the report's time is OCR of its one scanned page.
+- **The embedder barely matters here.** MiniLM and the hashing embedder gave identical
+  results except one baseline source (17/20 with hashing, 16/20 with MiniLM). Retrieval fuses
+  the dense ranking with a lexical one, and on a two-document corpus whose questions name
+  exact labels, the lexical side decides most rankings. A larger corpus would test this.
+- Parse time ranged from about 1 to 5 s/page for the manual and 4 to 14 s/page for the
+  report across runs, on a machine shared with several other heavy jobs; almost all of the
+  report's time is OCR of its one scanned page.
 
 To get the real numbers, set `ANTHROPIC_API_KEY`, delete `.mmrag`, and run `mmrag eval`
-again. It writes `eval_results/report-<model>.md` beside the offline report. Expect roughly
+again. It writes `eval_results/report-<model>-<embedder>.md` beside the offline reports. Expect roughly
 45 model calls (4 figure descriptions, 40 answers).
 
 ### Checking numbers by hand
@@ -148,7 +155,7 @@ src/mmrag/pipeline.py  ingest / ask, and the text-only baseline
 src/mmrag/samples.py   synthetic corpus with known ground truth
 src/mmrag/questions.py the 20 questions
 src/mmrag/evaluate.py  scoring, report, hand-check worksheet
-tests/                 46 tests, all offline
+tests/                 49 tests, all offline
 ```
 
 ## Known limits
@@ -165,7 +172,10 @@ tests/                 46 tests, all offline
   cells can shift a column.
 - Figure detection is geometric. A decorative vector graphic larger than 80 x 60 pt is
   treated as a figure and described.
-- The offline embedder matches vocabulary, not meaning. With MiniLM unavailable the index is
-  built with it and keeps using it; delete `.mmrag` to rebuild with MiniLM.
+- The hashing embedder matches vocabulary, not meaning. In `auto` mode it is used only when
+  MiniLM cannot be loaded, and an index keeps the embedder it was built with; delete
+  `.mmrag` to rebuild with MiniLM.
+- `tokenizers` is pinned below 1.0: chromadb 1.5 calls a method that tokenizers 1.0 removed,
+  so MiniLM fails to load with it.
 - Prices in `llm.py` are list prices as of 2026-11-03 and need checking before you quote a
   cost.

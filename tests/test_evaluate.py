@@ -1,5 +1,5 @@
 from mmrag import samples
-from mmrag.evaluate import score
+from mmrag.evaluate import MODES, save, score, summarize
 from mmrag.models import FIGURE, TABLE, Answer, Element, Hit
 from mmrag.questions import QUESTIONS, Question
 
@@ -49,3 +49,12 @@ def test_phrase_answers_accept_aliases():
 def test_citing_the_wrong_page_fails_source_correctness_even_with_the_right_number():
     result = score(_question("T02"), _answer("496", 5))
     assert result["correct"] and not result["source_ok"]
+
+
+def test_runs_with_different_embedders_do_not_overwrite_each_other(tmp_path):
+    results = {"answerer": "offline (table lookup, no model)", "describer": "x", "ocr": "x", "top_k": 6, "documents": {},
+               "modes": {mode: {"summary": summarize([]), "questions": []} for mode in MODES}}
+    for embedder in ("hashing-512", "all-MiniLM-L6-v2"):
+        save({**results, "embedder": embedder}, None, tmp_path)
+    assert {p.name for p in tmp_path.glob("report-*.md")} == {
+        "report-offline-hashing-512.md", "report-offline-all-minilm-l6-v2.md"}

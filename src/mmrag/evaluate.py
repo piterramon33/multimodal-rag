@@ -308,7 +308,12 @@ def render_hand_check(results: dict[str, Any], pipeline: Pipeline) -> str:
 def save(results: dict[str, Any], pipeline: Pipeline, out_dir: str | Path) -> dict[str, Path]:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    tag = "offline" if results["answerer"].startswith("offline") else re.sub(r"[^a-z0-9]+", "-", results["answerer"].lower())
+    def slug(text: str) -> str:
+        return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+    answerer = "offline" if results["answerer"].startswith("offline") else slug(results["answerer"])
+    # The embedder is part of the name so runs with different embedders do not overwrite each other.
+    tag = f"{answerer}-{slug(results['embedder'])}"
     paths = {
         "results": out / f"results-{tag}.json",
         "report": out / f"report-{tag}.md",
