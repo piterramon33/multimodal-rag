@@ -92,7 +92,7 @@ def cmd_stats(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="mmrag", description=__doc__)
     parser.add_argument("--index", default=os.environ.get("MMRAG_INDEX", ".mmrag"), help="index directory")
-    parser.add_argument("--llm", choices=["auto", "claude", "offline"], help="vision/answer model")
+    parser.add_argument("--llm", choices=["auto", "claude", "gemini", "offline"], help="vision/answer model")
     parser.add_argument("--embedder", choices=["auto", "minilm", "hashing"])
     sub = parser.add_subparsers(dest="command", required=True)
 

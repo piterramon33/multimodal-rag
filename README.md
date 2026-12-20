@@ -27,7 +27,7 @@ question ─► retrieve (dense + lexical) ─► load the ORIGINAL table / imag
 2. **Tables stay whole** (`tables.py`). One table is one retrieval unit, stored as Markdown
    and CSV. A table too large for one passage is split only between rows, with the header
    repeated on every part.
-3. **A vision model describes each chart and image** (`describe.py`, Claude).
+3. **A vision model describes each chart and image** (`describe.py`, Claude or Gemini).
 4. **What is embedded is short text; what it links to is the original** (`store.py`). Table
    summaries (caption, column names, row labels), figure descriptions and passages go into
    Chroma. Each vector carries the id of the original CSV or PNG kept beside the index.
@@ -36,14 +36,14 @@ question ─► retrieve (dense + lexical) ─► load the ORIGINAL table / imag
    because cell questions are made of exact labels such as `HX-250` or `FY2024`.
 6. **Sources are shown** (`app.py`): the original table or figure, next to the page render
    with the source outlined.
-7. **Scanned pages go through OCR** (`ocr.py`): local RapidOCR, or Claude vision
+7. **Scanned pages go through OCR** (`ocr.py`): local RapidOCR, or vision-model
    transcription. The same layout code rebuilds their tables.
 
 ## Quick start
 
 ```powershell
 uv venv --python 3.13
-uv pip install -e ".[llm,ocr,dev]"
+uv pip install -e ".[llm,gemini,ocr,dev]"
 .venv\Scripts\mmrag make-samples          # writes two synthetic PDFs to data\samples
 .venv\Scripts\mmrag ingest data\samples\norvane_annual_report_2025.pdf data\samples\hx_series_pump_manual.pdf
 .venv\Scripts\mmrag ask "What torque should the impeller lock nut be tightened to?"
@@ -64,9 +64,14 @@ Set `ANTHROPIC_API_KEY` to use Claude (`claude-opus-5-5` by default; change it w
 go through the model, and costs are tracked from the API's token counts. Refusal fallbacks
 are enabled by default (`MMRAG_FALLBACKS=off` disables them). See `.env.example`.
 
+Or set `GEMINI_API_KEY` to use Gemini (`gemini-3.5-flash-lite` by default) through Google's
+OpenAI-compatible endpoint. With both keys set Claude is used; `MMRAG_LLM=gemini` or
+`mmrag --llm gemini` picks Gemini. On Gemini's free tier Google may use what you send to
+improve its products, so do not send confidential PDFs that way.
+
 Without credentials everything still runs, offline and for free, with honest limits:
 
-| | With Claude | Offline |
+| | With a vision model | Offline |
 | --- | --- | --- |
 | Figure descriptions | written from the image | caption + text printed on the figure |
 | Reading a value off a chart | yes | **no** |
@@ -128,7 +133,7 @@ How to read this:
   report across runs, on a machine shared with several other heavy jobs; almost all of the
   report's time is OCR of its one scanned page.
 
-To get the real numbers, set `ANTHROPIC_API_KEY`, delete `.mmrag`, and run `mmrag eval`
+To get the real numbers, set `ANTHROPIC_API_KEY` or `GEMINI_API_KEY`, delete `.mmrag`, and run `mmrag eval`
 again. It writes `eval_results/report-<model>-<embedder>.md` beside the offline reports. Expect roughly
 45 model calls (4 figure descriptions, 40 answers).
 
@@ -146,23 +151,26 @@ app.py                 Streamlit app (Ask, Library, Evaluation)
 src/mmrag/parse.py     page -> text / tables / figures; scanned-page handling
 src/mmrag/layout.py    rows and columns from positioned text (borderless and OCR tables)
 src/mmrag/tables.py    cleaning, Markdown/CSV, row-safe splitting, summaries
-src/mmrag/ocr.py       RapidOCR and Claude transcription back ends
-src/mmrag/describe.py  figure descriptions (Claude, or offline fallback)
+src/mmrag/ocr.py       RapidOCR and vision-model transcription back ends
+src/mmrag/describe.py  figure descriptions (vision model, or offline fallback)
+src/mmrag/llm.py       Claude client and price table
+src/mmrag/gemini.py    Gemini client with the same interface
+src/mmrag/providers.py picks Claude, Gemini or offline
 src/mmrag/embed.py     MiniLM or hashing embedder
 src/mmrag/store.py     Chroma index + originals on disk + hybrid search
-src/mmrag/answer.py    Claude answerer (tables as Markdown, figures as images), offline answerer
+src/mmrag/answer.py    model answerer (tables as Markdown, figures as images), offline answerer
 src/mmrag/pipeline.py  ingest / ask, and the text-only baseline
 src/mmrag/samples.py   synthetic corpus with known ground truth
 src/mmrag/questions.py the 20 questions
 src/mmrag/evaluate.py  scoring, report, hand-check worksheet
-tests/                 49 tests, all offline
+tests/                 63 tests, all offline
 ```
 
 ## Known limits
 
 - Everything has been verified only on the synthetic corpus, which was written alongside the
   parser. The 294/294 table fidelity is an upper bound, not a result on real-world PDFs.
-- The Claude path (descriptions, answers, vision OCR) is covered by tests against a stand-in
+- The Claude and Gemini paths (descriptions, answers, vision OCR) are covered by tests against a stand-in
   client and by a check of the SDK's request signature, but has not been run against the API.
 - RapidOCR read every number on the scanned page correctly but dropped spaces between some
   words ("Machinery&equipment"). The table-fidelity check ignores spacing and punctuation,

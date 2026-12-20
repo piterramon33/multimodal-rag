@@ -1,17 +1,17 @@
 """Write the short description of each figure that gets embedded for search.
 
-``ClaudeDescriber`` looks at the image. ``OfflineDescriber`` cannot: it assembles the
+``ModelDescriber`` looks at the image. ``OfflineDescriber`` cannot: it assembles the
 caption, any text printed on the figure and the surrounding prose. That is enough to *find*
 a figure but it does not read a bar height, so chart values stay out of reach offline.
 """
 
 from __future__ import annotations
 
-import os
 from typing import Any, Protocol
 
-from .llm import ClaudeClient, credentials_present, image_block
+from .llm import image_block
 from .models import Element, Usage
+from .providers import LLM, OFFLINE, make_llm, resolve_provider
 
 DESCRIBE_SYSTEM = """\
 You write search descriptions for figures extracted from business reports and technical \
@@ -37,11 +37,11 @@ class Describer(Protocol):
     def describe(self, png: bytes, element: Element, context: str) -> str: ...
 
 
-class ClaudeDescriber:
+class ModelDescriber:
     """Describe a figure with a vision model."""
 
-    def __init__(self, llm: ClaudeClient | None = None) -> None:
-        self.llm = llm or ClaudeClient()
+    def __init__(self, llm: LLM | None = None) -> None:
+        self.llm = llm or make_llm()
         self.name = self.llm.model
         self.usage = Usage()
 
@@ -80,7 +80,5 @@ class OfflineDescriber:
 
 
 def get_describer(mode: str | None = None, ocr: Any | None = None) -> Describer:
-    mode = (mode or os.environ.get("MMRAG_LLM", "auto")).lower()
-    if mode == "claude" or (mode == "auto" and credentials_present()):
-        return ClaudeDescriber()
-    return OfflineDescriber(ocr)
+    provider = resolve_provider(mode)
+    return OfflineDescriber(ocr) if provider == OFFLINE else ModelDescriber(make_llm(provider))

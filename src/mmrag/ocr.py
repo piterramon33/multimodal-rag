@@ -14,8 +14,9 @@ import re
 from dataclasses import dataclass
 from typing import Any, Protocol
 
-from .llm import ClaudeClient, credentials_present, image_block
+from .llm import image_block
 from .models import Usage
+from .providers import CLAUDE, GEMINI, LLM, OFFLINE, make_llm, resolve_provider
 
 
 @dataclass
@@ -72,13 +73,12 @@ or picture, add one bracketed line saying what it shows.
 Return only the transcription."""
 
 
-class ClaudeOcrEngine:
+class VisionOcrEngine:
     """Transcribe a scanned page with a vision model."""
 
-    name = "claude-vision"
-
-    def __init__(self, llm: ClaudeClient | None = None) -> None:
-        self.llm = llm or ClaudeClient()
+    def __init__(self, llm: LLM | None = None) -> None:
+        self.llm = llm or make_llm()
+        self.name = f"{self.llm.model} (vision)"
         self.usage = Usage()
 
     def transcribe(self, png: bytes) -> str:
@@ -125,7 +125,7 @@ def split_markdown(markdown: str) -> list[tuple[str, Any]]:
 
 
 def get_ocr(name: str | None = None) -> Any | None:
-    """Pick an OCR engine: local RapidOCR first, then Claude vision, else none."""
+    """Pick an OCR engine: local RapidOCR first, then a vision model, else none."""
     name = (name or os.environ.get("MMRAG_OCR", "auto")).lower()
     if name == "none":
         return None
@@ -135,6 +135,5 @@ def get_ocr(name: str | None = None) -> Any | None:
         except RuntimeError:
             if name == "rapidocr":
                 raise
-    if name == "claude" or (name == "auto" and credentials_present()):
-        return ClaudeOcrEngine()
-    return None
+    provider = name if name in (CLAUDE, GEMINI) else resolve_provider()
+    return None if provider == OFFLINE else VisionOcrEngine(make_llm(provider))

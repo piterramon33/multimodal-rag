@@ -17,13 +17,17 @@ except ImportError:  # pragma: no cover - exercised only without the 'llm' extra
 
 DEFAULT_MODEL = "claude-opus-5-5"
 
-# USD per million tokens (input, output), Anthropic first-party list prices as of 2026-11-03.
+# USD per million tokens (input, output). Claude: first-party list prices as of 2026-11-03.
 # Check https://platform.claude.com/docs/en/about-claude/pricing before quoting costs.
 PRICES: dict[str, tuple[float, float]] = {
     "claude-fable-5-2": (8.00, 40.00),
     "claude-opus-5-5": (4.00, 20.00),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-haiku-5-5": (0.10, 0.50),
+    # Gemini paid tier, read 2026-12-19 (https://ai.google.dev/gemini-api/docs/pricing). Output
+    # includes thinking tokens. The free tier costs nothing, so there these are what-if prices.
+    "gemini-3.5-flash-lite": (0.30, 2.50),
+    "gemini-3.8-flash": (1.50, 7.50),  # from 2027-01-01; half of this until then
 }
 
 

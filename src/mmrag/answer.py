@@ -1,22 +1,22 @@
 """Answer a question from retrieved evidence.
 
 The evidence handed to the model is the *original*, not the text that was embedded: a table
-arrives whole as Markdown, a figure arrives as its image. ``ClaudeAnswerer`` reads both.
+arrives whole as Markdown, a figure arrives as its image. ``ModelAnswerer`` reads both.
 ``OfflineAnswerer`` is a model-free fallback that looks a cell up in the retrieved tables or
 picks the number nearest the question's words in a passage; it cannot read an image.
 """
 
 from __future__ import annotations
 
-import os
 import re
 from dataclasses import dataclass
 from typing import Any, Protocol
 
 import pandas as pd
 
-from .llm import ClaudeClient, cost_usd, credentials_present, image_block
+from .llm import cost_usd, image_block
 from .models import FIGURE, Answer, Element, Hit
+from .providers import LLM, OFFLINE, make_llm, resolve_provider
 from .text import numbers_in, tokenize
 
 
@@ -82,11 +82,11 @@ def _hits(evidence: list[Evidence]) -> list[Hit]:
     return [Hit(item.element, 0.0) for item in evidence]
 
 
-class ClaudeAnswerer:
-    """Answer with Claude, passing original tables as Markdown and figures as images."""
+class ModelAnswerer:
+    """Answer with a vision model, passing original tables as Markdown and figures as images."""
 
-    def __init__(self, llm: ClaudeClient | None = None) -> None:
-        self.llm = llm or ClaudeClient()
+    def __init__(self, llm: LLM | None = None) -> None:
+        self.llm = llm or make_llm()
         self.name = self.llm.model
 
     def build_content(self, question: str, evidence: list[Evidence]) -> list[dict[str, Any]]:
@@ -212,7 +212,7 @@ class OfflineAnswerer:
             result.value = value or snippet
             result.text = f"{value + ': ' if value else ''}“…{snippet}…” (page {item.element.page})"
             result.source_ids = [item.element.element_id]
-            if item.element.kind == FIGURE and not item.element.described_by.startswith("claude"):
+            if item.element.kind == FIGURE and (item.element.described_by or "offline").startswith("offline"):
                 result.warnings.append(
                     "This comes from text near or printed on a figure. Offline mode cannot read "
                     "values off the image itself."
@@ -225,7 +225,5 @@ class OfflineAnswerer:
 
 
 def get_answerer(mode: str | None = None) -> Answerer:
-    mode = (mode or os.environ.get("MMRAG_LLM", "auto")).lower()
-    if mode == "claude" or (mode == "auto" and credentials_present()):
-        return ClaudeAnswerer()
-    return OfflineAnswerer()
+    provider = resolve_provider(mode)
+    return OfflineAnswerer() if provider == OFFLINE else ModelAnswerer(make_llm(provider))

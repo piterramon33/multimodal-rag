@@ -158,8 +158,8 @@ def sidebar(pipeline: Pipeline) -> tuple[int, bool]:
         )
         if offline:
             st.warning(
-                "No Claude credentials found, so the app is running offline: tables are answered "
-                "by cell lookup and charts cannot be read. Set ANTHROPIC_API_KEY and restart to "
+                "No model credentials found, so the app is running offline: tables are answered "
+                "by cell lookup and charts cannot be read. Set ANTHROPIC_API_KEY or GEMINI_API_KEY and restart to "
                 "use the vision model."
             )
     return k, compare
@@ -213,7 +213,7 @@ def tab_evaluation(pipeline: Pipeline, k: int) -> None:
     )
     offline = pipeline.answerer.name.startswith("offline")
     note = "No model calls; takes a few seconds." if offline else (
-        "This calls the Claude API about 40 times for answers, plus figure descriptions."
+        "This calls the model API about 40 times for answers, plus figure descriptions."
     )
     if st.button("Run the evaluation now"):
         with st.spinner("Ingesting samples and answering 20 questions twice…"):

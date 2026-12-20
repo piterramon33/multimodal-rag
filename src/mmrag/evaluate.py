@@ -193,7 +193,7 @@ def render_report(results: dict[str, Any]) -> str:
             "> Charts were not read, so chart questions cannot be answered, and the accuracy gap",
             "> between the pipelines is partly an artefact of the fallback. Treat *answer in evidence*,",
             "> *retrieval hit* and *source correctness* as the meaningful comparison here, and rerun",
-            "> with a Claude API key for accuracy and cost figures.",
+            "> with a Claude or Gemini API key for accuracy and cost figures.",
             "",
         ]
     lines += [

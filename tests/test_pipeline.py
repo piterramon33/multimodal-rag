@@ -6,8 +6,8 @@ import pandas as pd
 import pytest
 
 from mmrag import evaluate, samples
-from mmrag.answer import ClaudeAnswerer, Evidence, OfflineAnswerer
-from mmrag.describe import ClaudeDescriber
+from mmrag.answer import ModelAnswerer, Evidence, OfflineAnswerer
+from mmrag.describe import ModelDescriber
 from mmrag.embed import HashingEmbedder
 from mmrag.llm import ClaudeClient, LLMError, cost_usd
 from mmrag.models import FIGURE, TABLE, TEXT, Element, Usage
@@ -111,7 +111,7 @@ def _evidence() -> list[Evidence]:
 def test_claude_answerer_sends_the_table_markdown_and_the_figure_image(fake_anthropic):
     client = fake_anthropic({"answer": "The HX-250 is rated to 10.0 bar.", "value": "10.0 bar",
                              "sources": ["S1"], "insufficient": False})
-    answerer = ClaudeAnswerer(ClaudeClient(client=client, model="claude-opus-5-5", effort="medium"))
+    answerer = ModelAnswerer(ClaudeClient(client=client, model="claude-opus-5-5", effort="medium"))
     answer = answerer.answer("What is the maximum pressure of the HX-250?", _evidence())
 
     request = client.requests[0]
@@ -129,7 +129,7 @@ def test_claude_answerer_sends_the_table_markdown_and_the_figure_image(fake_anth
 
 def test_claude_describer_looks_at_the_image_and_tracks_usage(fake_anthropic):
     client = fake_anthropic("Bar chart of quarterly revenue; Q3 ~365.")
-    describer = ClaudeDescriber(ClaudeClient(client=client, model="claude-opus-5-5", use_fallbacks=False))
+    describer = ModelDescriber(ClaudeClient(client=client, model="claude-opus-5-5", use_fallbacks=False))
     element = _evidence()[1].element
     assert describer.describe(b"png", element, "Revenue rose each quarter.") == "Bar chart of quarterly revenue; Q3 ~365."
     content = client.requests[0]["messages"][0]["content"]
@@ -139,7 +139,7 @@ def test_claude_describer_looks_at_the_image_and_tracks_usage(fake_anthropic):
 
 
 def test_invalid_json_from_the_model_is_reported_not_swallowed(fake_anthropic):
-    answerer = ClaudeAnswerer(ClaudeClient(client=fake_anthropic("not json"), model="claude-opus-5-5"))
+    answerer = ModelAnswerer(ClaudeClient(client=fake_anthropic("not json"), model="claude-opus-5-5"))
     with pytest.raises(LLMError):
         answerer.answer("q", _evidence())
 

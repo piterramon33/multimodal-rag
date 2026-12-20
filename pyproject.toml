@@ -24,6 +24,8 @@ dependencies = [
 [project.optional-dependencies]
 # Claude as the vision model (figure descriptions, scanned-page transcription, answers).
 llm = ["anthropic>=1.0"]
+# Gemini instead, through Google's OpenAI-compatible endpoint.
+gemini = ["openai>=1.60"]
 # Local OCR for scanned pages. Models ship inside the wheel; nothing leaves the machine.
 ocr = ["rapidocr-onnxruntime>=1.3"]
 dev = ["pytest>=8.0"]
