@@ -1,0 +1,1468 @@
+{
+  "answerer": "gemini-3.5-flash-lite",
+  "describer": "gemini-3.5-flash-lite",
+  "ocr": "rapidocr",
+  "embedder": "all-MiniLM-L6-v2",
+  "top_k": 6,
+  "documents": {
+    "norvane-annual-report-2025": {
+      "doc_id": "norvane-annual-report-2025",
+      "source": "norvane_annual_report_2025.pdf",
+      "pages": 6,
+      "texts": 6,
+      "tables": 4,
+      "figures": 3,
+      "scanned_pages": [
+        6
+      ],
+      "parse_seconds": 426.37388550000014,
+      "describe_seconds": 10.654422599999634,
+      "index_seconds": 0.0,
+      "baseline_seconds": 0.0,
+      "describer": "gemini-3.5-flash-lite",
+      "ocr": "rapidocr",
+      "llm_calls": 3,
+      "input_tokens": 3900,
+      "output_tokens": 315,
+      "cost_usd": 0.0019575,
+      "fallback_descriptions": 0,
+      "warnings": [],
+      "parse_seconds_per_page": 71.06231425000003,
+      "cost_per_page": 0.00032625
+    },
+    "hx-series-pump-manual": {
+      "doc_id": "hx-series-pump-manual",
+      "source": "hx_series_pump_manual.pdf",
+      "pages": 4,
+      "texts": 4,
+      "tables": 4,
+      "figures": 1,
+      "scanned_pages": [],
+      "parse_seconds": 8.95028979999961,
+      "describe_seconds": 124.55206229999976,
+      "index_seconds": 2.70338270000002,
+      "baseline_seconds": 1.5255254000003333,
+      "describer": "gemini-3.5-flash-lite",
+      "ocr": "rapidocr",
+      "llm_calls": 1,
+      "input_tokens": 1305,
+      "output_tokens": 269,
+      "cost_usd": 0.001064,
+      "fallback_descriptions": 0,
+      "warnings": [],
+      "parse_seconds_per_page": 2.2375724499999023,
+      "cost_per_page": 0.000266
+    }
+  },
+  "modes": {
+    "multimodal": {
+      "summary": {
+        "accuracy": {
+          "n": 20,
+          "hits": 20,
+          "rate": 1.0
+        },
+        "table_accuracy": {
+          "n": 14,
+          "hits": 14,
+          "rate": 1.0
+        },
+        "number_exact_match": {
+          "n": 15,
+          "hits": 15,
+          "rate": 1.0
+        },
+        "source_correctness": {
+          "n": 20,
+          "hits": 20,
+          "rate": 1.0
+        },
+        "retrieval_hit": {
+          "n": 20,
+          "hits": 20,
+          "rate": 1.0
+        },
+        "answer_in_evidence": {
+          "n": 18,
+          "hits": 17,
+          "rate": 0.944
+        },
+        "by_category": {
+          "table": {
+            "n": 12,
+            "hits": 12,
+            "rate": 1.0
+          },
+          "chart": {
+            "n": 5,
+            "hits": 5,
+            "rate": 1.0
+          },
+          "scanned": {
+            "n": 2,
+            "hits": 2,
+            "rate": 1.0
+          },
+          "text": {
+            "n": 1,
+            "hits": 1,
+            "rate": 1.0
+          }
+        },
+        "seconds_per_question": 12.55,
+        "cost_per_question_usd": 0.0012
+      },
+      "questions": [
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T01",
+          "category": "table",
+          "question": "What was Norvane's net income in FY2025?",
+          "gold": 164.0,
+          "unit": "USD millions",
+          "tolerance": 0.0,
+          "note": "",
+          "value": "164 USD millions",
+          "answer": "Norvane's net income in FY2025 was 164 USD millions.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p2 table",
+            "norvane_annual_report_2025.pdf p5 table"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p002-table1",
+            "norvane-annual-report-2025-p005-table1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p2",
+            "norvane_annual_report_2025.pdf p5"
+          ],
+          "seconds": 62.03,
+          "cost_usd": 0.0012487,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T02",
+          "category": "table",
+          "question": "What was gross profit in FY2024?",
+          "gold": 496.0,
+          "unit": "USD millions",
+          "tolerance": 0.0,
+          "note": "",
+          "value": "496 USD millions",
+          "answer": "The gross profit in FY2024 was 496 USD millions.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p2 table"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p002-table1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p2"
+          ],
+          "seconds": 14.59,
+          "cost_usd": 0.0011982,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T03",
+          "category": "table",
+          "question": "How much revenue did the Industrial Automation segment generate in EMEA?",
+          "gold": 248.0,
+          "unit": "USD millions",
+          "tolerance": 0.0,
+          "note": "",
+          "value": "248 USD millions",
+          "answer": "The Industrial Automation segment generated 248 USD millions in EMEA.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p3 table"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p003-table1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p3"
+          ],
+          "seconds": 9.2,
+          "cost_usd": 0.0008118,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T04",
+          "category": "table",
+          "question": "In which region did Energy Systems have its highest revenue?",
+          "gold": "Asia-Pacific",
+          "unit": "",
+          "tolerance": 0.0,
+          "note": "Needs a comparison across a row, not a single cell.",
+          "value": "Asia-Pacific",
+          "answer": "In FY2025, Energy Systems generated its highest revenue in the Asia-Pacific region with USD 178 million.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p3 table"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p003-table1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p3"
+          ],
+          "seconds": 8.27,
+          "cost_usd": 0.0008747,
+          "correct": true,
+          "exact": null,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T05",
+          "category": "table",
+          "question": "What were earnings per share in 2023?",
+          "gold": 2.36,
+          "unit": "USD",
+          "tolerance": 0.0,
+          "note": "Borderless table; header says EPS.",
+          "value": "2.36 USD",
+          "answer": "The earnings per share in 2023 were 2.36 USD.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p5 table"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p005-table1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p5"
+          ],
+          "seconds": 7.21,
+          "cost_usd": 0.0011671,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T06",
+          "category": "table",
+          "question": "What dividend per share was paid for 2025?",
+          "gold": 1.04,
+          "unit": "USD",
+          "tolerance": 0.0,
+          "note": "Borderless table.",
+          "value": "1.04 USD",
+          "answer": "The dividend per share paid for 2025 was 1.04 USD.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p5 table"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p005-table1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p5"
+          ],
+          "seconds": 40.92,
+          "cost_usd": 0.0018203,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T07",
+          "category": "table",
+          "question": "How many employees did Norvane have in 2021?",
+          "gold": 5420.0,
+          "unit": "",
+          "tolerance": 0.0,
+          "note": "Borderless table.",
+          "value": "5,420",
+          "answer": "In 2021, Norvane had 5,420 employees according to the five-year summary.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p5 table"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p005-table1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p5"
+          ],
+          "seconds": 15.72,
+          "cost_usd": 0.0015428999999999998,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T08",
+          "category": "table",
+          "question": "What is the maximum pressure of the HX-250 pump?",
+          "gold": 10.0,
+          "unit": "bar",
+          "tolerance": 0.0,
+          "note": "",
+          "value": "10.0 bar",
+          "answer": "The maximum pressure of the HX-250 pump is 10.0 bar.",
+          "insufficient": false,
+          "cited": [
+            "hx_series_pump_manual.pdf p1 table"
+          ],
+          "cited_ids": [
+            "hx-series-pump-manual-p001-table1"
+          ],
+          "gold_sources": [
+            "hx_series_pump_manual.pdf p1"
+          ],
+          "seconds": 4.37,
+          "cost_usd": 0.0010012999999999999,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T09",
+          "category": "table",
+          "question": "What torque should the impeller lock nut be tightened to?",
+          "gold": 185.0,
+          "unit": "Nm",
+          "tolerance": 0.0,
+          "note": "28-row table.",
+          "value": "185 Nm",
+          "answer": "The impeller lock nut should be tightened to a torque of 185 Nm using a single pass sequence.",
+          "insufficient": false,
+          "cited": [
+            "hx_series_pump_manual.pdf p2 table"
+          ],
+          "cited_ids": [
+            "hx-series-pump-manual-p002-table1"
+          ],
+          "gold_sources": [
+            "hx_series_pump_manual.pdf p2"
+          ],
+          "seconds": 4.14,
+          "cost_usd": 0.0010027,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T10",
+          "category": "table",
+          "question": "After how many operating hours should the mechanical seal be replaced?",
+          "gold": 8000.0,
+          "unit": "hours",
+          "tolerance": 0.0,
+          "note": "Borderless table.",
+          "value": "8,000",
+          "answer": "The mechanical seal should be replaced after 8,000 operating hours.",
+          "insufficient": false,
+          "cited": [
+            "hx_series_pump_manual.pdf p3 table"
+          ],
+          "cited_ids": [
+            "hx-series-pump-manual-p003-table1"
+          ],
+          "gold_sources": [
+            "hx_series_pump_manual.pdf p3"
+          ],
+          "seconds": 2.2,
+          "cost_usd": 0.0009331999999999999,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T11",
+          "category": "table",
+          "question": "By how much did operating income increase from FY2024 to FY2025?",
+          "gold": 32.0,
+          "unit": "USD millions",
+          "tolerance": 0.0,
+          "note": "Needs two cells and a subtraction.",
+          "value": "32 USD millions",
+          "answer": "Operating income increased by 32 USD millions from FY2024 (191 USD millions) to FY2025 (223 USD millions).",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p2 table"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p002-table1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p2"
+          ],
+          "seconds": 6.26,
+          "cost_usd": 0.0012315,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": false
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T12",
+          "category": "table",
+          "question": "What does controller error code E07 mean?",
+          "gold": "Motor overtemperature",
+          "unit": "",
+          "tolerance": 0.0,
+          "note": "Table of text cells.",
+          "value": "Motor overtemperature",
+          "answer": "Controller error code E07 means that a motor overtemperature condition has been detected.",
+          "insufficient": false,
+          "cited": [
+            "hx_series_pump_manual.pdf p4 table"
+          ],
+          "cited_ids": [
+            "hx-series-pump-manual-p004-table1"
+          ],
+          "gold_sources": [
+            "hx_series_pump_manual.pdf p4"
+          ],
+          "seconds": 5.54,
+          "cost_usd": 0.0005893,
+          "correct": true,
+          "exact": null,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "C01",
+          "category": "chart",
+          "question": "What was revenue in the third quarter of FY2025?",
+          "gold": 365.0,
+          "unit": "USD millions",
+          "tolerance": 12.0,
+          "note": "Bar chart without data labels: must be read off the axis.",
+          "value": "365 USD millions",
+          "answer": "The revenue in the third quarter of FY2025 was approximately 365 USD millions.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p4 figure"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p004-figure1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p4"
+          ],
+          "seconds": 4.03,
+          "cost_usd": 0.0014842,
+          "correct": true,
+          "exact": null,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": null
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "C02",
+          "category": "chart",
+          "question": "Which quarter of FY2025 had the highest revenue?",
+          "gold": "Q4",
+          "unit": "",
+          "tolerance": 0.0,
+          "note": "",
+          "value": "Q4",
+          "answer": "Quarter 4 of FY2025 had the highest revenue at approximately 387 million USD.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p4 figure"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p004-figure1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p4"
+          ],
+          "seconds": 8.56,
+          "cost_usd": 0.0014788999999999998,
+          "correct": true,
+          "exact": null,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "C03",
+          "category": "chart",
+          "question": "What was the operating margin in 2021?",
+          "gold": 12.1,
+          "unit": "%",
+          "tolerance": 0.0,
+          "note": "Vector line chart with printed data labels.",
+          "value": "12.1 percent",
+          "answer": "According to the operating margin by fiscal year chart, the operating margin in 2021 was 12.1 percent.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p5 figure"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p005-figure1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p5"
+          ],
+          "seconds": 5.83,
+          "cost_usd": 0.0008626,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "C04",
+          "category": "chart",
+          "question": "What share of employees work in Engineering?",
+          "gold": 38.0,
+          "unit": "%",
+          "tolerance": 0.0,
+          "note": "Pie chart with printed labels.",
+          "value": "38%",
+          "answer": "According to the pie chart, the share of employees in Engineering at year end FY2025 was 38%.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p4 figure"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p004-figure2"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p4"
+          ],
+          "seconds": 9.03,
+          "cost_usd": 0.0008355,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "C05",
+          "category": "chart",
+          "question": "What head does the HX-200 deliver at a flow of 40 m3/h?",
+          "gold": 18.0,
+          "unit": "m",
+          "tolerance": 1.5,
+          "note": "Performance curve: follow the right line to the axis.",
+          "value": "18 m",
+          "answer": "At a flow of 40 m3/h, the HX-200 delivers a head of approximately 18 meters.",
+          "insufficient": false,
+          "cited": [
+            "hx_series_pump_manual.pdf p3 figure"
+          ],
+          "cited_ids": [
+            "hx-series-pump-manual-p003-figure1"
+          ],
+          "gold_sources": [
+            "hx_series_pump_manual.pdf p3"
+          ],
+          "seconds": 11.42,
+          "cost_usd": 0.0013305,
+          "correct": true,
+          "exact": null,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": null
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "S01",
+          "category": "scanned",
+          "question": "How much capital expenditure went to machinery and equipment in FY2025?",
+          "gold": 84.5,
+          "unit": "USD millions",
+          "tolerance": 0.0,
+          "note": "Scanned page.",
+          "value": "84.5 USD millions",
+          "answer": "Capital expenditure for machinery and equipment in FY2025 was 84.5 USD millions.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p6 table"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p006-table1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p6"
+          ],
+          "seconds": 17.02,
+          "cost_usd": 0.0015295999999999999,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "S02",
+          "category": "scanned",
+          "question": "What was total capital expenditure in FY2025?",
+          "gold": 153.0,
+          "unit": "USD millions",
+          "tolerance": 0.0,
+          "note": "Scanned page.",
+          "value": "153.0 USD millions",
+          "answer": "The total capital expenditure in FY2025 was 153.0 USD millions.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p6 table"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p006-table1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p6"
+          ],
+          "seconds": 7.74,
+          "cost_usd": 0.0015448999999999999,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "X01",
+          "category": "text",
+          "question": "In how many countries does Norvane operate?",
+          "gold": 27.0,
+          "unit": "",
+          "tolerance": 0.0,
+          "note": "Control: plain prose.",
+          "value": "27",
+          "answer": "Norvane Industries ended the year with operations in 27 countries.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p1 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p001-text1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p1"
+          ],
+          "seconds": 6.99,
+          "cost_usd": 0.0015027999999999999,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        }
+      ]
+    },
+    "text_only": {
+      "summary": {
+        "accuracy": {
+          "n": 20,
+          "hits": 14,
+          "rate": 0.7
+        },
+        "table_accuracy": {
+          "n": 14,
+          "hits": 12,
+          "rate": 0.857
+        },
+        "number_exact_match": {
+          "n": 15,
+          "hits": 12,
+          "rate": 0.8
+        },
+        "source_correctness": {
+          "n": 20,
+          "hits": 17,
+          "rate": 0.85
+        },
+        "retrieval_hit": {
+          "n": 20,
+          "hits": 18,
+          "rate": 0.9
+        },
+        "answer_in_evidence": {
+          "n": 18,
+          "hits": 13,
+          "rate": 0.722
+        },
+        "by_category": {
+          "table": {
+            "n": 12,
+            "hits": 12,
+            "rate": 1.0
+          },
+          "chart": {
+            "n": 5,
+            "hits": 1,
+            "rate": 0.2
+          },
+          "scanned": {
+            "n": 2,
+            "hits": 0,
+            "rate": 0.0
+          },
+          "text": {
+            "n": 1,
+            "hits": 1,
+            "rate": 1.0
+          }
+        },
+        "seconds_per_question": 22.51,
+        "cost_per_question_usd": 0.00063
+      },
+      "questions": [
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T01",
+          "category": "table",
+          "question": "What was Norvane's net income in FY2025?",
+          "gold": 164.0,
+          "unit": "USD millions",
+          "tolerance": 0.0,
+          "note": "",
+          "value": "164 USD millions",
+          "answer": "Norvane's net income in FY2025 was 164 million USD.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p2 text",
+            "norvane_annual_report_2025.pdf p5 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p002-chunk1",
+            "norvane-annual-report-2025-p005-chunk1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p2",
+            "norvane_annual_report_2025.pdf p5"
+          ],
+          "seconds": 22.85,
+          "cost_usd": 0.0006303999999999999,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T02",
+          "category": "table",
+          "question": "What was gross profit in FY2024?",
+          "gold": 496.0,
+          "unit": "USD millions",
+          "tolerance": 0.0,
+          "note": "",
+          "value": "496 USD millions",
+          "answer": "The gross profit in FY2024 was 496 USD millions.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p2 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p002-chunk1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p2"
+          ],
+          "seconds": 49.18,
+          "cost_usd": 0.0006039,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T03",
+          "category": "table",
+          "question": "How much revenue did the Industrial Automation segment generate in EMEA?",
+          "gold": 248.0,
+          "unit": "USD millions",
+          "tolerance": 0.0,
+          "note": "",
+          "value": "248 USD millions",
+          "answer": "The Industrial Automation segment generated 248 USD millions in EMEA in FY2025.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p3 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p003-chunk1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p3"
+          ],
+          "seconds": 147.8,
+          "cost_usd": 0.0006117000000000001,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T04",
+          "category": "table",
+          "question": "In which region did Energy Systems have its highest revenue?",
+          "gold": "Asia-Pacific",
+          "unit": "",
+          "tolerance": 0.0,
+          "note": "Needs a comparison across a row, not a single cell.",
+          "value": "Asia-Pacific",
+          "answer": "Energy Systems achieved its highest revenue in the Asia-Pacific region with USD 178 million.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p3 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p003-chunk1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p3"
+          ],
+          "seconds": 69.16,
+          "cost_usd": 0.0006064,
+          "correct": true,
+          "exact": null,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T05",
+          "category": "table",
+          "question": "What were earnings per share in 2023?",
+          "gold": 2.36,
+          "unit": "USD",
+          "tolerance": 0.0,
+          "note": "Borderless table; header says EPS.",
+          "value": "2.36 USD",
+          "answer": "The earnings per share in 2023 were 2.36 USD.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p5 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p005-chunk1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p5"
+          ],
+          "seconds": 7.15,
+          "cost_usd": 0.0006067000000000001,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T06",
+          "category": "table",
+          "question": "What dividend per share was paid for 2025?",
+          "gold": 1.04,
+          "unit": "USD",
+          "tolerance": 0.0,
+          "note": "Borderless table.",
+          "value": "1.04 USD",
+          "answer": "The dividend per share paid for 2025 was 1.04 USD.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p5 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p005-chunk1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p5"
+          ],
+          "seconds": 3.13,
+          "cost_usd": 0.0006095,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T07",
+          "category": "table",
+          "question": "How many employees did Norvane have in 2021?",
+          "gold": 5420.0,
+          "unit": "",
+          "tolerance": 0.0,
+          "note": "Borderless table.",
+          "value": "5,420",
+          "answer": "Norvane had 5,420 employees in 2021 according to the five-year summary table.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p5 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p005-chunk1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p5"
+          ],
+          "seconds": 10.92,
+          "cost_usd": 0.0006275999999999999,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T08",
+          "category": "table",
+          "question": "What is the maximum pressure of the HX-250 pump?",
+          "gold": 10.0,
+          "unit": "bar",
+          "tolerance": 0.0,
+          "note": "",
+          "value": "10.0 bar",
+          "answer": "The maximum pressure of the HX-250 pump is 10.0 bar.",
+          "insufficient": false,
+          "cited": [
+            "hx_series_pump_manual.pdf p1 text"
+          ],
+          "cited_ids": [
+            "hx-series-pump-manual-p001-chunk1"
+          ],
+          "gold_sources": [
+            "hx_series_pump_manual.pdf p1"
+          ],
+          "seconds": 4.27,
+          "cost_usd": 0.0006215,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T09",
+          "category": "table",
+          "question": "What torque should the impeller lock nut be tightened to?",
+          "gold": 185.0,
+          "unit": "Nm",
+          "tolerance": 0.0,
+          "note": "28-row table.",
+          "value": "185 Nm",
+          "answer": "The impeller lock nut should be tightened to a torque of 185 Nm.",
+          "insufficient": false,
+          "cited": [
+            "hx_series_pump_manual.pdf p2 text"
+          ],
+          "cited_ids": [
+            "hx-series-pump-manual-p002-chunk1"
+          ],
+          "gold_sources": [
+            "hx_series_pump_manual.pdf p2"
+          ],
+          "seconds": 3.41,
+          "cost_usd": 0.0006130999999999999,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T10",
+          "category": "table",
+          "question": "After how many operating hours should the mechanical seal be replaced?",
+          "gold": 8000.0,
+          "unit": "hours",
+          "tolerance": 0.0,
+          "note": "Borderless table.",
+          "value": "8,000",
+          "answer": "According to the maintenance intervals table, the mechanical seal should be replaced after 8,000 operating hours.",
+          "insufficient": false,
+          "cited": [
+            "hx_series_pump_manual.pdf p3 text"
+          ],
+          "cited_ids": [
+            "hx-series-pump-manual-p003-chunk1"
+          ],
+          "gold_sources": [
+            "hx_series_pump_manual.pdf p3"
+          ],
+          "seconds": 5.35,
+          "cost_usd": 0.0007277999999999999,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T11",
+          "category": "table",
+          "question": "By how much did operating income increase from FY2024 to FY2025?",
+          "gold": 32.0,
+          "unit": "USD millions",
+          "tolerance": 0.0,
+          "note": "Needs two cells and a subtraction.",
+          "value": "32 USD millions",
+          "answer": "Operating income increased by 32 million USD from FY2024 to FY2025, rising from 191 USD millions to 223 USD millions.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p2 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p002-chunk1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p2"
+          ],
+          "seconds": 13.99,
+          "cost_usd": 0.0006917000000000001,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": false
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "T12",
+          "category": "table",
+          "question": "What does controller error code E07 mean?",
+          "gold": "Motor overtemperature",
+          "unit": "",
+          "tolerance": 0.0,
+          "note": "Table of text cells.",
+          "value": "Motor overtemperature",
+          "answer": "Controller error code E07 means motor overtemperature.",
+          "insufficient": false,
+          "cited": [
+            "hx_series_pump_manual.pdf p4 text"
+          ],
+          "cited_ids": [
+            "hx-series-pump-manual-p004-chunk1"
+          ],
+          "gold_sources": [
+            "hx_series_pump_manual.pdf p4"
+          ],
+          "seconds": 33.26,
+          "cost_usd": 0.0005953,
+          "correct": true,
+          "exact": null,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "C01",
+          "category": "chart",
+          "question": "What was revenue in the third quarter of FY2025?",
+          "gold": 365.0,
+          "unit": "USD millions",
+          "tolerance": 12.0,
+          "note": "Bar chart without data labels: must be read off the axis.",
+          "value": "null",
+          "answer": "The sources do not contain the revenue figure for the third quarter of FY2025.",
+          "insufficient": true,
+          "cited": [
+            "norvane_annual_report_2025.pdf p4 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p004-chunk1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p4"
+          ],
+          "seconds": 11.4,
+          "cost_usd": 0.0006555999999999999,
+          "correct": false,
+          "exact": null,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": null
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "C02",
+          "category": "chart",
+          "question": "Which quarter of FY2025 had the highest revenue?",
+          "gold": "Q4",
+          "unit": "",
+          "tolerance": 0.0,
+          "note": "",
+          "value": "null",
+          "answer": "The sources do not contain the specific quarterly revenue figures to determine which quarter had the highest revenue.",
+          "insufficient": true,
+          "cited": [
+            "norvane_annual_report_2025.pdf p4 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p004-chunk1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p4"
+          ],
+          "seconds": 7.54,
+          "cost_usd": 0.0006552999999999999,
+          "correct": false,
+          "exact": null,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": false
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "C03",
+          "category": "chart",
+          "question": "What was the operating margin in 2021?",
+          "gold": 12.1,
+          "unit": "%",
+          "tolerance": 0.0,
+          "note": "Vector line chart with printed data labels.",
+          "value": "12.1%",
+          "answer": "The operating margin in 2021 was 12.1%.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p5 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p005-chunk1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p5"
+          ],
+          "seconds": 4.52,
+          "cost_usd": 0.0006197,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": true
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "C04",
+          "category": "chart",
+          "question": "What share of employees work in Engineering?",
+          "gold": 38.0,
+          "unit": "%",
+          "tolerance": 0.0,
+          "note": "Pie chart with printed labels.",
+          "value": "",
+          "answer": "The sources do not state the share of employees who work in Engineering.",
+          "insufficient": true,
+          "cited": [],
+          "cited_ids": [],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p4"
+          ],
+          "seconds": 9.67,
+          "cost_usd": 0.000558,
+          "correct": false,
+          "exact": false,
+          "source_ok": false,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": false
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "C05",
+          "category": "chart",
+          "question": "What head does the HX-200 deliver at a flow of 40 m3/h?",
+          "gold": 18.0,
+          "unit": "m",
+          "tolerance": 1.5,
+          "note": "Performance curve: follow the right line to the axis.",
+          "value": "",
+          "answer": "I am sorry, but the provided sources do not contain the curve or data to determine the exact head for the HX-200 at a flow of 40 m3/h.",
+          "insufficient": true,
+          "cited": [
+            "hx_series_pump_manual.pdf p3 text"
+          ],
+          "cited_ids": [
+            "hx-series-pump-manual-p003-chunk1"
+          ],
+          "gold_sources": [
+            "hx_series_pump_manual.pdf p3"
+          ],
+          "seconds": 7.88,
+          "cost_usd": 0.0006694,
+          "correct": false,
+          "exact": null,
+          "source_ok": true,
+          "source_kind_ok": false,
+          "retrieved_ok": true,
+          "in_evidence": null
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "S01",
+          "category": "scanned",
+          "question": "How much capital expenditure went to machinery and equipment in FY2025?",
+          "gold": 84.5,
+          "unit": "USD millions",
+          "tolerance": 0.0,
+          "note": "Scanned page.",
+          "value": "null",
+          "answer": "The provided sources do not contain information about how much capital expenditure went to machinery and equipment in FY2025.",
+          "insufficient": true,
+          "cited": [
+            "norvane_annual_report_2025.pdf p1 text",
+            "norvane_annual_report_2025.pdf p2 text",
+            "norvane_annual_report_2025.pdf p3 text",
+            "norvane_annual_report_2025.pdf p5 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p001-chunk1",
+            "norvane-annual-report-2025-p002-chunk1",
+            "norvane-annual-report-2025-p003-chunk1",
+            "norvane-annual-report-2025-p005-chunk1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p6"
+          ],
+          "seconds": 2.64,
+          "cost_usd": 0.0006579,
+          "correct": false,
+          "exact": false,
+          "source_ok": false,
+          "source_kind_ok": false,
+          "retrieved_ok": false,
+          "in_evidence": false
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "S02",
+          "category": "scanned",
+          "question": "What was total capital expenditure in FY2025?",
+          "gold": 153.0,
+          "unit": "USD millions",
+          "tolerance": 0.0,
+          "note": "Scanned page.",
+          "value": "",
+          "answer": "The provided sources do not contain information about total capital expenditure in FY2025.",
+          "insufficient": true,
+          "cited": [
+            "norvane_annual_report_2025.pdf p1 text",
+            "norvane_annual_report_2025.pdf p1 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p001-chunk2",
+            "norvane-annual-report-2025-p001-chunk1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p6"
+          ],
+          "seconds": 12.27,
+          "cost_usd": 0.0006067000000000001,
+          "correct": false,
+          "exact": false,
+          "source_ok": false,
+          "source_kind_ok": false,
+          "retrieved_ok": false,
+          "in_evidence": false
+        },
+        {
+          "answerer": "gemini-3.5-flash-lite",
+          "qid": "X01",
+          "category": "text",
+          "question": "In how many countries does Norvane operate?",
+          "gold": 27.0,
+          "unit": "",
+          "tolerance": 0.0,
+          "note": "Control: plain prose.",
+          "value": "27",
+          "answer": "Norvane Industries operates in 27 countries.",
+          "insufficient": false,
+          "cited": [
+            "norvane_annual_report_2025.pdf p1 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p001-chunk1"
+          ],
+          "gold_sources": [
+            "norvane_annual_report_2025.pdf p1"
+          ],
+          "seconds": 23.8,
+          "cost_usd": 0.0006327,
+          "correct": true,
+          "exact": true,
+          "source_ok": true,
+          "source_kind_ok": true,
+          "retrieved_ok": true,
+          "in_evidence": true
+        }
+      ]
+    }
+  },
+  "table_fidelity": {
+    "cells": 294,
+    "matched": 294,
+    "rate": 1.0,
+    "tables": [
+      {
+        "doc": "norvane_annual_report_2025.pdf",
+        "page": 2,
+        "caption": "Table 1: Consolidated income statement (USD millions)",
+        "style": "ruled",
+        "cells": 28,
+        "matched": 28,
+        "element": "norvane-annual-report-2025-p002-table1"
+      },
+      {
+        "doc": "norvane_annual_report_2025.pdf",
+        "page": 3,
+        "caption": "Table 2: FY2025 revenue by segment and region (USD millions)",
+        "style": "ruled",
+        "cells": 30,
+        "matched": 30,
+        "element": "norvane-annual-report-2025-p003-table1"
+      },
+      {
+        "doc": "norvane_annual_report_2025.pdf",
+        "page": 5,
+        "caption": "Table 3: Five-year summary",
+        "style": "borderless",
+        "cells": 36,
+        "matched": 36,
+        "element": "norvane-annual-report-2025-p005-table1"
+      },
+      {
+        "doc": "norvane_annual_report_2025.pdf",
+        "page": 6,
+        "caption": "Table 4: Capital expenditure by category, FY2025 (USD millions)",
+        "style": "scanned",
+        "cells": 14,
+        "matched": 14,
+        "element": "norvane-annual-report-2025-p006-table1"
+      },
+      {
+        "doc": "hx_series_pump_manual.pdf",
+        "page": 1,
+        "caption": "Table 1: Technical specifications",
+        "style": "ruled",
+        "cells": 28,
+        "matched": 28,
+        "element": "hx-series-pump-manual-p001-table1"
+      },
+      {
+        "doc": "hx_series_pump_manual.pdf",
+        "page": 2,
+        "caption": "Table 2: Fastener torque settings",
+        "style": "ruled",
+        "cells": 116,
+        "matched": 116,
+        "element": "hx-series-pump-manual-p002-table1"
+      },
+      {
+        "doc": "hx_series_pump_manual.pdf",
+        "page": 3,
+        "caption": "Table 3: Maintenance intervals",
+        "style": "borderless",
+        "cells": 21,
+        "matched": 21,
+        "element": "hx-series-pump-manual-p003-table1"
+      },
+      {
+        "doc": "hx_series_pump_manual.pdf",
+        "page": 4,
+        "caption": "Table 4: Controller error codes",
+        "style": "ruled",
+        "cells": 21,
+        "matched": 21,
+        "element": "hx-series-pump-manual-p004-table1"
+      }
+    ]
+  }
+}

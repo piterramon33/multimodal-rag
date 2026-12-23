@@ -109,8 +109,12 @@ class Index:
         )
         self._items(collection).update({e.element_id: e for e in elements})
 
-    def add_document(self, parsed: ParsedDocument, pdf_path: str | Path, stats: dict[str, Any]) -> None:
-        """Store a parsed document: originals to disk, summaries to the vector store."""
+    def add_document(self, parsed: ParsedDocument, pdf_path: str | Path) -> None:
+        """Store a parsed document: originals to disk, summaries to the vector store.
+
+        The document is not listed in ``documents`` until ``set_stats``, which the pipeline
+        calls last, so a run that stops halfway leaves it unlisted rather than half-indexed.
+        """
         self.remove_document(parsed.doc_id)
         docs = self.root / "docs"
         docs.mkdir(exist_ok=True)
@@ -130,7 +134,6 @@ class Index:
                 element.image = f"originals/{parsed.doc_id}/{element.element_id}.png"
                 (self.root / element.image).write_bytes(png)
         self._upsert(ELEMENTS, parsed.elements)
-        self.documents[parsed.doc_id] = stats
         self._save()
 
     def add_baseline(self, chunks: list[Element]) -> None:

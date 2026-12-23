@@ -94,9 +94,44 @@ Metrics: table question accuracy, number exact match, source correctness, parse 
 cost per page, plus retrieval hit rate and whether the gold number is present in the
 evidence handed to the answerer.
 
-### Results so far: offline run only
+### Results with a vision model (Gemini)
 
-These runs used **no vision model** (no API key was available) and RapidOCR for the scanned
+Run on 2026-12-22/23 with `gemini-3.5-flash-lite` for figure descriptions and answers,
+MiniLM embeddings and RapidOCR. Both pipelines used the same model, so the difference comes
+from what each one retrieves and hands it. Full output:
+`eval_results/report-gemini-3-5-flash-lite-all-minilm-l6-v2.md`.
+
+| Metric | Multimodal | Text-only baseline |
+| --- | --- | --- |
+| Accuracy, all 20 questions | 20/20 | 14/20 |
+| Table question accuracy (incl. scanned) | 14/14 | 12/14 |
+| Chart questions | 5/5 | 1/5 |
+| Scanned-page questions | 2/2 | 0/2 |
+| Number exact match | 15/15 | 12/15 |
+| Source correctness | 20/20 | 17/20 |
+| Right page retrieved | 20/20 | 18/20 |
+| Seconds per question | 12.6 | 22.5 |
+| Cost per question (paid-tier list price) | $0.0012 | $0.0006 |
+| Cost per page ingested (figure descriptions) | about $0.0003 | none |
+
+How to read this:
+
+- **Charts are where the image matters.** The model read values that exist only in the
+  pictures: a bar with no label (365, exact), a point on a pump curve (18 m), a pie share
+  (38%). The baseline answered "not in the sources" for those, rather than guessing. Its one
+  chart hit is the line chart, whose data labels are vector text inside the PDF.
+- **On ruled and borderless tables the baseline also scored 12/12.** With a capable model,
+  the numbers in flattened page text are enough for these small tables. The multimodal side
+  adds exact citations to the table and the scanned page, which the baseline cannot see.
+- **The whole run cost about $0.04** at paid-tier prices (44 model calls); on the free tier it
+  cost nothing. One question (T11) needs a subtraction, so its answer is not printed
+  anywhere; the model computed it correctly.
+- **Everything is synthetic and small:** two PDFs written alongside the parser, 20 questions.
+  Treat these as a working demonstration, not a benchmark.
+
+### Offline runs (no vision model)
+
+These runs used **no vision model** and RapidOCR for the scanned
 page. They were run twice, with the MiniLM embedder and with the model-free hashing
 embedder. Full output: `eval_results/report-offline-all-minilm-l6-v2.md` and
 `eval_results/report-offline-hashing-512.md`. The table shows the MiniLM run.
@@ -120,7 +155,7 @@ How to read this:
   model-independent rows are "right page retrieved", "gold number present in evidence" and
   the scanned-page row, where the baseline never sees the page at all.
 - **Chart questions are 0/5 on both sides** because nothing read the images. That is the
-  part a vision model is for, and it is not measured yet.
+  part a vision model is for; see the Gemini results above.
 - **Cost per page is $0 here** because no model was called. It is not a measurement.
 - The three multimodal table misses are questions the lookup heuristic cannot do: a
   comparison across a row, a subtraction of two cells, and "earnings per share" against a
@@ -133,9 +168,10 @@ How to read this:
   report across runs, on a machine shared with several other heavy jobs; almost all of the
   report's time is OCR of its one scanned page.
 
-To get the real numbers, set `ANTHROPIC_API_KEY` or `GEMINI_API_KEY`, delete `.mmrag`, and run `mmrag eval`
-again. It writes `eval_results/report-<model>-<embedder>.md` beside the offline reports. Expect roughly
-45 model calls (4 figure descriptions, 40 answers).
+To run it with a model, set `ANTHROPIC_API_KEY` or `GEMINI_API_KEY`, delete `.mmrag`, and
+run `mmrag eval` again. It writes `eval_results/report-<model>-<embedder>.md` beside the
+other reports. Expect roughly 44 model calls (4 figure descriptions, 40 answers). Claude has
+not been run yet.
 
 ### Checking numbers by hand
 
@@ -163,15 +199,16 @@ src/mmrag/pipeline.py  ingest / ask, and the text-only baseline
 src/mmrag/samples.py   synthetic corpus with known ground truth
 src/mmrag/questions.py the 20 questions
 src/mmrag/evaluate.py  scoring, report, hand-check worksheet
-tests/                 63 tests, all offline
+tests/                 64 tests, all offline
 ```
 
 ## Known limits
 
 - Everything has been verified only on the synthetic corpus, which was written alongside the
   parser. The 294/294 table fidelity is an upper bound, not a result on real-world PDFs.
-- The Claude and Gemini paths (descriptions, answers, vision OCR) are covered by tests against a stand-in
-  client and by a check of the SDK's request signature, but has not been run against the API.
+- The Gemini path has been run against the real API (results above). The Claude path is
+  covered only by tests against a stand-in client and a check of the SDK's request
+  signature. Neither path has used vision OCR for the scanned page: RapidOCR handled it.
 - RapidOCR read every number on the scanned page correctly but dropped spaces between some
   words ("Machinery&equipment"). The table-fidelity check ignores spacing and punctuation,
   so it does not show this.

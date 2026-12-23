@@ -7,11 +7,11 @@ import pytest
 
 from mmrag import evaluate, samples
 from mmrag.answer import ModelAnswerer, Evidence, OfflineAnswerer
-from mmrag.describe import ModelDescriber
+from mmrag.describe import ModelDescriber, OfflineDescriber
 from mmrag.embed import HashingEmbedder
 from mmrag.llm import ClaudeClient, LLMError, cost_usd
 from mmrag.models import FIGURE, TABLE, TEXT, Element, Usage
-from mmrag.pipeline import MULTIMODAL, TEXT_ONLY, baseline_chunks
+from mmrag.pipeline import MULTIMODAL, TEXT_ONLY, Pipeline, baseline_chunks
 from mmrag.questions import QUESTIONS
 from mmrag.store import Index, IndexMismatch
 
@@ -84,6 +84,20 @@ def test_reingesting_a_document_replaces_it(pipeline, corpus):
 def test_index_refuses_a_different_embedder(pipeline):
     with pytest.raises(IndexMismatch):
         Index(pipeline.index.root, HashingEmbedder(dimensions=64))
+
+
+def test_a_document_is_listed_only_once_fully_indexed(corpus, tmp_path, monkeypatch):
+    folder, _ = corpus
+    fresh = Pipeline(index_dir=tmp_path, embedder=HashingEmbedder(), describer=OfflineDescriber(),
+                     answerer=OfflineAnswerer(), ocr=None)
+
+    def die(chunks):
+        raise KeyboardInterrupt  # the run stops between the multimodal index and the baseline
+
+    monkeypatch.setattr(fresh.index, "add_baseline", die)
+    with pytest.raises(KeyboardInterrupt):
+        fresh.ingest(folder / samples.MANUAL_FILE)
+    assert Index(tmp_path, HashingEmbedder()).documents == {}  # a resumed run will ingest it again
 
 
 def test_evaluation_runs_and_table_fidelity_is_perfect(pipeline, corpus):

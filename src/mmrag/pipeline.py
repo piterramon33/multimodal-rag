@@ -169,7 +169,7 @@ class Pipeline:
             cost_usd=cost, fallback_descriptions=fallback_descriptions, warnings=warnings,
         )
         started = time.perf_counter()
-        self.index.add_document(parsed, pdf_path, report.to_dict())
+        self.index.add_document(parsed, pdf_path)
         report.index_seconds = time.perf_counter() - started
 
         started = time.perf_counter()
