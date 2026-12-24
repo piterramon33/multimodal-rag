@@ -94,38 +94,47 @@ Metrics: table question accuracy, number exact match, source correctness, parse 
 cost per page, plus retrieval hit rate and whether the gold number is present in the
 evidence handed to the answerer.
 
-### Results with a vision model (Gemini)
+### Results with a vision model (Claude and Gemini)
 
-Run on 2026-12-22/23 with `gemini-3.5-flash-lite` for figure descriptions and answers,
-MiniLM embeddings and RapidOCR. Both pipelines used the same model, so the difference comes
+Two runs, each using one model for figure descriptions and answers, with MiniLM embeddings
+and RapidOCR: `claude-opus-5-5` (effort `medium`) on 2026-12-24 and `gemini-3.5-flash-lite`
+on 2026-12-22/23. Within a run both pipelines used the same model, so the difference comes
 from what each one retrieves and hands it. Full output:
+`eval_results/report-claude-opus-5-5-all-minilm-l6-v2.md` and
 `eval_results/report-gemini-3-5-flash-lite-all-minilm-l6-v2.md`.
 
-| Metric | Multimodal | Text-only baseline |
-| --- | --- | --- |
-| Accuracy, all 20 questions | 20/20 | 14/20 |
-| Table question accuracy (incl. scanned) | 14/14 | 12/14 |
-| Chart questions | 5/5 | 1/5 |
-| Scanned-page questions | 2/2 | 0/2 |
-| Number exact match | 15/15 | 12/15 |
-| Source correctness | 20/20 | 17/20 |
-| Right page retrieved | 20/20 | 18/20 |
-| Seconds per question | 12.6 | 22.5 |
-| Cost per question (paid-tier list price) | $0.0012 | $0.0006 |
-| Cost per page ingested (figure descriptions) | about $0.0003 | none |
+| Metric | Multimodal, Claude | Text-only, Claude | Multimodal, Gemini | Text-only, Gemini |
+| --- | --- | --- | --- | --- |
+| Accuracy, all 20 questions | 20/20 | 15/20 | 20/20 | 14/20 |
+| Table question accuracy (incl. scanned) | 14/14 | 12/14 | 14/14 | 12/14 |
+| Chart questions | 5/5 | 2/5 | 5/5 | 1/5 |
+| Scanned-page questions | 2/2 | 0/2 | 2/2 | 0/2 |
+| Number exact match | 15/15 | 12/15 | 15/15 | 12/15 |
+| Source correctness | 20/20 | 18/20 | 20/20 | 17/20 |
+| Right page retrieved | 20/20 | 18/20 | 20/20 | 18/20 |
+| Seconds per question | 5.0 | 3.4 | 12.6 | 22.5 |
+| Cost per question | $0.014 | $0.011 | $0.0012 | $0.0006 |
+| Cost per page ingested (figure descriptions) | about $0.005 | none | about $0.0003 | none |
+
+Costs are list prices (Gemini: paid tier; on its free tier the run cost nothing). The whole
+Claude run cost $0.55, the Gemini run about $0.04. Seconds per question depend heavily on the
+machine, which was overloaded during the Gemini run.
 
 How to read this:
 
-- **Charts are where the image matters.** The model read values that exist only in the
-  pictures: a bar with no label (365, exact), a point on a pump curve (18 m), a pie share
-  (38%). The baseline answered "not in the sources" for those, rather than guessing. Its one
-  chart hit is the line chart, whose data labels are vector text inside the PDF.
+- **Charts are where the image matters.** Both models read values that exist only in the
+  pictures: a bar with no label (365), a point on a pump curve (18 m), a pie share (38%).
+  Claude marked its estimates as such ("~365", "~18 m"). For those, the baseline answered
+  "not in the sources" rather than guessing. Its chart hits are the line chart, whose data
+  labels are vector text inside the PDF, and, for Claude, the highest quarter, inferred from
+  the sentence "revenue rose in each quarter".
 - **On ruled and borderless tables the baseline also scored 12/12.** With a capable model,
   the numbers in flattened page text are enough for these small tables. The multimodal side
   adds exact citations to the table and the scanned page, which the baseline cannot see.
-- **The whole run cost about $0.04** at paid-tier prices (44 model calls); on the free tier it
-  cost nothing. One question (T11) needs a subtraction, so its answer is not printed
-  anywhere; the model computed it correctly.
+- **The two models land on the same answers here.** The questions are too few and too easy
+  to separate them; the difference that shows is cost (about 12x) and speed.
+- One question (T11) needs a subtraction, so its answer is not printed anywhere; both models
+  computed it correctly.
 - **Everything is synthetic and small:** two PDFs written alongside the parser, 20 questions.
   Treat these as a working demonstration, not a benchmark.
 
@@ -170,8 +179,7 @@ How to read this:
 
 To run it with a model, set `ANTHROPIC_API_KEY` or `GEMINI_API_KEY`, delete `.mmrag`, and
 run `mmrag eval` again. It writes `eval_results/report-<model>-<embedder>.md` beside the
-other reports. Expect roughly 44 model calls (4 figure descriptions, 40 answers). Claude has
-not been run yet.
+other reports. Expect roughly 44 model calls (4 figure descriptions, 40 answers).
 
 ### Checking numbers by hand
 
@@ -206,9 +214,8 @@ tests/                 64 tests, all offline
 
 - Everything has been verified only on the synthetic corpus, which was written alongside the
   parser. The 294/294 table fidelity is an upper bound, not a result on real-world PDFs.
-- The Gemini path has been run against the real API (results above). The Claude path is
-  covered only by tests against a stand-in client and a check of the SDK's request
-  signature. Neither path has used vision OCR for the scanned page: RapidOCR handled it.
+- Both the Claude and the Gemini paths have been run against the real APIs (results above).
+  Neither has used vision OCR for the scanned page: RapidOCR handled it.
 - RapidOCR read every number on the scanned page correctly but dropped spaces between some
   words ("Machinery&equipment"). The table-fidelity check ignores spacing and punctuation,
   so it does not show this.
