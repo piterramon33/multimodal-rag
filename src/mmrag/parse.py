@@ -163,10 +163,82 @@ def _take_caption(blocks: list[tuple[Box, str]], used: set[int], box: Box, prefe
     return " ".join(blocks[best[1]][1].split())
 
 
+_LEADER = re.compile(r"(?:\s*\.){2,}\s*$")  # dot leaders after a row label: "All households . . . ."
+
+
+def _table_words(page: pymupdf.Page, clip: Box) -> list[layout.Cell]:
+    """Words inside ``clip``, without footnote markers.
+
+    Superscript footnote markers are set smaller than the body and touch the word they mark,
+    so plain word extraction turns "2024" with footnote 2 into "20242". Characters well below
+    the median size are dropped before words are assembled.
+    """
+    chars: list[tuple[Box, str, float]] = []
+    for block in page.get_text("rawdict", clip=pymupdf.Rect(clip))["blocks"]:
+        for line in block.get("lines", []):
+            for span in line["spans"]:
+                chars.extend((tuple(ch["bbox"]), ch["c"], span["size"]) for ch in span["chars"])
+    sizes = sorted(size for _, c, size in chars if c.strip())
+    if not sizes:
+        return []
+    body = sizes[len(sizes) // 2]
+    words: list[layout.Cell] = []
+    current: layout.Cell | None = None
+    for box, char, size in chars:
+        if not char.strip() or size < 0.8 * body:
+            current = None
+            continue
+        if current and abs(box[1] - current.y0) < 2 and box[0] - current.x1 < 0.3 * (box[3] - box[1]):
+            current.text += char
+            current.x1, current.y1 = max(current.x1, box[2]), max(current.y1, box[3])
+        else:
+            current = layout.Cell(box[0], box[1], box[2], box[3], char)
+            words.append(current)
+    return words
+
+
+def _unpack_rows(page: pymupdf.Page, table: Any, raw: list[list[Any]]) -> list[list[Any]]:
+    """Split rows that hold many table rows at once.
+
+    Tables ruled only by column lines (no line between data rows, as in many statistical
+    reports) come out of ``find_tables`` with the whole body in one row, every cell a column
+    of values separated by newlines. Such a row is rebuilt from word positions: one output
+    row per printed line, each word placed in the column whose ruling contains it.
+    """
+    out: list[list[Any]] = []
+    for index, row in enumerate(raw):
+        stacked = sum(1 for cell in row if cell and len(str(cell).strip().splitlines()) >= 3)
+        cells = table.rows[index].cells if index < len(table.rows) else []
+        spans = [(c[0], c[2]) for c in cells if c is not None]
+        if stacked < 2 or len(spans) != len(row):
+            out.append(row)
+            continue
+        lines = layout.group_lines(_table_words(page, tuple(table.rows[index].bbox)))
+        for line in lines:
+            rebuilt = [""] * len(spans)
+            for word in line:
+                centre = (word.x0 + word.x1) / 2
+                column = min(
+                    range(len(spans)),
+                    key=lambda i: 0 if spans[i][0] <= centre <= spans[i][1]
+                    else min(abs(centre - spans[i][0]), abs(centre - spans[i][1])),
+                )
+                rebuilt[column] = f"{rebuilt[column]} {word.text}".strip()
+            rebuilt[0] = _LEADER.sub("", rebuilt[0]).strip()
+            if any(rebuilt):
+                out.append(rebuilt)
+    return out
+
+
+def table_rows(page: pymupdf.Page, table: Any) -> list[list[str]]:
+    """Clean rows of one detected table: packed rows rebuilt, spanning headers merged."""
+    return tables.merge_header_rows(tables.clean_rows(_unpack_rows(page, table, table.extract())))
+
+
 def _ruled_tables(page: pymupdf.Page) -> list[tuple[Box, list[list[str]]]]:
     found: list[tuple[Box, list[list[str]]]] = []
     for table in page.find_tables().tables:
-        rows = tables.clean_rows(table.extract())
+        rows = table_rows(page, table)
         if len(rows) >= 2 and len(rows[0]) >= 2:
             found.append((tuple(table.bbox), rows))
     return found

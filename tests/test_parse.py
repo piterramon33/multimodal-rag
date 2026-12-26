@@ -117,3 +117,46 @@ def test_real_ocr_reads_the_scanned_table(corpus):
     assert found, "no table rebuilt from the scanned page"
     cells = " ".join(" ".join(row) for row in _rows(parsed, found[0]))
     assert "84.5" in cells and "153.0" in cells
+
+
+def _statistical_table_page():
+    """A table ruled like many statistical reports: column lines only, no line between data
+    rows, a heading spanning two columns, and a footnote marker set small after a year."""
+    import pymupdf
+
+    doc = pymupdf.open()
+    page = doc.new_page(width=420, height=260)
+    xs, top, mid, head, bottom = [50, 150, 250, 350], 100, 115, 130, 190
+    for x in xs:
+        page.draw_line((x, mid if x == 250 else top), (x, bottom))
+    page.draw_line((50, top), (350, top))
+    page.draw_line((150, mid), (350, mid))
+    page.draw_line((50, head), (350, head))
+    page.draw_line((50, bottom), (350, bottom))
+    page.insert_text((55, 112), "Year", fontsize=9)
+    page.insert_text((180, 112), "2024 dollars", fontsize=9)
+    page.insert_text((155, 127), "Estimate", fontsize=9)
+    page.insert_text((255, 127), "Margin of error", fontsize=9)
+    for i, (year, value, margin) in enumerate([("2022", "10,500", "410"), ("2023", "20,250", "520"), ("2024", "30,125", "630")]):
+        y = 145 + 16 * i
+        page.insert_text((55, y), f"{year} . . . . .", fontsize=9)
+        page.insert_text((200, y), value, fontsize=9)
+        page.insert_text((300, y), margin, fontsize=9)
+    page.insert_text((76.5, 141 + 32), "3", fontsize=5)  # footnote marker glued to 2024
+    return doc, page
+
+
+def test_rows_packed_into_one_cell_are_rebuilt_and_spanning_headers_merged():
+    from mmrag.parse import table_rows
+
+    doc, page = _statistical_table_page()
+    # PyMuPDF's layout gate skips a table this small; real report tables pass it.
+    (table,) = page.find_tables(use_layout=False).tables
+    rows = table_rows(page, table)
+    doc.close()
+    assert rows == [
+        ["Year", "2024 dollars Estimate", "2024 dollars Margin of error"],
+        ["2022", "10,500", "410"],
+        ["2023", "20,250", "520"],
+        ["2024", "30,125", "630"],
+    ]

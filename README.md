@@ -138,6 +138,41 @@ How to read this:
 - **Everything is synthetic and small:** two PDFs written alongside the parser, 20 questions.
   Treat these as a working demonstration, not a benchmark.
 
+### Real document: U.S. Census Bureau report
+
+To check the system outside its own synthetic corpus, it was run on *Income in the United
+States: 2024* (U.S. Census Bureau, P60-286, September 2025): 58 pages, 5 charts, about 30
+pages of appendix tables, public domain. Twelve questions were written with answers read from
+the PDF. Nine of the answers also appear in the prose or are printed on a chart; three appear
+only in appendix tables. A source counts as correct only when the cited page prints the
+answer. Model: `gemini-3.5-flash-lite`. The PDF is not in the repository;
+`scripts/real_doc_eval.py` names its URL and reruns the test.
+
+| Metric | Multimodal, first run | Multimodal, after the parser fix | Text-only baseline |
+| --- | --- | --- | --- |
+| Correct, all 12 questions | 10/12 | **12/12** | 11/12 |
+| Correct, appendix-table-only answers | 1/3 | **3/3** | 2/3 |
+| Cited page prints the answer | 10/12 | **12/12** | 11/12 |
+| A retrieved page prints the answer | 12/12 | 12/12 | 12/12 |
+
+Ingest cost under one cent (9 figure descriptions) and took 15 minutes on this machine.
+Reports: `eval_results/real-doc/report-before-fix.md` and `report-after-fix.md`.
+
+**What the first run found.** The multimodal pipeline lost to the plain-text baseline on the
+appendix tables. Those tables have column rules but no line between data rows, so PyMuPDF's
+`find_tables` returned the whole table body as one row, every cell a stack of 30 values
+(`59,270 59,870 59,440 …`), and the model could not tell which value belonged to which row.
+Their three-level headers ("2024" → "Median income" → "Estimate | Margin of error") also came
+out as columns named `col_3`. Plain text kept the reading order, so the baseline did better.
+The synthetic corpus never showed this: every table there is fully ruled with one-line headers.
+
+**The fix** (`parse.py`, `tables.py`): a row that holds several stacked rows is rebuilt from
+word positions, one row per printed line, each word placed in the column whose rules contain
+it; superscript footnote markers are dropped by font size, so "2024" with footnote 2 no longer
+reads "20242"; spanning headers are folded into one name per column ("2024 Median income
+(dollars) Margin of error¹ (±)"). With that, the multimodal pipeline answered all three
+table-only questions and cited the right table each time.
+
 ### Offline runs (no vision model)
 
 These runs used **no vision model** and RapidOCR for the scanned
@@ -207,13 +242,17 @@ src/mmrag/pipeline.py  ingest / ask, and the text-only baseline
 src/mmrag/samples.py   synthetic corpus with known ground truth
 src/mmrag/questions.py the 20 questions
 src/mmrag/evaluate.py  scoring, report, hand-check worksheet
-tests/                 64 tests, all offline
+scripts/               real_doc_eval.py: the Census Bureau real-document test
+tests/                 66 tests, all offline
 ```
 
 ## Known limits
 
-- Everything has been verified only on the synthetic corpus, which was written alongside the
-  parser. The 294/294 table fidelity is an upper bound, not a result on real-world PDFs.
+- Testing covers the synthetic corpus, written alongside the parser, and one real 58-page
+  report. The 294/294 table fidelity is measured on the synthetic tables only. Other real
+  layouts (merged body cells, tables split across pages, rotated pages) are untested.
+- Footnote markers are removed by font size (under 80% of the table's median). A table that
+  sets real values in a smaller font would lose them.
 - Both the Claude and the Gemini paths have been run against the real APIs (results above).
   Neither has used vision OCR for the scanned page: RapidOCR handled it.
 - RapidOCR read every number on the scanned page correctly but dropped spaces between some

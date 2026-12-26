@@ -89,3 +89,19 @@ def test_split_markdown_separates_tables_from_text():
 def test_numbers_ignore_digits_glued_to_words():
     assert numbers_in("FY2025 net income was 1,412.5 for HX-250") == [1412.5, 250.0]
     assert "2025" in tokenize("FY2025") and "hx" in tokenize("HX-250")
+
+
+def test_merge_header_rows_folds_spanning_headings_into_column_names():
+    rows = [
+        ["Characteristic", "2023", "", "2024", ""],
+        ["", "Median income", "", "Median income", ""],
+        ["", "Estimate", "Margin of error", "Estimate", "Margin of error"],
+        ["All households", "82,690", "651", "83,730", "1,050"],
+    ]
+    assert tables.merge_header_rows(rows)[0] == [
+        "Characteristic",
+        "2023 Median income Estimate", "2023 Median income Margin of error",
+        "2024 Median income Estimate", "2024 Median income Margin of error",
+    ]
+    simple = [["Item", "Value"], ["Revenue", "100"], ["Cost", "60"]]
+    assert tables.merge_header_rows(simple) == simple

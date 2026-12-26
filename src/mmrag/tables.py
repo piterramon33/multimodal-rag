@@ -28,6 +28,45 @@ def clean_rows(rows: Sequence[Sequence[object]]) -> list[list[str]]:
     return [[row[i] for i in keep] for row in cleaned]
 
 
+def merge_header_rows(rows: list[list[str]]) -> list[list[str]]:
+    """Fold a header that spans several rows into one name per column.
+
+    Statistical tables group columns under spanning headings::
+
+        | Characteristic | 2024               |                    |
+        |                | Median income      |                    |
+        |                | Estimate           | Margin of error    |
+
+    The header is the first row plus the rows after it whose first cell is empty. A blank
+    cell under a spanning heading inherits the heading to its left, unless a row above starts
+    a new group in that column. The result here is "2024 Median income Estimate" and
+    "2024 Median income Margin of error".
+    """
+    if len(rows) < 3:
+        return rows
+    depth = 1
+    while depth < len(rows) - 1 and not rows[depth][0] and any(rows[depth][1:]):
+        depth += 1
+    if depth == 1:
+        return rows
+    header = rows[:depth]
+    filled: list[list[str]] = []
+    for level, row in enumerate(header):
+        line: list[str] = []
+        for column, cell in enumerate(row):
+            starts_group = any(header[upper][column] for upper in range(level))
+            line.append(cell or ("" if column == 0 or starts_group else line[column - 1]))
+        filled.append(line)
+    names: list[str] = []
+    for column in range(len(header[0])):
+        parts: list[str] = []
+        for line in filled:
+            if line[column] and line[column] not in parts:
+                parts.append(line[column])
+        names.append(" ".join(parts))
+    return [names, *rows[depth:]]
+
+
 def to_frame(rows: Sequence[Sequence[str]]) -> pd.DataFrame:
     """First row is the header. Blank or repeated header names are made unique."""
     header, body = list(rows[0]), [list(row) for row in rows[1:]]
