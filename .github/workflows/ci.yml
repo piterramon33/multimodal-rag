@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # The tests run offline: they use a hashing embedder, offline answerer and
+      # describer, and a local HTTP server instead of the Claude or Gemini APIs.
+      - name: Install
+        run: pip install -e ".[llm,gemini,ocr,dev]"
+
+      - name: Run tests
+        run: pytest

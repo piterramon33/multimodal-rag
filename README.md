@@ -1,5 +1,7 @@
 # Multimodal RAG for tables and images
 
+[![CI](https://github.com/piterramon33/multimodal-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/piterramon33/multimodal-rag/actions/workflows/ci.yml)
+
 A RAG system for PDFs whose answers live in tables, charts and images (annual reports,
 manuals). It answers questions that depend on a number inside a table or a figure and shows
 the page, table or figure it used.
