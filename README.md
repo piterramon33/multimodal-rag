@@ -175,6 +175,44 @@ reads "20242"; spanning headers are folded into one name per column ("2024 Media
 (dollars) Margin of error¹ (±)"). With that, the multimodal pipeline answered all three
 table-only questions and cited the right table each time.
 
+**Rotated pages.** Checking every table in the report, not just the ones the 12 questions
+touch, showed the fix had missed half of them: 17 of the 33 ruled tables still had cells
+holding several stacked values. Sixteen are the landscape tables, on pages rotated 90 degrees
+(22–35, 41, 42), which came out one character per row. PyMuPDF returns those tables' boxes as the page is displayed, but text,
+image and drawing positions in the unrotated page, so the rebuilt rows read characters in
+the wrong direction, and the tables' own text was indexed a second time as loose passages.
+Every position is now turned into displayed coordinates first. The fix also tightened the
+earlier heuristics: only cells holding a column of numbers are rebuilt (a row with wrapped
+text stays one row), a footnote marker is recognised by touching the word it marks rather
+than by font size alone (a whole column in smaller type is kept; "m" with a raised 2 reads
+"m²"), and a row of values with no label is not mistaken for a header.
+
+| Census tables, ruled (33) | Before | After |
+| --- | --- | --- |
+| Tables with cells holding several stacked values | 17 | **0** |
+
+**Held-out questions.** To test the rotated tables without tuning to them, 20 more questions
+were written after the fix, all answerable only from appendix tables, 15 of them on rotated
+pages (`scripts/real_doc_heldout.py`). Nothing was changed after seeing their results.
+
+| Held-out (20) | Multimodal | Text-only baseline |
+| --- | --- | --- |
+| Correct, all 20 | **17/20** | 2/20 |
+| Correct, rotated pages (15) | **12/15** | 1/15 |
+| Correct, upright pages (5) | **5/5** | 1/5 |
+| Cited page states the fact | **17/20** | 5/20 |
+| A retrieved page states the fact | 18/20 | 14/20 |
+
+The three misses are retrieval misses, not reading errors: the model was not handed the
+table part with the answer and said the sources did not contain it, rather than guessing.
+Two of them (2023 mean income, 2022 household count, both in the "ALL RACES" block of
+Table A-2) ask for a year other than the latest, and the third asks for a mean where the
+prose gives only the median. On the same rebuilt index the original 12 questions scored
+11/12 for both pipelines: the multimodal miss is R01 (2024 median household income), whose
+sentence sits in the report's "Highlights" box; its top six passages scored within 0.002 of
+each other and none held the sentence. It was answered correctly on the previous index.
+Reports: `eval_results/real-doc/heldout-report.md` and `report-after-rotation-fix.md`.
+
 ### Offline runs (no vision model)
 
 These runs used **no vision model** and RapidOCR for the scanned
@@ -244,17 +282,23 @@ src/mmrag/pipeline.py  ingest / ask, and the text-only baseline
 src/mmrag/samples.py   synthetic corpus with known ground truth
 src/mmrag/questions.py the 20 questions
 src/mmrag/evaluate.py  scoring, report, hand-check worksheet
-scripts/               real_doc_eval.py: the Census Bureau real-document test
-tests/                 66 tests, all offline
+scripts/               real_doc_eval.py and real_doc_heldout.py: the Census Bureau tests
+tests/                 71 tests, all offline
 ```
 
 ## Known limits
 
 - Testing covers the synthetic corpus, written alongside the parser, and one real 58-page
   report. The 294/294 table fidelity is measured on the synthetic tables only. Other real
-  layouts (merged body cells, tables split across pages, rotated pages) are untested.
-- Footnote markers are removed by font size (under 80% of the table's median). A table that
-  sets real values in a smaller font would lose them.
+  layouts (merged body cells, tables split across pages) are untested.
+- Retrieval is the weak point on the real report: all four multimodal misses there were
+  passages or table parts that were not retrieved, and near-tied scores make the top six
+  sensitive to small index changes.
+- A footnote marker is dropped when it is in a smaller font and touches a number on its left;
+  after a letter, a digit marker is kept as a superscript. A marker set apart from its word
+  would be read as a value.
+- The offline synthetic evaluation was not rerun after the rotated-page fix; the 294/294
+  cell-fidelity test, which runs in the suite, covers those tables.
 - Both the Claude and the Gemini paths have been run against the real APIs (results above).
   Neither has used vision OCR for the scanned page: RapidOCR handled it.
 - RapidOCR read every number on the scanned page correctly but dropped spaces between some

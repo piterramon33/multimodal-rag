@@ -105,3 +105,13 @@ def test_merge_header_rows_folds_spanning_headings_into_column_names():
     ]
     simple = [["Item", "Value"], ["Revenue", "100"], ["Cost", "60"]]
     assert tables.merge_header_rows(simple) == simple
+
+
+def test_merge_header_rows_leaves_unlabelled_value_rows_in_the_body():
+    total_first = [["Item", "Q1", "Q2"], ["", "120", "340"], ["Widgets", "5", "6"]]
+    assert tables.merge_header_rows(total_first) == total_first
+    by_year = [["Region", "Income", ""], ["", "2023", "2024"], ["North", "1", "2"]]
+    assert tables.merge_header_rows(by_year) == [
+        ["Region", "Income 2023", "Income 2024"],
+        ["North", "1", "2"],
+    ]

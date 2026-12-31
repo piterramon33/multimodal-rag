@@ -7,6 +7,7 @@ passage is split, and then only between rows, with the header repeated on every 
 
 from __future__ import annotations
 
+import re
 from collections.abc import Sequence
 
 import pandas as pd
@@ -28,6 +29,22 @@ def clean_rows(rows: Sequence[Sequence[object]]) -> list[list[str]]:
     return [[row[i] for i in keep] for row in cleaned]
 
 
+_YEAR = re.compile(r"(?:19|20)\d{2}")
+
+
+def _header_line(cells: Sequence[str]) -> bool:
+    """Cells that can continue a header: some text, or nothing but years.
+
+    A row of plain values under the header, such as an unlabelled total, is data.
+    """
+    filled = [cell for cell in cells if cell]
+    if not filled:
+        return False
+    return any(any(ch.isalpha() for ch in cell) for cell in filled) or all(
+        _YEAR.fullmatch(cell) for cell in filled
+    )
+
+
 def merge_header_rows(rows: list[list[str]]) -> list[list[str]]:
     """Fold a header that spans several rows into one name per column.
 
@@ -45,7 +62,7 @@ def merge_header_rows(rows: list[list[str]]) -> list[list[str]]:
     if len(rows) < 3:
         return rows
     depth = 1
-    while depth < len(rows) - 1 and not rows[depth][0] and any(rows[depth][1:]):
+    while depth < len(rows) - 1 and not rows[depth][0] and _header_line(rows[depth][1:]):
         depth += 1
     if depth == 1:
         return rows

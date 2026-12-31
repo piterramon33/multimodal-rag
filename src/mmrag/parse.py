@@ -25,7 +25,7 @@ import pymupdf
 from . import layout, tables
 from .models import FIGURE, TABLE, TEXT, Element, ParsedDocument
 from .ocr import split_markdown
-from .text import slugify
+from .text import is_numeric_cell, slugify
 
 CAPTION = re.compile(r"^\s*(table|figure|fig\.?|chart|exhibit|graph)\s*\d+", re.IGNORECASE)
 Box = tuple[float, float, float, float]
@@ -166,35 +166,78 @@ def _take_caption(blocks: list[tuple[Box, str]], used: set[int], box: Box, prefe
 _LEADER = re.compile(r"(?:\s*\.){2,}\s*$")  # dot leaders after a row label: "All households . . . ."
 
 
+_SUPERSCRIPT = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+
 def _table_words(page: pymupdf.Page, clip: Box) -> list[layout.Cell]:
-    """Words inside ``clip``, without footnote markers.
+    """Words inside ``clip``, with footnote markers taken off numbers.
 
     Superscript footnote markers are set smaller than the body and touch the word they mark,
-    so plain word extraction turns "2024" with footnote 2 into "20242". Characters well below
-    the median size are dropped before words are assembled.
+    so plain word extraction turns "2024" with footnote 2 into "20242". A character set well
+    below the size of the word it touches is not part of that word: after a digit it is
+    dropped (a footnote marker on a number), after a letter a digit becomes a superscript
+    ("m" + small "2" is "m²"; "alone" + marker "3" is "alone³", which still tokenizes as
+    "alone"). Only touching characters are compared, so a whole column set in smaller type
+    is kept.
     """
+    # Tables come back in the page's visual (rotated) coordinates, text in unrotated ones: on a
+    # landscape table printed on a rotated page every character would otherwise be its own line.
+    rotated = page.rotation % 360 != 0
+    region = pymupdf.Rect(clip) * page.derotation_matrix if rotated else pymupdf.Rect(clip)
     chars: list[tuple[Box, str, float]] = []
-    for block in page.get_text("rawdict", clip=pymupdf.Rect(clip))["blocks"]:
+    for block in page.get_text("rawdict", clip=region)["blocks"]:
         for line in block.get("lines", []):
             for span in line["spans"]:
-                chars.extend((tuple(ch["bbox"]), ch["c"], span["size"]) for ch in span["chars"])
-    sizes = sorted(size for _, c, size in chars if c.strip())
-    if not sizes:
-        return []
-    body = sizes[len(sizes) // 2]
-    words: list[layout.Cell] = []
+                for ch in span["chars"]:
+                    box = pymupdf.Rect(ch["bbox"])
+                    if rotated:
+                        box = box * page.rotation_matrix
+                    chars.append((tuple(box), ch["c"], span["size"]))
+    # Words of one size each, in content-stream order (a marker may be drawn anywhere in it).
+    words: list[tuple[layout.Cell, float]] = []
     current: layout.Cell | None = None
+    current_size = 0.0
     for box, char, size in chars:
-        if not char.strip() or size < 0.8 * body:
+        if not char.strip():
             current = None
             continue
-        if current and abs(box[1] - current.y0) < 2 and box[0] - current.x1 < 0.3 * (box[3] - box[1]):
+        if (
+            current is not None
+            and 0.8 * current_size <= size <= current_size / 0.8
+            and abs(box[1] - current.y0) < 2
+            and box[0] - current.x1 < 0.3 * (box[3] - box[1])
+        ):
             current.text += char
             current.x1, current.y1 = max(current.x1, box[2]), max(current.y1, box[3])
-        else:
-            current = layout.Cell(box[0], box[1], box[2], box[3], char)
-            words.append(current)
-    return words
+            continue
+        current, current_size = layout.Cell(box[0], box[1], box[2], box[3], char), size
+        words.append((current, size))
+
+    # A small word touching the right edge of a larger one is a marker on that word.
+    kept: list[layout.Cell] = []
+    for word, size in words:
+        anchor = next(
+            (
+                other
+                for other, other_size in words
+                if size < 0.8 * other_size
+                and -0.5 <= word.x0 - other.x1 < 0.3 * (other.y1 - other.y0)
+                and word.y0 < other.y1
+                and word.y1 > other.y0
+            ),
+            None,
+        )
+        if anchor is None:
+            kept.append(word)
+        elif word.text.isdigit() and anchor.text[-1:].isalpha():
+            anchor.text += word.text.translate(_SUPERSCRIPT)
+    return kept
+
+
+def _numeric_column(cell: Any) -> bool:
+    """A stacked cell that is a column of values: most of its printed lines are numbers."""
+    lines = [line.strip() for line in str(cell or "").splitlines() if line.strip()]
+    return len(lines) >= 3 and sum(is_numeric_cell(line) for line in lines) >= 0.8 * len(lines)
 
 
 def _unpack_rows(page: pymupdf.Page, table: Any, raw: list[list[Any]]) -> list[list[Any]]:
@@ -203,11 +246,13 @@ def _unpack_rows(page: pymupdf.Page, table: Any, raw: list[list[Any]]) -> list[l
     Tables ruled only by column lines (no line between data rows, as in many statistical
     reports) come out of ``find_tables`` with the whole body in one row, every cell a column
     of values separated by newlines. Such a row is rebuilt from word positions: one output
-    row per printed line, each word placed in the column whose ruling contains it.
+    row per printed line, each word placed in the column whose ruling contains it. A row
+    counts as packed only when at least two of its cells are columns of numbers, so a ruled
+    row whose cells merely wrap onto several lines of text stays one row.
     """
     out: list[list[Any]] = []
     for index, row in enumerate(raw):
-        stacked = sum(1 for cell in row if cell and len(str(cell).strip().splitlines()) >= 3)
+        stacked = sum(1 for cell in row if _numeric_column(cell))
         cells = table.rows[index].cells if index < len(table.rows) else []
         spans = [(c[0], c[2]) for c in cells if c is not None]
         if stacked < 2 or len(spans) != len(row):
@@ -224,7 +269,7 @@ def _unpack_rows(page: pymupdf.Page, table: Any, raw: list[list[Any]]) -> list[l
                     else min(abs(centre - spans[i][0]), abs(centre - spans[i][1])),
                 )
                 rebuilt[column] = f"{rebuilt[column]} {word.text}".strip()
-            rebuilt[0] = _LEADER.sub("", rebuilt[0]).strip()
+            rebuilt = [_LEADER.sub("", cell).strip() for cell in rebuilt]
             if any(rebuilt):
                 out.append(rebuilt)
     return out
@@ -249,7 +294,7 @@ def _figure_boxes(page: pymupdf.Page, table_boxes: list[Box]) -> list[Box]:
     page_box = tuple(page.rect)
     candidates: list[Box] = []
     for info in page.get_image_info():
-        box = tuple(pymupdf.Rect(info["bbox"]) & page.rect)
+        box = tuple(pymupdf.Rect(_visual(page, info["bbox"])) & page.rect)
         if box[2] - box[0] >= 60 and box[3] - box[1] >= 60:
             candidates.append(box)
     try:
@@ -257,7 +302,7 @@ def _figure_boxes(page: pymupdf.Page, table_boxes: list[Box]) -> list[Box]:
     except Exception:  # malformed vector content should not sink the page
         clusters = []
     for rect in clusters:
-        box = tuple(rect & page.rect)
+        box = tuple(pymupdf.Rect(_visual(page, rect)) & page.rect)
         if box[2] - box[0] < 80 or box[3] - box[1] < 60:
             continue  # rules, underlines, bullets
         if any(_inside(box, table, 0.5) or _inside(table, box, 0.8) for table in table_boxes):
@@ -291,15 +336,37 @@ def _borderless_tables(words: list[tuple], taken: list[Box]) -> list[tuple[Box, 
     return found
 
 
-def _parse_digital(builder: _Builder, page: pymupdf.Page, number: int) -> None:
-    blocks: list[tuple[Box, str]] = [
-        (tuple(b[:4]), b[4].strip())
+def _visual(page: pymupdf.Page, box: Any) -> Box:
+    """A box from text, image or drawing extraction in the page's visual coordinates.
+
+    PyMuPDF reports those in the unrotated page, while ``page.rect``, ``find_tables`` and
+    rendering use the page as displayed. On a rotated page the two never overlap, so a table's
+    own text would also come back as passages, read in the wrong order.
+    """
+    rect = pymupdf.Rect(box)
+    return tuple(rect * page.rotation_matrix if page.rotation % 360 else rect)
+
+
+def _page_blocks(page: pymupdf.Page) -> list[tuple[Box, str]]:
+    blocks = [
+        (_visual(page, b[:4]), b[4].strip())
         for b in page.get_text("blocks", sort=True)
         if b[6] == 0 and b[4].strip()
     ]
+    if page.rotation % 360:
+        blocks.sort(key=lambda item: (round(item[0][1]), item[0][0]))
+    return blocks
+
+
+def _page_words(page: pymupdf.Page) -> list[tuple]:
+    return [(*_visual(page, w[:4]), *w[4:]) for w in page.get_text("words")]
+
+
+def _parse_digital(builder: _Builder, page: pymupdf.Page, number: int) -> None:
+    blocks = _page_blocks(page)
     found = _ruled_tables(page)
     figures = _figure_boxes(page, [box for box, _ in found])
-    found += _borderless_tables(page.get_text("words"), [box for box, _ in found] + figures)
+    found += _borderless_tables(_page_words(page), [box for box, _ in found] + figures)
 
     used: set[int] = set()
     for box, rows in sorted(found, key=lambda item: item[0][1]):
@@ -308,7 +375,8 @@ def _parse_digital(builder: _Builder, page: pymupdf.Page, number: int) -> None:
         caption = _take_caption(blocks, used, box, "below")
         clip = pymupdf.Rect(box) + (-4, -4, 4, 4)
         png = page.get_pixmap(clip=clip & page.rect, dpi=builder.dpi).tobytes("png")
-        printed = " ".join(page.get_text("text", clip=pymupdf.Rect(box)).split())
+        region = pymupdf.Rect(box) * page.derotation_matrix if page.rotation % 360 else pymupdf.Rect(box)
+        printed = " ".join(page.get_text("text", clip=region).split())
         builder.add_figure(number, box, png, caption, printed)
 
     occupied = [box for box, _ in found] + figures
