@@ -240,7 +240,8 @@ have meant tuning to questions already seen.
 **Fresh questions.** Ten more appendix-table questions (F01–F10), with answers read from the
 PDF, were written before this retrieval ran on them. Both the retrieval check and the answers
 below were run on them once, after the rule was fixed. Answer-bearing element in the top six,
-on the rebuilt index (full ranks: `eval_results/real-doc/retrieval-check.md`):
+on the index rebuilt with the soft-hyphen fix, before the group column of the next section
+(second table in `eval_results/real-doc/retrieval-check.md`):
 
 | Retrieval, top six | Plain fusion (before) | New rule |
 | --- | --- | --- |
@@ -249,10 +250,11 @@ on the rebuilt index (full ranks: `eval_results/real-doc/retrieval-check.md`):
 | Held-out 20 (seen) | 17/20 | 18/20 |
 | **Fresh 10** | **2/10** | **7/10** |
 
-On the rebuilt index plain fusion also gets all 12 dev questions, so the 11/12 → 12/12 gain
+On that index plain fusion also gets all 12 dev questions, so the 11/12 → 12/12 gain
 in the answers below cannot be credited to the rule alone: the soft-hyphen fix landed in the
 same rebuild. The fresh set is where the rule shows: plain fusion put the answer in the top
-six for 2 of 10 questions, the new rule for 7.
+six for 2 of 10 questions, the new rule for 7. On the current index (first table in that file)
+plain fusion gets 11/12 dev questions and 5/10 fresh ones, against 12/12 and 9/10 for the rule.
 
 End to end, with `gemini-3.5-flash-lite`:
 
@@ -273,10 +275,11 @@ How to read this:
 
 - **The clean number is 7/10 against 1/10.** The baseline retrieves a page with the answer
   every time but cannot read a rotated or multi-level appendix table from flattened text.
-- **The rule also cost two seen questions.** On H07 and H08 (Black alone households, 2024)
-  the protected lexical slots brought in page 26, the "BLACK ALONE OR IN COMBINATION" block of
-  Table A-2, which shares every word of the question. The model took its number from there.
-  Before the change it answered both correctly from the summary table on page 21.
+- **Two seen questions got worse.** H07 and H08 (Black alone households, 2024) were answered
+  from page 26, the "BLACK ALONE OR IN COMBINATION" block of Table A-2, which shares every
+  word of the question; before, both were answered correctly from page 21. For H07 the new
+  rule brought page 26 into the six. For H08 page 26 was already among the pages retrieved
+  before, so its cause is not established; the index was rebuilt in the same step.
 - **The remaining misses are retrieval misses on near-identical pages.** Table A-2 runs over
   14 pages with the same title and columns, and the race group appears only as a row label
   inside the table, so those pages' summaries are nearly the same. F10 (White alone, 2011)
@@ -330,8 +333,9 @@ The same rebuilt index on the other sets, all of which have now been seen:
 | Fresh G 10 (run once) | **10/10** | 0/10 |
 
 The synthetic evaluation, rerun on a new index, kept 20/20 for the multimodal side. The
-remaining Census misses: H03 (2022 household count), where the right table is retrieved but
-the model answered nothing; H19, a digit misread (55,330 for 55,300) from the right page; and
+remaining Census misses: H03 (2022 household count), whose table part ranks 15th, still a
+retrieval miss; H19, answered 55,330 for 55,300 from the right page (55,330 is printed nowhere
+in the report; the page-50 table only gained a one-value `Group` column, "HOUSEHOLDS"); and
 F06, the Theil index, whose upright table on page 39 is still not retrieved. Its title is not
 picked up as a caption because it sits too far above the table.
 
@@ -414,7 +418,7 @@ src/mmrag/samples.py   synthetic corpus with known ground truth
 src/mmrag/questions.py the 20 questions
 src/mmrag/evaluate.py  scoring, report, hand-check worksheet
 scripts/               real_doc_eval.py, real_doc_heldout.py, retrieval_check.py: Census tests
-tests/                 79 tests, all offline
+tests/                 80 tests, all offline
 ```
 
 ## Known limits
@@ -428,8 +432,9 @@ tests/                 79 tests, all offline
 - A footnote marker is dropped when it is in a smaller font and touches a number on its left;
   after a letter, a digit marker is kept as a superscript. A marker set apart from its word
   would be read as a value.
-- The offline synthetic evaluation was not rerun after the rotated-page fix; the 294/294
-  cell-fidelity test, which runs in the suite, covers those tables.
+- The offline synthetic evaluation was not rerun after the rotated-page, retrieval and
+  group-column changes; the 294/294 cell-fidelity test, which runs in the suite, and the
+  Gemini synthetic rerun cover those tables.
 - Both the Claude and the Gemini paths have been run against the real APIs (results above).
   Neither has used vision OCR for the scanned page: RapidOCR handled it.
 - RapidOCR read every number on the scanned page correctly but dropped spaces between some

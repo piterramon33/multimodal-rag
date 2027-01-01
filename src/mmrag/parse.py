@@ -29,6 +29,8 @@ from .text import is_numeric_cell, slugify
 
 # "Table 3", "Figure 2", and appendix numbering such as "Table A-2" or "Table B4".
 CAPTION = re.compile(r"^\s*(table|figure|fig\.?|chart|exhibit|graph)\s*(?:[A-Z]-?)?\d+", re.IGNORECASE)
+# A label with no title of its own ("Table A-2."), whose title is the block below it.
+BARE_CAPTION = re.compile(CAPTION.pattern + r"[a-z]?[.:]?\s*$", re.IGNORECASE)
 Box = tuple[float, float, float, float]
 
 
@@ -170,7 +172,7 @@ def _take_caption(blocks: list[tuple[Box, str]], used: set[int], box: Box, prefe
         return ""
     used.add(best[1])
     caption = " ".join(blocks[best[1]][1].split())
-    if len(caption) <= 16:
+    if BARE_CAPTION.match(caption):
         # A bare label ("Table A-2.") whose title is the next block down: take the title too.
         label_box = blocks[best[1]][0]
         for index, (block, text) in enumerate(blocks):

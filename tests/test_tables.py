@@ -160,3 +160,17 @@ def test_appendix_table_numbers_are_captions():
     from mmrag.parse import CAPTION
     assert CAPTION.match("Table A-2.") and CAPTION.match("Table B4 Income") and CAPTION.match("Figure 3")
     assert not CAPTION.match("Tables are listed below")
+
+
+def test_a_bare_caption_label_takes_the_title_below_it_and_a_full_caption_does_not():
+    from mmrag.parse import _take_caption
+    table = (50.0, 200.0, 550.0, 400.0)
+    bare = [((50.0, 150.0, 120.0, 162.0), "Table A-2."),
+            ((50.0, 164.0, 500.0, 176.0), "Households by Total Money Income: 1967 to 2024"),
+            ((50.0, 178.0, 500.0, 190.0), "(Income in 2024 dollars)")]
+    used: set[int] = set()
+    assert _take_caption(bare, used, table, "above") == (
+        "Table A-2. Households by Total Money Income: 1967 to 2024")
+    full = [((50.0, 170.0, 200.0, 182.0), "Table 2: Costs"),
+            ((50.0, 184.0, 500.0, 196.0), "Figures in USD millions")]
+    assert _take_caption(full, set(), table, "above") == "Table 2: Costs"
