@@ -77,9 +77,29 @@ FRESH = [
     ("F09", "What was the median income of Hispanic households in 2014, in 2024 dollars?", 54690, [34]),
     ("F10", "What was the median income of White alone households in 2011, in 2024 dollars?", 70320, [24]),
 ]
+
+# A third set, written after the F results had been seen and before the continued-table
+# summaries were tried, and run once. All ten sit in Table A-2, which runs over 14 rotated
+# pages with the same title and columns; most ask for a row printed above the page's first
+# group label (the group continues from the previous page), or for a group whose name differs
+# from a neighbour's only by "or in combination". Values checked by hand against the page.
+FRESH2 = [
+    ("G01", "How many households of all races were there in 1980, in thousands?", 82370, [23]),
+    ("G02", "What was the mean income of White alone households in 2005, in 2024 dollars?", 101200, [24]),
+    ("G03", "What was the median income of White, not Hispanic households in 1998, in 2024 dollars?", 76620, [26]),
+    ("G04", "What was the median income of Black alone or in combination households in 2012, in 2024 dollars?", 44550, [27]),
+    ("G05", "How many Black alone households were there in 2003, in thousands?", 13630, [28]),
+    ("G06", "What was the median income of Asian alone households in 2008, in 2024 dollars?", 92020, [30]),
+    ("G07", "What was the median income of American Indian and Alaska Native alone households in 2015, in 2024 dollars?", 51430, [32]),
+    ("G08", "What was the mean income of White alone, not Hispanic households in 2012, in 2024 dollars?", 102800, [25]),
+    ("G09", "What was the median income of all households in 1970, in 2024 dollars?", 59040, [23, 38]),
+    ("G10", "What was the median income of Asian alone or in combination households in 2010, in 2024 dollars?", 88210, [29]),
+]
 SET = sys.argv[4] if len(sys.argv) > 4 else "heldout"
 if SET == "fresh":
     QUESTIONS = FRESH
+elif SET == "fresh2":
+    QUESTIONS = FRESH2
 N_ROT = sum(1 for q in QUESTIONS if q[3][0] in ROTATED)
 
 

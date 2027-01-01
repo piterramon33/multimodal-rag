@@ -41,6 +41,8 @@ for qid, q, gold, pages in literal(repo / "scripts" / "real_doc_heldout.py"):
     cases.append(("census-H (seen)", qid, q, lambda e, g=gold, p=set(pages): e.page in p and holds(e, g)))
 for qid, q, gold, pages in literal(repo / "scripts" / "real_doc_heldout.py", "FRESH"):
     cases.append(("census-F (fresh)", qid, q, lambda e, g=gold, p=set(pages): e.page in p and holds(e, g)))
+for qid, q, gold, pages in literal(repo / "scripts" / "real_doc_heldout.py", "FRESH2"):
+    cases.append(("census-G (fresh2)", qid, q, lambda e, g=gold, p=set(pages): e.page in p and holds(e, g)))
 for sq in SYNTHETIC:
     gold_pages = set(sq.sources)
     cases.append(("synthetic (dev)", sq.qid, sq.question, lambda e, gp=gold_pages: (e.source, e.page) in gp))
@@ -95,7 +97,7 @@ for set_name, qid, question, hit in cases:
         rank = next((r for r, i in enumerate(ranking, 1) if i in items and hit(items[i])), None)
         results.setdefault((set_name, name), []).append((qid, rank))
 
-sets = ["census-R (dev)", "synthetic (dev)", "census-H (seen)", "census-F (fresh)"]
+sets = ["census-R (dev)", "synthetic (dev)", "census-H (seen)", "census-F (fresh)", "census-G (fresh2)"]
 print(f"answer-bearing element in the top {K} (pool {max(4 * K, 20)})")
 print(f"{'variant':12s} " + " ".join(f"{s:>16s}" for s in sets))
 for name in VARIANTS:
