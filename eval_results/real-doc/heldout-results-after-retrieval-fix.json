@@ -1,0 +1,1182 @@
+{
+  "document": {
+    "doc_id": "p60-286",
+    "source": "p60-286.pdf",
+    "pages": 58,
+    "texts": 143,
+    "tables": 36,
+    "figures": 8,
+    "scanned_pages": [],
+    "parse_seconds": 633.435441200003,
+    "describe_seconds": 34.428490799999054,
+    "index_seconds": 104.60070329999871,
+    "baseline_seconds": 126.10134130000006,
+    "describer": "gemini-3.5-flash-lite",
+    "ocr": "rapidocr",
+    "llm_calls": 8,
+    "input_tokens": 11319,
+    "output_tokens": 1840,
+    "cost_usd": 0.0079957,
+    "fallback_descriptions": 0,
+    "warnings": [],
+    "parse_seconds_per_page": 10.921300710344878,
+    "cost_per_page": 0.00013785689655172414
+  },
+  "answerer": "gemini-3.5-flash-lite",
+  "rows": [
+    {
+      "mode": "multimodal",
+      "qid": "H01",
+      "question": "In 2024, what percent of all households had money income of $200,000 and over?",
+      "gold": 16.0,
+      "gold_pages": [
+        22
+      ],
+      "rotated": true,
+      "value": "16.0",
+      "answer": "In 2024, 16.0 percent of all households had money income of $200,000 and over.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p22 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        8,
+        9,
+        17,
+        22,
+        49,
+        51
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0026146,
+      "seconds": 7.3
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H02",
+      "question": "What was the mean income of all households in 2023, in 2024 dollars?",
+      "gold": 117500,
+      "gold_pages": [
+        22
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "The sources do not contain the mean income of all households in 2023, only median income figures.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p21 table"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        8,
+        9,
+        11,
+        21,
+        50
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.0021474,
+      "seconds": 2.7
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H03",
+      "question": "How many households were there in the United States in 2022, in thousands?",
+      "gold": 131400,
+      "gold_pages": [
+        22
+      ],
+      "rotated": true,
+      "value": "not provided",
+      "answer": "The sources provided do not contain the total number of households in the United States in 2022.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p46 table"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        7,
+        9,
+        22,
+        29,
+        32,
+        46
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0019649,
+      "seconds": 3.8
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H04",
+      "question": "What was the median income of households with a White alone householder in 2024?",
+      "gold": 88010,
+      "gold_pages": [
+        23,
+        8,
+        21,
+        51
+      ],
+      "rotated": true,
+      "value": "$88,010",
+      "answer": "In 2024, the median income of households with a White alone householder was $88,010.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p23 table",
+        "p21 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        8,
+        9,
+        21,
+        23,
+        25,
+        26
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0052426999999999994,
+      "seconds": 4.3
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H05",
+      "question": "What percent of White alone households had income under $15,000 in 2024?",
+      "gold": 6.0,
+      "gold_pages": [
+        23
+      ],
+      "rotated": true,
+      "value": "6.0",
+      "answer": "In 2024, 6.0 percent of White alone households had an income under $15,000.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p23 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        8,
+        9,
+        21,
+        23,
+        25,
+        26
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.005195099999999999,
+      "seconds": 3.3
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H06",
+      "question": "What was the mean income of White alone, not Hispanic households in 2024?",
+      "gold": 129800,
+      "gold_pages": [
+        25
+      ],
+      "rotated": true,
+      "value": "$129,800",
+      "answer": "The mean income of White alone, not Hispanic households in 2024 was $129,800.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p25 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        8,
+        9,
+        23,
+        25
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.003719,
+      "seconds": 4.0
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H07",
+      "question": "How many Black alone households were there in 2024, in thousands?",
+      "gold": 18590,
+      "gold_pages": [
+        27,
+        21,
+        50,
+        51
+      ],
+      "rotated": true,
+      "value": "19,740",
+      "answer": "In 2024, there were 19,740 thousand Black alone or in combination households.",
+      "insufficient": false,
+      "correct": false,
+      "cited": [
+        "p26 table"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        8,
+        9,
+        21,
+        26,
+        50
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0036866,
+      "seconds": 3.6
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H08",
+      "question": "What was the margin of error of the 2024 median income of Black alone households?",
+      "gold": 1244,
+      "gold_pages": [
+        27,
+        21,
+        51
+      ],
+      "rotated": true,
+      "value": "1,229 dollars",
+      "answer": "The margin of error for the 2024 median income of Black alone or in combination households was 1,229 dollars.",
+      "insufficient": false,
+      "correct": false,
+      "cited": [
+        "p26 table"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        8,
+        9,
+        21,
+        26,
+        50,
+        51
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0044857,
+      "seconds": 3.9
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H09",
+      "question": "What percent of Asian alone households had income of $200,000 and over in 2024?",
+      "gold": 29.3,
+      "gold_pages": [
+        29
+      ],
+      "rotated": true,
+      "value": "29.3",
+      "answer": "In 2024, 29.3 percent of Asian alone households had an income of $200,000 and over.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p29 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        8,
+        9,
+        23,
+        29,
+        31,
+        35
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0044792,
+      "seconds": 4.4
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H10",
+      "question": "What was the mean income of Asian alone households in 2024?",
+      "gold": 170300,
+      "gold_pages": [
+        29
+      ],
+      "rotated": true,
+      "value": "170,300 dollars",
+      "answer": "The mean income for Asian alone households in 2024 was 170,300 dollars.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p29 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        8,
+        9,
+        16,
+        29,
+        35
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0023472999999999996,
+      "seconds": 4.0
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H11",
+      "question": "What was the mean income of Hispanic households in 2024?",
+      "gold": 99340,
+      "gold_pages": [
+        33
+      ],
+      "rotated": true,
+      "value": "$99,340",
+      "answer": "In 2024, the mean income of Hispanic households was $99,340.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p33 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        8,
+        9,
+        22,
+        26,
+        33
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0022449,
+      "seconds": 4.6
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H12",
+      "question": "What was the median income of American Indian and Alaska Native alone households in 2024?",
+      "gold": 59050,
+      "gold_pages": [
+        31
+      ],
+      "rotated": true,
+      "value": "59,050 USD",
+      "answer": "The median income of American Indian and Alaska Native alone households in 2024 was 59,050 dollars.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p31 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        9,
+        16,
+        31,
+        32,
+        35,
+        45
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0028764,
+      "seconds": 3.9
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H13",
+      "question": "What was the mean logarithmic deviation of equivalence-adjusted income in 2024?",
+      "gold": 0.626,
+      "gold_pages": [
+        41
+      ],
+      "rotated": true,
+      "value": "0.626",
+      "answer": "The mean logarithmic deviation of equivalence-adjusted income in 2024 was 0.626.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p41 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        10,
+        12,
+        41,
+        42,
+        48
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0025112999999999997,
+      "seconds": 3.0
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H14",
+      "question": "What was the Theil index of equivalence-adjusted income in 2024?",
+      "gold": 0.403,
+      "gold_pages": [
+        41
+      ],
+      "rotated": true,
+      "value": "0.403",
+      "answer": "The Theil index of equivalence-adjusted income in 2024 was 0.403.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p41 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        10,
+        12,
+        41,
+        48
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0018651,
+      "seconds": 2.9
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H15",
+      "question": "What share of equivalence-adjusted income did the highest quintile receive in 2023, in percent?",
+      "gold": 50.4,
+      "gold_pages": [
+        41,
+        36
+      ],
+      "rotated": true,
+      "value": "50.4",
+      "answer": "In 2023, the highest quintile received 50.4 percent of equivalence-adjusted income.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p41 table",
+        "p36 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        12,
+        36,
+        41,
+        48,
+        52
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0025652999999999995,
+      "seconds": 2.7
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H16",
+      "question": "What were the median earnings in 2024 of Asian people with earnings?",
+      "gold": 67310,
+      "gold_pages": [
+        44
+      ],
+      "rotated": false,
+      "value": "$67,310",
+      "answer": "In 2024, the median earnings for Asian people with earnings were $67,310.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p44 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        9,
+        13,
+        14,
+        44
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0021836,
+      "seconds": 3.9
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H17",
+      "question": "What were the median earnings in 2023 of Black people with earnings?",
+      "gold": 44210,
+      "gold_pages": [
+        44
+      ],
+      "rotated": false,
+      "value": "44,210 dollars",
+      "answer": "The median earnings in 2023 for Black people with earnings were $44,210.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p44 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        8,
+        13,
+        14,
+        15,
+        44
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0018460999999999998,
+      "seconds": 3.0
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H18",
+      "question": "What were the median earnings in 2023 of women who worked full-time, year-round?",
+      "gold": 56670,
+      "gold_pages": [
+        46,
+        44
+      ],
+      "rotated": false,
+      "value": "$56,670",
+      "answer": "In 2023, the median earnings for women who worked full-time, year-round were $56,670.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p46 table",
+        "p13 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        12,
+        13,
+        14,
+        15,
+        46
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0021850999999999997,
+      "seconds": 2.2
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H19",
+      "question": "What was the median post-tax income in 2024 of family households with a female householder and no spouse present?",
+      "gold": 55300,
+      "gold_pages": [
+        50,
+        51
+      ],
+      "rotated": false,
+      "value": "55,300 dollars",
+      "answer": "The 2024 median post-tax income for family households with a female householder, no spouse present was $55,300.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p50 table",
+        "p51 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        8,
+        9,
+        48,
+        50,
+        51
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0026609,
+      "seconds": 3.8
+    },
+    {
+      "mode": "multimodal",
+      "qid": "H20",
+      "question": "What was the median post-tax income of married-couple households in 2024?",
+      "gold": 108700,
+      "gold_pages": [
+        50,
+        51
+      ],
+      "rotated": false,
+      "value": "108,700 dollars",
+      "answer": "In 2024, the median post-tax income of married-couple households was $108,700.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p50 table",
+        "p51 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        8,
+        9,
+        48,
+        49,
+        50,
+        51
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.002627,
+      "seconds": 4.0
+    },
+    {
+      "mode": "text_only",
+      "qid": "H01",
+      "question": "In 2024, what percent of all households had money income of $200,000 and over?",
+      "gold": 16.0,
+      "gold_pages": [
+        22
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "I am sorry, but the provided sources do not contain the percentage of all households with a money income of $200,000 and over in 2024.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        7,
+        22,
+        26,
+        28,
+        33,
+        51
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0009741,
+      "seconds": 4.1
+    },
+    {
+      "mode": "text_only",
+      "qid": "H02",
+      "question": "What was the mean income of all households in 2023, in 2024 dollars?",
+      "gold": 117500,
+      "gold_pages": [
+        22
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "The provided sources do not contain the mean income of all households in 2023.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        11,
+        21,
+        22,
+        50,
+        51
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0008784,
+      "seconds": 3.0
+    },
+    {
+      "mode": "text_only",
+      "qid": "H03",
+      "question": "How many households were there in the United States in 2022, in thousands?",
+      "gold": 131400,
+      "gold_pages": [
+        22
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "The sources provided do not contain the number of households in the United States in 2022.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        21,
+        26,
+        28,
+        30,
+        50,
+        51
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.0009286,
+      "seconds": 3.8
+    },
+    {
+      "mode": "text_only",
+      "qid": "H04",
+      "question": "What was the median income of households with a White alone householder in 2024?",
+      "gold": 88010,
+      "gold_pages": [
+        23,
+        8,
+        21,
+        51
+      ],
+      "rotated": true,
+      "value": "$92,530",
+      "answer": "Among the race groups, non-Hispanic White households had a median income of $92,530 in 2024.",
+      "insufficient": false,
+      "correct": false,
+      "cited": [
+        "p9 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        22,
+        26,
+        29,
+        34
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.001021,
+      "seconds": 3.4
+    },
+    {
+      "mode": "text_only",
+      "qid": "H05",
+      "question": "What percent of White alone households had income under $15,000 in 2024?",
+      "gold": 6.0,
+      "gold_pages": [
+        23
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "I am sorry, but the provided sources do not contain the specific percentage of White alone households that had income under $15,000 in 2024.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p9 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        22,
+        23,
+        24,
+        26,
+        29
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0010501,
+      "seconds": 3.9
+    },
+    {
+      "mode": "text_only",
+      "qid": "H06",
+      "question": "What was the mean income of White alone, not Hispanic households in 2024?",
+      "gold": 129800,
+      "gold_pages": [
+        25
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "I am sorry, but the provided sources do not contain the mean income for White alone, not Hispanic households in 2024.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        7,
+        9,
+        22,
+        23,
+        27,
+        29
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.000974,
+      "seconds": 5.0
+    },
+    {
+      "mode": "text_only",
+      "qid": "H07",
+      "question": "How many Black alone households were there in 2024, in thousands?",
+      "gold": 18590,
+      "gold_pages": [
+        27,
+        21,
+        50,
+        51
+      ],
+      "rotated": true,
+      "value": "null",
+      "answer": "I am sorry, but the provided sources do not contain the number of Black alone households in thousands for 2024.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        8,
+        9,
+        21,
+        29
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0008645,
+      "seconds": 4.5
+    },
+    {
+      "mode": "text_only",
+      "qid": "H08",
+      "question": "What was the margin of error of the 2024 median income of Black alone households?",
+      "gold": 1244,
+      "gold_pages": [
+        27,
+        21,
+        51
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "I am sorry, but the provided sources do not contain the margin of error for the 2024 median income of Black alone households.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        8,
+        9,
+        21,
+        22,
+        24,
+        29
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0009426,
+      "seconds": 3.8
+    },
+    {
+      "mode": "text_only",
+      "qid": "H09",
+      "question": "What percent of Asian alone households had income of $200,000 and over in 2024?",
+      "gold": 29.3,
+      "gold_pages": [
+        29
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "I am sorry, but the provided sources do not contain the percentage of Asian alone households with an income of $200,000 and over in 2024.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p29 text",
+        "p9 text",
+        "p22 text",
+        "p9 text",
+        "p24 text",
+        "p34 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        9,
+        22,
+        24,
+        29,
+        34
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.001105,
+      "seconds": 2.5
+    },
+    {
+      "mode": "text_only",
+      "qid": "H10",
+      "question": "What was the mean income of Asian alone households in 2024?",
+      "gold": 170300,
+      "gold_pages": [
+        29
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "I am sorry, but the sources do not contain the mean income for Asian alone households in 2024.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p9 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        22,
+        24,
+        29,
+        31
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0009874,
+      "seconds": 4.0
+    },
+    {
+      "mode": "text_only",
+      "qid": "H11",
+      "question": "What was the mean income of Hispanic households in 2024?",
+      "gold": 99340,
+      "gold_pages": [
+        33
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "The provided sources do not contain the mean income for Hispanic households in 2024.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p22 text",
+        "p33 text",
+        "p32 text",
+        "p23 text",
+        "p27 text",
+        "p24 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        22,
+        23,
+        24,
+        27,
+        32,
+        33
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0010726999999999998,
+      "seconds": 5.2
+    },
+    {
+      "mode": "text_only",
+      "qid": "H12",
+      "question": "What was the median income of American Indian and Alaska Native alone households in 2024?",
+      "gold": 59050,
+      "gold_pages": [
+        31
+      ],
+      "rotated": true,
+      "value": "59,050 USD",
+      "answer": "The median income of American Indian and Alaska Native alone households in 2024 was $59,050.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p31 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        16,
+        31,
+        35,
+        45
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0009943999999999999,
+      "seconds": 4.0
+    },
+    {
+      "mode": "text_only",
+      "qid": "H13",
+      "question": "What was the mean logarithmic deviation of equivalence-adjusted income in 2024?",
+      "gold": 0.626,
+      "gold_pages": [
+        41
+      ],
+      "rotated": true,
+      "value": "null",
+      "answer": "The sources do not contain the specific value for the mean logarithmic deviation of equivalence-adjusted income in 2024.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p41 text",
+        "p12 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        10,
+        12,
+        41,
+        42
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0007911999999999999,
+      "seconds": 3.8
+    },
+    {
+      "mode": "text_only",
+      "qid": "H14",
+      "question": "What was the Theil index of equivalence-adjusted income in 2024?",
+      "gold": 0.403,
+      "gold_pages": [
+        41
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "The sources do not contain the specific Theil index value for equivalence-adjusted income in 2024.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p41 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        12,
+        41,
+        42,
+        48
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0007521,
+      "seconds": 3.3
+    },
+    {
+      "mode": "text_only",
+      "qid": "H15",
+      "question": "What share of equivalence-adjusted income did the highest quintile receive in 2023, in percent?",
+      "gold": 50.4,
+      "gold_pages": [
+        41,
+        36
+      ],
+      "rotated": true,
+      "value": "46.6",
+      "answer": "In 2023, the highest quintile received a share of 46.6 percent of equivalence-adjusted income.",
+      "insufficient": false,
+      "correct": false,
+      "cited": [
+        "p52 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        12,
+        41,
+        42,
+        48,
+        49,
+        52
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0008574,
+      "seconds": 4.4
+    },
+    {
+      "mode": "text_only",
+      "qid": "H16",
+      "question": "What were the median earnings in 2024 of Asian people with earnings?",
+      "gold": 67310,
+      "gold_pages": [
+        44
+      ],
+      "rotated": false,
+      "value": "null",
+      "answer": "The sources provided do not contain the specific median earnings in 2024 for Asian people with earnings.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p13 text",
+        "p44 text",
+        "p14 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        5,
+        12,
+        13,
+        14,
+        44,
+        46
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0008608,
+      "seconds": 4.4
+    },
+    {
+      "mode": "text_only",
+      "qid": "H17",
+      "question": "What were the median earnings in 2023 of Black people with earnings?",
+      "gold": 44210,
+      "gold_pages": [
+        44
+      ],
+      "rotated": false,
+      "value": "",
+      "answer": "I am sorry, but the provided sources do not contain the median earnings in 2023 for Black people with earnings.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        13,
+        14,
+        15,
+        44
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0008331,
+      "seconds": 2.0
+    },
+    {
+      "mode": "text_only",
+      "qid": "H18",
+      "question": "What were the median earnings in 2023 of women who worked full-time, year-round?",
+      "gold": 56670,
+      "gold_pages": [
+        46,
+        44
+      ],
+      "rotated": false,
+      "value": "$57,520",
+      "answer": "The median earnings of women who worked full-time, year-round did not change significantly from 2023 to 2024, remaining at $57,520.",
+      "insufficient": false,
+      "correct": false,
+      "cited": [
+        "p13 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.0007731999999999999,
+      "seconds": 4.5
+    },
+    {
+      "mode": "text_only",
+      "qid": "H19",
+      "question": "What was the median post-tax income in 2024 of family households with a female householder and no spouse present?",
+      "gold": 55300,
+      "gold_pages": [
+        50,
+        51
+      ],
+      "rotated": false,
+      "value": "$55,300",
+      "answer": "The median post-tax income in 2024 for family households maintained by a female householder with no spouse present was $55,300.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p50 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        8,
+        9,
+        48,
+        50
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0009672,
+      "seconds": 4.8
+    },
+    {
+      "mode": "text_only",
+      "qid": "H20",
+      "question": "What was the median post-tax income of married-couple households in 2024?",
+      "gold": 108700,
+      "gold_pages": [
+        50,
+        51
+      ],
+      "rotated": false,
+      "value": "",
+      "answer": "The median post-tax income of married-couple households in 2024 is not provided in the sources.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        48,
+        50,
+        51,
+        52
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0008434,
+      "seconds": 8.7
+    }
+  ]
+}

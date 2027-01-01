@@ -17,6 +17,7 @@ from .models import FIGURE, TABLE, TEXT, Answer, Element, Hit, Usage
 from .ocr import get_ocr
 from .parse import page_text_blob, parse_pdf
 from .store import BASELINE, ELEMENTS, Index
+from .tables import join_soft_hyphens
 from .text import slugify
 
 MULTIMODAL, TEXT_ONLY = "multimodal", "text_only"
@@ -67,7 +68,7 @@ def baseline_chunks(pdf_path: str | Path, size: int = 900, overlap: int = 150) -
     doc_id = slugify(path.stem)
     chunks: list[Element] = []
     for page, text in enumerate(page_text_blob(path), start=1):
-        text = text.strip()
+        text = join_soft_hyphens(text).strip()
         start, number = 0, 1
         while start < len(text):
             piece = text[start : start + size].strip()

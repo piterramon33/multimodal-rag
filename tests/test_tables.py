@@ -115,3 +115,12 @@ def test_merge_header_rows_leaves_unlabelled_value_rows_in_the_body():
         ["Region", "Income 2023", "Income 2024"],
         ["North", "1", "2"],
     ]
+
+
+def test_soft_hyphen_and_the_break_after_it_are_removed():
+    from mmrag.tables import clean_rows, join_soft_hyphens
+
+    assert join_soft_hyphens("Number (thou\u00ad sands)") == "Number (thousands)"
+    assert join_soft_hyphens("house\u00adholds") == "households"
+    assert join_soft_hyphens("well-known 2023–24") == "well-known 2023–24"
+    assert clean_rows([["Number (thou\u00ad\n sands)", "131,400"]]) == [["Number (thousands)", "131,400"]]

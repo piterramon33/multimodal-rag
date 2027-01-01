@@ -61,6 +61,25 @@ QUESTIONS = [
     ("H20", "What was the median post-tax income of married-couple households in 2024?", 108700, [50, 51]),
 ]
 
+# A second held-out set, written after the H results had been seen and before the retrieval
+# change was tried, and run once. Every answer is printed only on table pages (checked by hand).
+FRESH = [
+    ("F01", "What was household income at the 70th percentile in 2024?", 135000, [37]),
+    ("F02", "What was household income at the 30th percentile in 2023, in 2024 dollars?", 49150, [37]),
+    ("F03", "What was the ratio of household income at the 50th percentile to the 10th percentile in 2023?", 4.25, [37]),
+    ("F04", "What was the mean household income of the highest quintile in 2024?", 316100, [39]),
+    ("F05", "What was the mean household income of the lowest quintile in 2023, in 2024 dollars?", 18100, [39]),
+    ("F06", "What was the Theil index of household money income in 2023?", 0.429, [39]),
+    ("F07", "What was the Atkinson index of household income with e=0.25 in 2024?", 0.105, [39]),
+    ("F08", "In 1989, what share of equivalence-adjusted income did the highest quintile receive, in percent?", 45.3, [42]),
+    ("F09", "What was the median income of Hispanic households in 2014, in 2024 dollars?", 54690, [34]),
+    ("F10", "What was the median income of White alone households in 2011, in 2024 dollars?", 70320, [24]),
+]
+SET = sys.argv[4] if len(sys.argv) > 4 else "heldout"
+if SET == "fresh":
+    QUESTIONS = FRESH
+N_ROT = sum(1 for q in QUESTIONS if q[3][0] in ROTATED)
+
 
 def printed(value: float, text: str) -> bool:
     return any(abs(n - value) < 1e-9 for n in numbers_in(text))
@@ -99,7 +118,7 @@ for mode in (MULTIMODAL, TEXT_ONLY):
               f"cited={r['cited'][:2]} source_ok={r['source_ok']}")
 
 out_dir.mkdir(parents=True, exist_ok=True)
-(out_dir / "heldout-results.json").write_text(
+(out_dir / f"{SET}-results.json").write_text(
     json.dumps({"document": doc_stats, "answerer": pipeline.answerer.name, "rows": rows}, indent=2), encoding="utf-8")
 
 
@@ -108,10 +127,10 @@ def rate(selected, key):
 
 
 lines = [
-    "# Held-out table questions: Census Bureau P60-286",
+    f"# Held-out table questions ({SET}): Census Bureau P60-286",
     "",
-    "20 questions written after the parser fixes, from the PDF's plain text, and not used to tune "
-    "anything. Every answer is only in an appendix table; 15 are on pages rotated 90 degrees. "
+    f"{len(QUESTIONS)} questions written from the PDF's plain text and not used to tune anything. "
+    f"Every answer is only in an appendix table; {N_ROT} are on pages rotated 90 degrees. "
     f"Answerer: `{pipeline.answerer.name}`. A source is correct only when the cited page states "
     "this fact (pages checked by hand), not merely when it prints the same number.",
     "",
@@ -122,9 +141,9 @@ lines = [
     "| --- | --- | --- |",
 ]
 for label, key, pick in [
-    ("Answer correct, all 20", "correct", lambda r: True),
-    ("Answer correct, rotated pages (15)", "correct", lambda r: r["rotated"]),
-    ("Answer correct, upright pages (5)", "correct", lambda r: not r["rotated"]),
+    (f"Answer correct, all {len(QUESTIONS)}", "correct", lambda r: True),
+    (f"Answer correct, rotated pages ({N_ROT})", "correct", lambda r: r["rotated"]),
+    (f"Answer correct, upright pages ({len(QUESTIONS) - N_ROT})", "correct", lambda r: not r["rotated"]),
     ("Cited page states the fact", "source_ok", lambda r: True),
     ("A retrieved page states the fact", "retrieved_ok", lambda r: True),
 ]:
@@ -138,6 +157,6 @@ for qid, question, gold, pages in QUESTIONS:
         return f"{(r['value'] or '(none)')[:40]} {mark}".replace("|", "/")
     lines.append(f"| {qid} | {question} | {gold} | {', '.join(map(str, pages))} | "
                  f"{cell(by[(MULTIMODAL, qid)])} | {cell(by[(TEXT_ONLY, qid)])} |")
-(out_dir / "heldout-report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+(out_dir / f"{SET}-report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("\n".join(lines[:14]), flush=True)
-stage("saved " + str(out_dir / "heldout-report.md"))
+stage("saved " + str(out_dir / f"{SET}-report.md"))

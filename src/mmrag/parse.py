@@ -349,7 +349,7 @@ def _visual(page: pymupdf.Page, box: Any) -> Box:
 
 def _page_blocks(page: pymupdf.Page) -> list[tuple[Box, str]]:
     blocks = [
-        (_visual(page, b[:4]), b[4].strip())
+        (_visual(page, b[:4]), tables.join_soft_hyphens(b[4]).strip())
         for b in page.get_text("blocks", sort=True)
         if b[6] == 0 and b[4].strip()
     ]

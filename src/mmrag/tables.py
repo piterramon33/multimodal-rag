@@ -15,10 +15,23 @@ import pandas as pd
 from .text import is_numeric_cell
 
 
+_SOFT_HYPHEN = re.compile("\u00ad\\s*")
+
+
+def join_soft_hyphens(text: str) -> str:
+    """Rejoin words split at a soft hyphen: "thou\u00ad sands" -> "thousands".
+
+    A soft hyphen marks where a typesetter may break a word, so it never belongs in the text;
+    left in, it splits the word and a question using the word no longer matches it.
+    """
+    return _SOFT_HYPHEN.sub("", text)
+
+
 def clean_rows(rows: Sequence[Sequence[object]]) -> list[list[str]]:
     """Normalise extracted cells and drop rows and columns that are entirely empty."""
     cleaned = [
-        [" ".join(str(cell).split()) if cell is not None else "" for cell in row] for row in rows
+        [" ".join(join_soft_hyphens(str(cell)).split()) if cell is not None else "" for cell in row]
+        for row in rows
     ]
     cleaned = [row for row in cleaned if any(row)]
     if not cleaned:

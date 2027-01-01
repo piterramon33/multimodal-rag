@@ -245,7 +245,7 @@ Table 4: Controller error codes
 
 Figure image: `originals/norvane-annual-report-2025/norvane-annual-report-2025-p004-figure1.png`
 
-> A vertical bar chart titled "Quarterly revenue, FY2025" displays quarterly revenue in USD millions on the vertical axis, ranging from 0 to 450, and quarters (Q1, Q2, Q3, Q4) on the horizontal axis. The blue bars show the following revenue values for each quarter: Q1 is ~318 million, Q2 is ~342 million, Q3 is ~365 million, and Q4 is ~387 million.
+> Bar chart titled "Quarterly revenue, FY2025" with the vertical axis representing "Revenue (USD millions)" scaled from 0 to 450 with major gridlines every 50 units and minor gridlines every 10 units. The horizontal axis displays four quarters of fiscal year 2025: Q1, Q2, Q3, and Q4. The revenue values for each quarter are as follows: Q1 is ~318 million, Q2 is ~342 million, Q3 is ~365 million, and Q4 is ~387 million.
 
 ## C02. Which quarter of FY2025 had the highest revenue?
 
@@ -256,18 +256,18 @@ Figure image: `originals/norvane-annual-report-2025/norvane-annual-report-2025-p
 
 Figure image: `originals/norvane-annual-report-2025/norvane-annual-report-2025-p004-figure1.png`
 
-> A vertical bar chart titled "Quarterly revenue, FY2025" displays quarterly revenue in USD millions on the vertical axis, ranging from 0 to 450, and quarters (Q1, Q2, Q3, Q4) on the horizontal axis. The blue bars show the following revenue values for each quarter: Q1 is ~318 million, Q2 is ~342 million, Q3 is ~365 million, and Q4 is ~387 million.
+> Bar chart titled "Quarterly revenue, FY2025" with the vertical axis representing "Revenue (USD millions)" scaled from 0 to 450 with major gridlines every 50 units and minor gridlines every 10 units. The horizontal axis displays four quarters of fiscal year 2025: Q1, Q2, Q3, and Q4. The revenue values for each quarter are as follows: Q1 is ~318 million, Q2 is ~342 million, Q3 is ~365 million, and Q4 is ~387 million.
 
 ## C03. What was the operating margin in 2021?
 
-- System answer: **12.1 percent**
+- System answer: **12.1%**
 - Expected: 12.1 %
 - Cited: norvane_annual_report_2025.pdf p5 figure
 - [ ] Checked against the document by hand
 
 Figure image: `originals/norvane-annual-report-2025/norvane-annual-report-2025-p005-figure1.png`
 
-> A line chart displays the operating margin percentage from 2019 to 2025. The horizontal axis represents the fiscal year, and the vertical axis represents the operating margin in percent, ranging from 8 to 18. The series shows data points for each year: 2019 at 11.2, 2020 at 9.8, 2021 at 12.1, 2022 at 13.0, 2023 at 13.7, 2024 at 14.7, and 2025 at 15.8.
+> This line chart illustrates the operating margin percentage from fiscal year 2019 to 2025. The horizontal axis represents the years, while the vertical axis shows the operating margin ranging from 8 to 18 percent. A single blue line with circular markers displays the following data points: 2019 at 11.2%, 2020 at 9.8%, 2021 at 12.1%, 2022 at 13.0%, 2023 at 13.7%, 2024 at 14.7%, and 2025 at 15.8%.
 
 ## C04. What share of employees work in Engineering?
 
@@ -278,7 +278,7 @@ Figure image: `originals/norvane-annual-report-2025/norvane-annual-report-2025-p
 
 Figure image: `originals/norvane-annual-report-2025/norvane-annual-report-2025-p004-figure2.png`
 
-> A pie chart titled "Headcount by function, FY2025" shows the share of employees by function at year end FY2025. The categories and their percentage values are: Engineering 38%, Manufacturing 31%, Sales & Marketing 14%, Services 11%, and Corporate 6%.
+> Figure 2 is a pie chart titled "Headcount by function, FY2025" showing the share of employees by function at year end FY2025. The categories and their corresponding headcount percentages are: Engineering 38%, Manufacturing 31%, Sales & Marketing 14%, Services 11%, and Corporate 6%.
 
 ## C05. What head does the HX-200 deliver at a flow of 40 m3/h?
 
@@ -289,7 +289,12 @@ Figure image: `originals/norvane-annual-report-2025/norvane-annual-report-2025-p
 
 Figure image: `originals/hx-series-pump-manual/hx-series-pump-manual-p003-figure1.png`
 
-> This line chart displays pump performance curves showing head in meters against flow in cubic meters per hour for the HX series at 2,900 rpm. The horizontal axis represents flow ($m^3/h$) ranging from 0 to 100 with major gridlines every 10 units. The vertical axis represents head ($m$) ranging from 0 to 50 with major gridlines every 5 units. Three series are plotted: HX-200 (blue), HX-250 (orange), and HX-300 (green). Approximate data points for HX-200 include: (0, 30), (20, 27), (40, 18), and zero flow at ~63. Approximate data points for HX-250 include: (0, 38), (20, 36), (40, 30), (60, 20), and zero flow at ~87. Approximate data points for HX-300 include: (0, 46), (20, 44), (40, 40), (60, 33), (80, 23), and (100, 11).
+> A line graph shows head in meters against flow in cubic meters per hour for three pump models in the HX series at 2,900 rpm: HX-200 (blue), HX-250 (orange), and HX-300 (green). The horizontal axis shows flow ranging from 0 to 100 m3/h, with grid lines every 5 units. The vertical axis shows head ranging from 0 to 50 m, with grid lines every 1 unit. 
+
+Data points read from the chart:
+- HX-200: (0, ~30), (10, ~29), (20, ~27), (30, ~23), (40, ~18), (50, ~11), (60, ~3), (63.5, 0)
+- HX-250: (0, ~38), (10, ~37.5), (20, ~36), (30, ~34), (40, ~30), (50, ~25.5), (60, ~20), (70, ~13.5), (80, ~7), (87, 0)
+- HX-300: (0, ~46), (10, ~45.5), (20, ~44.5), (30, ~42.5), (40, ~40), (50, ~37), (60, ~33), (70, ~28.5), (80, ~23.5), (90, ~18), (100, ~11)
 
 ## S01. How much capital expenditure went to machinery and equipment in FY2025?
 
@@ -329,7 +334,7 @@ Table4:Capital expenditurebycategory,FY2025(USDmillions)
 
 ## X01. In how many countries does Norvane operate?
 
-- System answer: **27**
+- System answer: **27 countries**
 - Expected: 27.0
 - Cited: norvane_annual_report_2025.pdf p1 text
 - [ ] Checked against the document by hand

@@ -35,7 +35,9 @@ question ─► retrieve (dense + lexical) ─► load the ORIGINAL table / imag
    Chroma. Each vector carries the id of the original CSV or PNG kept beside the index.
 5. **At question time the original goes to the model** (`answer.py`): the whole table as
    Markdown, the figure as an image. Retrieval fuses dense similarity with a lexical ranking,
-   because cell questions are made of exact labels such as `HX-250` or `FY2024`.
+   because cell questions are made of exact labels such as `HX-250` or `FY2024`. The top two
+   lexical hits and the top dense hit always make the final six; the other slots go by
+   reciprocal-rank fusion (see "Retrieval" below).
 6. **Sources are shown** (`app.py`): the original table or figure, next to the page render
    with the source outlined.
 7. **Scanned pages go through OCR** (`ocr.py`): local RapidOCR, or vision-model
@@ -99,28 +101,31 @@ evidence handed to the answerer.
 ### Results with a vision model (Claude and Gemini)
 
 Two runs, each using one model for figure descriptions and answers, with MiniLM embeddings
-and RapidOCR: `claude-opus-5-5` (effort `medium`) on 2026-12-24 and `gemini-3.5-flash-lite`
-on 2026-12-22/23. Within a run both pipelines used the same model, so the difference comes
-from what each one retrieves and hands it. Full output:
+and RapidOCR: `claude-opus-5-5` (effort `medium`) on 2026-12-24 and `gemini-3.5-flash-lite`,
+rerun on 2026-12-31 with the current retrieval. The Claude run used the earlier retrieval
+(plain fusion) and was not repeated, since it costs money. Within a run both pipelines used
+the same model, so the difference comes from what each one retrieves and hands it. Full output:
 `eval_results/report-claude-opus-5-5-all-minilm-l6-v2.md` and
 `eval_results/report-gemini-3-5-flash-lite-all-minilm-l6-v2.md`.
 
 | Metric | Multimodal, Claude | Text-only, Claude | Multimodal, Gemini | Text-only, Gemini |
 | --- | --- | --- | --- | --- |
-| Accuracy, all 20 questions | 20/20 | 15/20 | 20/20 | 14/20 |
+| Accuracy, all 20 questions | 20/20 | 15/20 | 20/20 | 15/20 |
 | Table question accuracy (incl. scanned) | 14/14 | 12/14 | 14/14 | 12/14 |
-| Chart questions | 5/5 | 2/5 | 5/5 | 1/5 |
+| Chart questions | 5/5 | 2/5 | 5/5 | 2/5 |
 | Scanned-page questions | 2/2 | 0/2 | 2/2 | 0/2 |
 | Number exact match | 15/15 | 12/15 | 15/15 | 12/15 |
-| Source correctness | 20/20 | 18/20 | 20/20 | 17/20 |
+| Source correctness | 20/20 | 18/20 | 20/20 | 18/20 |
 | Right page retrieved | 20/20 | 18/20 | 20/20 | 18/20 |
-| Seconds per question | 5.0 | 3.4 | 12.6 | 22.5 |
+| Seconds per question | 5.0 | 3.4 | 2.7 | 3.2 |
 | Cost per question | $0.014 | $0.011 | $0.0012 | $0.0006 |
 | Cost per page ingested (figure descriptions) | about $0.005 | none | about $0.0003 | none |
 
 Costs are list prices (Gemini: paid tier; on its free tier the run cost nothing). The whole
 Claude run cost $0.55, the Gemini run about $0.04. Seconds per question depend heavily on the
-machine, which was overloaded during the Gemini run.
+machine, which was overloaded during the first Gemini run (12.6 s and 22.5 s then). The first
+Gemini run, with plain fusion, scored the baseline 14/20, with 1/5 charts and 17/20 sources;
+the multimodal side was 20/20 both times.
 
 How to read this:
 
@@ -128,8 +133,8 @@ How to read this:
   pictures: a bar with no label (365), a point on a pump curve (18 m), a pie share (38%).
   Claude marked its estimates as such ("~365", "~18 m"). For those, the baseline answered
   "not in the sources" rather than guessing. Its chart hits are the line chart, whose data
-  labels are vector text inside the PDF, and, for Claude, the highest quarter, inferred from
-  the sentence "revenue rose in each quarter".
+  labels are vector text inside the PDF, and the highest quarter, inferred from the sentence
+  "revenue rose in each quarter".
 - **On ruled and borderless tables the baseline also scored 12/12.** With a capable model,
   the numbers in flattened page text are enough for these small tables. The multimodal side
   adds exact citations to the table and the scanned page, which the baseline cannot see.
@@ -213,6 +218,55 @@ sentence sits in the report's "Highlights" box; its top six passages scored with
 each other and none held the sentence. It was answered correctly on the previous index.
 Reports: `eval_results/real-doc/heldout-report.md` and `report-after-rotation-fix.md`.
 
+### Retrieval
+
+**What was wrong.** An offline check, with no model calls, ranked the element holding each
+answer. The lexical ranking had it in the top six for 30 of the 32 Census questions, and the
+dense ranking (MiniLM) for 17. Plain reciprocal-rank fusion weighs the two equally, so it
+buried lexical hits the dense side had never seen: R01 fell from lexical rank 1 to fused
+rank 6, H11 from 2 to 15. Separately, H03's column header "Number (thou-sands)" holds a soft
+hyphen (U+00AD, shown here as "-"), which split the word, so "thousands" matched nothing.
+
+**The change** (`store.py`, `tables.py`). The top two lexical hits and the top dense hit
+always make the final six, and the rest go by fused score. Soft hyphens are removed from
+table cells, passages and the baseline's chunks. The rule was picked among nine variants on
+the 12 original Census questions and the 20 synthetic ones only. One variant that scored
+higher on the held-out set was not picked, because choosing it would have meant tuning to
+questions already seen. Ranks for every variant: `eval_results/real-doc/retrieval-check.md`.
+
+**Fresh questions.** Ten more appendix-table questions (F01–F10) were written, with answers
+read from the PDF, before this retrieval ran on them, and run once. The held-out set above has
+now been seen, so its new figure is shown but is not a clean test. Model `gemini-3.5-flash-lite`,
+index rebuilt with the soft-hyphen fix.
+
+| Census report, after the retrieval change | Multimodal | Text-only baseline |
+| --- | --- | --- |
+| Original 12 (dev set) | **12/12** (was 11/12) | 11/12 |
+| Held-out 20 (seen) | 16/20 (was 17/20) | 2/20 |
+| **Fresh 10 (run once)** | **7/10** | 1/10 |
+| Fresh: cited page states the fact | 6/10 | 5/10 |
+| Fresh: a retrieved page states the fact | 6/10 | 9/10 |
+
+How to read this:
+
+- **The clean number is 7/10 against 1/10.** The baseline retrieves the right page more
+  often (9/10) but cannot read a rotated appendix table from flattened text.
+- **Two kinds of miss remain.** Some are retrieval misses: F06 (the Theil index, page 39),
+  F09 (a 2014 Hispanic median, page 34), and H02 and H03. H03's table now matches
+  "thousands" but still ranks 29th. The others are reading misses on near-identical tables.
+  Table A-2 runs over 14 pages with the same title and columns, and the race group appears
+  only as a row label inside the table. H07 and H08 were answered from the page for "BLACK
+  ALONE OR IN COMBINATION" instead of "BLACK ALONE"; F10 from page 23, which carries the
+  "WHITE ALONE" label, instead of page 24, which continues that block without it. H07 was
+  right in the previous run, so these are also sensitive to run-to-run variation.
+- **What would help next:** putting the group label and the table title into each
+  continued table's summary, so the summaries of these 14 pages stop being identical. This
+  was found after the fresh run, so testing it would need another fresh set.
+
+The synthetic evaluation with Gemini was rerun with this retrieval; the multimodal side kept
+20/20 (table above). Reports: `eval_results/real-doc/report-after-retrieval-fix.md`,
+`heldout-report-after-retrieval-fix.md` and `fresh-report.md`.
+
 ### Offline runs (no vision model)
 
 These runs used **no vision model** and RapidOCR for the scanned
@@ -283,7 +337,7 @@ src/mmrag/samples.py   synthetic corpus with known ground truth
 src/mmrag/questions.py the 20 questions
 src/mmrag/evaluate.py  scoring, report, hand-check worksheet
 scripts/               real_doc_eval.py and real_doc_heldout.py: the Census Bureau tests
-tests/                 71 tests, all offline
+tests/                 76 tests, all offline
 ```
 
 ## Known limits
@@ -291,9 +345,9 @@ tests/                 71 tests, all offline
 - Testing covers the synthetic corpus, written alongside the parser, and one real 58-page
   report. The 294/294 table fidelity is measured on the synthetic tables only. Other real
   layouts (merged body cells, tables split across pages) are untested.
-- Retrieval is the weak point on the real report: all four multimodal misses there were
-  passages or table parts that were not retrieved, and near-tied scores make the top six
-  sensitive to small index changes.
+- Retrieval is still the weak point on the real report. Several misses are table parts
+  that were not retrieved, and near-identical continued tables (Table A-2 over 14 pages) are
+  confused with each other. Near-tied scores make the top six sensitive to index changes.
 - A footnote marker is dropped when it is in a smaller font and touches a number on its left;
   after a letter, a digit marker is kept as a superscript. A marker set apart from its word
   would be read as a value.

@@ -32,6 +32,34 @@ from .text import tokenize
 
 ELEMENTS, BASELINE = "elements", "baseline"
 
+# How many of each ranking's top items always make the final list (see fuse_rankings).
+PROTECT_LEXICAL, PROTECT_DENSE = 2, 1
+
+
+def fuse_rankings(
+    dense: list[str], lexical: list[str], k: int, c: int = 60
+) -> tuple[list[str], dict[str, float]]:
+    """Combine a dense and a lexical ranking into the top ``k``.
+
+    Reciprocal-rank fusion alone ranks an item that is mediocre in both lists above one that is
+    first in one list and absent from the other. On a statistical report the dense model often
+    misses the table or sentence the lexical ranking puts first, and plain fusion pushed those
+    answers out of the top six. So the lexical top two and the dense top one are kept first,
+    and the remaining slots go by fusion score. Returns the ranked ids and every fused score.
+    """
+    fused: dict[str, float] = {}
+    for ranking in (dense, lexical):
+        for rank, item_id in enumerate(ranking):
+            fused[item_id] = fused.get(item_id, 0.0) + 1.0 / (c + rank)
+    by_score = sorted(fused, key=fused.__getitem__, reverse=True)
+    ranked: list[str] = []
+    for item_id in lexical[:PROTECT_LEXICAL] + dense[:PROTECT_DENSE] + by_score:
+        if len(ranked) == k:
+            break
+        if item_id not in ranked:
+            ranked.append(item_id)
+    return ranked, fused
+
 
 class IndexMismatch(RuntimeError):
     """The index was built with a different embedder than the one now configured."""
@@ -182,7 +210,7 @@ class Index:
         return sorted(scores, key=scores.__getitem__, reverse=True)[:limit]
 
     def search(self, question: str, k: int = 6, collection: str = ELEMENTS) -> list[tuple[Element, float]]:
-        """Top-k items by reciprocal-rank fusion of dense and lexical rankings."""
+        """Top-k items from the dense and lexical rankings, combined by ``fuse_rankings``."""
         items = self._items(collection)
         if not items:
             return []
@@ -190,13 +218,10 @@ class Index:
         result = self._collections[collection].query(
             query_embeddings=self.embedder.embed([question]), n_results=pool, include=["distances"]
         )
-        dense = result["ids"][0]
-        fused: dict[str, float] = {}
-        for ranking in (dense, self._lexical(collection, question, pool)):
-            for rank, item_id in enumerate(ranking):
-                fused[item_id] = fused.get(item_id, 0.0) + 1.0 / (60 + rank)
-        ranked = sorted(fused, key=fused.__getitem__, reverse=True)[:k]
-        return [(items[i], round(fused[i], 4)) for i in ranked if i in items]
+        dense = [i for i in result["ids"][0] if i in items]
+        lexical = [i for i in self._lexical(collection, question, pool) if i in items]
+        ranked, fused = fuse_rankings(dense, lexical, k)
+        return [(items[i], round(fused[i], 4)) for i in ranked]
 
     def counts(self) -> dict[str, int]:
         kinds = Counter(e.kind for e in self.elements.values())

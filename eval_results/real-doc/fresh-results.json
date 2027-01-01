@@ -1,0 +1,594 @@
+{
+  "document": {
+    "doc_id": "p60-286",
+    "source": "p60-286.pdf",
+    "pages": 58,
+    "texts": 143,
+    "tables": 36,
+    "figures": 8,
+    "scanned_pages": [],
+    "parse_seconds": 633.435441200003,
+    "describe_seconds": 34.428490799999054,
+    "index_seconds": 104.60070329999871,
+    "baseline_seconds": 126.10134130000006,
+    "describer": "gemini-3.5-flash-lite",
+    "ocr": "rapidocr",
+    "llm_calls": 8,
+    "input_tokens": 11319,
+    "output_tokens": 1840,
+    "cost_usd": 0.0079957,
+    "fallback_descriptions": 0,
+    "warnings": [],
+    "parse_seconds_per_page": 10.921300710344878,
+    "cost_per_page": 0.00013785689655172414
+  },
+  "answerer": "gemini-3.5-flash-lite",
+  "rows": [
+    {
+      "mode": "multimodal",
+      "qid": "F01",
+      "question": "What was household income at the 70th percentile in 2024?",
+      "gold": 135000,
+      "gold_pages": [
+        37
+      ],
+      "rotated": false,
+      "value": "135,000",
+      "answer": "In 2024, household income at the 70th percentile was 135,000.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p37 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        10,
+        11,
+        15,
+        17,
+        37
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0025402999999999997,
+      "seconds": 4.6
+    },
+    {
+      "mode": "multimodal",
+      "qid": "F02",
+      "question": "What was household income at the 30th percentile in 2023, in 2024 dollars?",
+      "gold": 49150,
+      "gold_pages": [
+        37
+      ],
+      "rotated": false,
+      "value": "49,150",
+      "answer": "In 2023, household income at the 30th percentile was 49,150.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p37 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        7,
+        10,
+        11,
+        15,
+        37,
+        54
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.00267,
+      "seconds": 3.2
+    },
+    {
+      "mode": "multimodal",
+      "qid": "F03",
+      "question": "What was the ratio of household income at the 50th percentile to the 10th percentile in 2023?",
+      "gold": 4.25,
+      "gold_pages": [
+        37
+      ],
+      "rotated": false,
+      "value": "4.25",
+      "answer": "In 2023, the ratio of household income at the 50th percentile to the 10th percentile was 4.25.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p36 table"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        10,
+        11,
+        15,
+        36,
+        52
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.0015653999999999998,
+      "seconds": 4.3
+    },
+    {
+      "mode": "multimodal",
+      "qid": "F04",
+      "question": "What was the mean household income of the highest quintile in 2024?",
+      "gold": 316100,
+      "gold_pages": [
+        39
+      ],
+      "rotated": false,
+      "value": "316,100",
+      "answer": "In 2024, the mean household income of the highest quintile was 316,100 USD.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p39 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        11,
+        12,
+        16,
+        39
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0027564,
+      "seconds": 2.9
+    },
+    {
+      "mode": "multimodal",
+      "qid": "F05",
+      "question": "What was the mean household income of the lowest quintile in 2023, in 2024 dollars?",
+      "gold": 18100,
+      "gold_pages": [
+        39
+      ],
+      "rotated": false,
+      "value": "18,100",
+      "answer": "In 2023, the mean household income of the lowest quintile was 18,100.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p39 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        11,
+        12,
+        17,
+        39,
+        49
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0027069,
+      "seconds": 2.0
+    },
+    {
+      "mode": "multimodal",
+      "qid": "F06",
+      "question": "What was the Theil index of household money income in 2023?",
+      "gold": 0.429,
+      "gold_pages": [
+        39
+      ],
+      "rotated": false,
+      "value": "",
+      "answer": "The sources do not contain the specific value for the Theil index of household money income in 2023.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p10 text",
+        "p12 text",
+        "p40 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        7,
+        10,
+        12,
+        15,
+        40
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.0007273,
+      "seconds": 1.7
+    },
+    {
+      "mode": "multimodal",
+      "qid": "F07",
+      "question": "What was the Atkinson index of household income with e=0.25 in 2024?",
+      "gold": 0.105,
+      "gold_pages": [
+        39
+      ],
+      "rotated": false,
+      "value": "0.105",
+      "answer": "In 2024, the Atkinson index of household income with e=0.25 was 0.105.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p39 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        12,
+        39,
+        41,
+        42
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0044522,
+      "seconds": 2.5
+    },
+    {
+      "mode": "multimodal",
+      "qid": "F08",
+      "question": "In 1989, what share of equivalence-adjusted income did the highest quintile receive, in percent?",
+      "gold": 45.3,
+      "gold_pages": [
+        42
+      ],
+      "rotated": true,
+      "value": "45.3",
+      "answer": "In 1989, the highest quintile received 45.3 percent of the equivalence-adjusted income.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p42 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        12,
+        41,
+        42,
+        48,
+        53
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0028732,
+      "seconds": 2.4
+    },
+    {
+      "mode": "multimodal",
+      "qid": "F09",
+      "question": "What was the median income of Hispanic households in 2014, in 2024 dollars?",
+      "gold": 54690,
+      "gold_pages": [
+        34
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "The sources do not contain the median income of Hispanic households in 2014 in 2024 dollars.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        8,
+        9,
+        21,
+        23,
+        50
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.0037445,
+      "seconds": 3.5
+    },
+    {
+      "mode": "multimodal",
+      "qid": "F10",
+      "question": "What was the median income of White alone households in 2011, in 2024 dollars?",
+      "gold": 70320,
+      "gold_pages": [
+        24
+      ],
+      "rotated": true,
+      "value": "85,260 USD",
+      "answer": "The median income for White alone households in 2011 was 85,260 USD.",
+      "insufficient": false,
+      "correct": false,
+      "cited": [
+        "p23 table"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        8,
+        9,
+        21,
+        23,
+        25,
+        29
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.0052787,
+      "seconds": 5.3
+    },
+    {
+      "mode": "text_only",
+      "qid": "F01",
+      "question": "What was household income at the 70th percentile in 2024?",
+      "gold": 135000,
+      "gold_pages": [
+        37
+      ],
+      "rotated": false,
+      "value": "",
+      "answer": "The sources provided do not contain the specific household income value at the 70th percentile in 2024.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p37 text",
+        "p38 text",
+        "p11 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        7,
+        11,
+        15,
+        37,
+        38
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0008626999999999999,
+      "seconds": 2.9
+    },
+    {
+      "mode": "text_only",
+      "qid": "F02",
+      "question": "What was household income at the 30th percentile in 2023, in 2024 dollars?",
+      "gold": 49150,
+      "gold_pages": [
+        37
+      ],
+      "rotated": false,
+      "value": "",
+      "answer": "I am sorry, but the provided sources do not contain the specific household income value at the 30th percentile for 2023.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        7,
+        11,
+        15,
+        37,
+        38
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0008251,
+      "seconds": 2.5
+    },
+    {
+      "mode": "text_only",
+      "qid": "F03",
+      "question": "What was the ratio of household income at the 50th percentile to the 10th percentile in 2023?",
+      "gold": 4.25,
+      "gold_pages": [
+        37
+      ],
+      "rotated": false,
+      "value": "7.38",
+      "answer": "The ratio of household income at the 50th percentile to the 10th percentile in 2023 was 7.38.",
+      "insufficient": false,
+      "correct": false,
+      "cited": [
+        "p53 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        7,
+        10,
+        15,
+        36,
+        52,
+        53
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.0010508,
+      "seconds": 2.1
+    },
+    {
+      "mode": "text_only",
+      "qid": "F04",
+      "question": "What was the mean household income of the highest quintile in 2024?",
+      "gold": 316100,
+      "gold_pages": [
+        39
+      ],
+      "rotated": false,
+      "value": "",
+      "answer": "The sources do not provide the mean household income of the highest quintile in 2024.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p39 text",
+        "p40 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        11,
+        12,
+        39,
+        40,
+        49
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0008332,
+      "seconds": 3.3
+    },
+    {
+      "mode": "text_only",
+      "qid": "F05",
+      "question": "What was the mean household income of the lowest quintile in 2023, in 2024 dollars?",
+      "gold": 18100,
+      "gold_pages": [
+        39
+      ],
+      "rotated": false,
+      "value": "",
+      "answer": "I am sorry, but the provided sources do not contain the mean household income of the lowest quintile for 2023.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        11,
+        12,
+        39,
+        40,
+        49
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0008131,
+      "seconds": 3.1
+    },
+    {
+      "mode": "text_only",
+      "qid": "F06",
+      "question": "What was the Theil index of household money income in 2023?",
+      "gold": 0.429,
+      "gold_pages": [
+        39
+      ],
+      "rotated": false,
+      "value": "",
+      "answer": "I am sorry, but the provided sources do not contain the Theil index value for household money income in 2023.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p39 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        10,
+        11,
+        12,
+        39
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0007879,
+      "seconds": 5.4
+    },
+    {
+      "mode": "text_only",
+      "qid": "F07",
+      "question": "What was the Atkinson index of household income with e=0.25 in 2024?",
+      "gold": 0.105,
+      "gold_pages": [
+        39
+      ],
+      "rotated": false,
+      "value": "0.105",
+      "answer": "In 2024, the Atkinson index of household income with e=0.25 was 0.105.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p39 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        12,
+        39,
+        40,
+        41,
+        42
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0010747999999999999,
+      "seconds": 2.6
+    },
+    {
+      "mode": "text_only",
+      "qid": "F08",
+      "question": "In 1989, what share of equivalence-adjusted income did the highest quintile receive, in percent?",
+      "gold": 45.3,
+      "gold_pages": [
+        42
+      ],
+      "rotated": true,
+      "value": "46.6",
+      "answer": "In 1989, the highest quintile received 46.6 percent of equivalence-adjusted income.",
+      "insufficient": false,
+      "correct": false,
+      "cited": [
+        "p52 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        12,
+        36,
+        41,
+        42,
+        48,
+        52
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0009113999999999999,
+      "seconds": 2.1
+    },
+    {
+      "mode": "text_only",
+      "qid": "F09",
+      "question": "What was the median income of Hispanic households in 2014, in 2024 dollars?",
+      "gold": 54690,
+      "gold_pages": [
+        34
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "The sources do not contain the median income for Hispanic households in 2014.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p9 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        22,
+        23,
+        24,
+        30,
+        34
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0010057,
+      "seconds": 3.6
+    },
+    {
+      "mode": "text_only",
+      "qid": "F10",
+      "question": "What was the median income of White alone households in 2011, in 2024 dollars?",
+      "gold": 70320,
+      "gold_pages": [
+        24
+      ],
+      "rotated": true,
+      "value": "null",
+      "answer": "I am sorry, but the sources do not contain the median income of White alone households specifically for 2011.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p24 text",
+        "p29 text",
+        "p22 text",
+        "p32 text",
+        "p26 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        9,
+        22,
+        24,
+        26,
+        29,
+        32
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0010876,
+      "seconds": 3.7
+    }
+  ]
+}

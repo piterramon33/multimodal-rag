@@ -9,25 +9,25 @@
 
 | Metric | Multimodal | Text-only baseline |
 | --- | --- | --- |
-| Accuracy, all 20 questions | 20/20 (100%) | 14/20 (70%) |
+| Accuracy, all 20 questions | 20/20 (100%) | 15/20 (75%) |
 | Table question accuracy | 14/14 (100%) | 12/14 (86%) |
 | Number exact match | 15/15 (100%) | 12/15 (80%) |
-| Source correctness | 20/20 (100%) | 17/20 (85%) |
+| Source correctness | 20/20 (100%) | 18/20 (90%) |
 | Retrieval hit (right page retrieved) | 20/20 (100%) | 18/20 (90%) |
 | Answer present in evidence | 17/18 (94%) | 13/18 (72%) |
 | Accuracy: table questions | 12/12 (100%) | 12/12 (100%) |
-| Accuracy: chart questions | 5/5 (100%) | 1/5 (20%) |
+| Accuracy: chart questions | 5/5 (100%) | 2/5 (40%) |
 | Accuracy: scanned questions | 2/2 (100%) | 0/2 (0%) |
 | Accuracy: text questions | 1/1 (100%) | 1/1 (100%) |
-| Seconds per question | 12.55 | 22.51 |
+| Seconds per question | 2.73 | 3.19 |
 | Cost per question | $0.0012 | $0.0006 |
 
 ## Parse time and cost per page
 
 | Document | Pages | Scanned | Tables | Figures | Parse s/page | Describe s | Model calls | Cost/page |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| norvane_annual_report_2025.pdf | 6 | 1 | 4 | 3 | 71.06 | 10.7 | 3 | $0.0003 |
-| hx_series_pump_manual.pdf | 4 | 0 | 4 | 1 | 2.24 | 124.6 | 1 | $0.0003 |
+| norvane_annual_report_2025.pdf | 6 | 1 | 4 | 3 | 3.59 | 8.2 | 3 | $0.0003 |
+| hx_series_pump_manual.pdf | 4 | 0 | 4 | 1 | 1.63 | 2.2 | 1 | $0.0003 |
 
 ## Table extraction fidelity (parsed cells vs the cells that were drawn)
 
@@ -60,11 +60,11 @@ Overall: **294/294** cells identical (100.0%).
 | T10 | After how many operating hours should the mechanical seal be replaced? | 8000.0 hours | 8,000 | yes | yes | 8,000 | yes | yes |
 | T11 | By how much did operating income increase from FY2024 to FY2025? | 32.0 USD millions | 32 USD millions | yes | yes | 32 USD millions | yes | yes |
 | T12 | What does controller error code E07 mean? | Motor overtemperature | Motor overtemperature | yes | yes | Motor overtemperature | yes | yes |
-| C01 | What was revenue in the third quarter of FY2025? | 365.0 USD millions (±12.0) | 365 USD millions | yes | yes | null | no | yes |
-| C02 | Which quarter of FY2025 had the highest revenue? | Q4 | Q4 | yes | yes | null | no | yes |
-| C03 | What was the operating margin in 2021? | 12.1 % | 12.1 percent | yes | yes | 12.1% | yes | yes |
-| C04 | What share of employees work in Engineering? | 38.0 % | 38% | yes | yes | (none) | no | no |
+| C01 | What was revenue in the third quarter of FY2025? | 365.0 USD millions (±12.0) | 365 USD millions | yes | yes | (none) | no | yes |
+| C02 | Which quarter of FY2025 had the highest revenue? | Q4 | Q4 | yes | yes | Q4 | yes | yes |
+| C03 | What was the operating margin in 2021? | 12.1 % | 12.1% | yes | yes | 12.1 % | yes | yes |
+| C04 | What share of employees work in Engineering? | 38.0 % | 38% | yes | yes | (none) | no | yes |
 | C05 | What head does the HX-200 deliver at a flow of 40 m3/h? | 18.0 m (±1.5) | 18 m | yes | yes | (none) | no | yes |
-| S01 | How much capital expenditure went to machinery and equipment in FY2025? | 84.5 USD millions | 84.5 USD millions | yes | yes | null | no | no |
+| S01 | How much capital expenditure went to machinery and equipment in FY2025? | 84.5 USD millions | 84.5 USD millions | yes | yes | (none) | no | no |
 | S02 | What was total capital expenditure in FY2025? | 153.0 USD millions | 153.0 USD millions | yes | yes | (none) | no | no |
-| X01 | In how many countries does Norvane operate? | 27.0 | 27 | yes | yes | 27 | yes | yes |
+| X01 | In how many countries does Norvane operate? | 27.0 | 27 countries | yes | yes | 27 | yes | yes |
