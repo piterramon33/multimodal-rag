@@ -15,20 +15,20 @@
       "scanned_pages": [
         6
       ],
-      "parse_seconds": 21.53270920000432,
-      "describe_seconds": 8.17735630000061,
-      "index_seconds": 2.1622557999999117,
-      "baseline_seconds": 1.3352601000005961,
+      "parse_seconds": 8.442072200006805,
+      "describe_seconds": 9.919480500000645,
+      "index_seconds": 1.2045920000091428,
+      "baseline_seconds": 0.6985126000072341,
       "describer": "gemini-3.5-flash-lite",
       "ocr": "rapidocr",
       "llm_calls": 3,
       "input_tokens": 3900,
-      "output_tokens": 345,
-      "cost_usd": 0.0020325,
+      "output_tokens": 341,
+      "cost_usd": 0.0020225,
       "fallback_descriptions": 0,
       "warnings": [],
-      "parse_seconds_per_page": 3.5887848666673867,
-      "cost_per_page": 0.00033875
+      "parse_seconds_per_page": 1.4070120333344676,
+      "cost_per_page": 0.00033708333333333333
     },
     "hx-series-pump-manual": {
       "doc_id": "hx-series-pump-manual",
@@ -38,20 +38,20 @@
       "tables": 4,
       "figures": 1,
       "scanned_pages": [],
-      "parse_seconds": 6.519632600002296,
-      "describe_seconds": 2.2047388999999384,
-      "index_seconds": 3.382090099999914,
-      "baseline_seconds": 2.0294515999994474,
+      "parse_seconds": 1.498554799996782,
+      "describe_seconds": 4.185780800005887,
+      "index_seconds": 0.9373909999994794,
+      "baseline_seconds": 0.5689064000034705,
       "describer": "gemini-3.5-flash-lite",
       "ocr": "rapidocr",
       "llm_calls": 1,
       "input_tokens": 1305,
-      "output_tokens": 383,
-      "cost_usd": 0.001349,
+      "output_tokens": 180,
+      "cost_usd": 0.0008415,
       "fallback_descriptions": 0,
       "warnings": [],
-      "parse_seconds_per_page": 1.629908150000574,
-      "cost_per_page": 0.00033725
+      "parse_seconds_per_page": 0.3746386999991955,
+      "cost_per_page": 0.000210375
     }
   },
   "modes": {
@@ -109,8 +109,8 @@
             "rate": 1.0
           }
         },
-        "seconds_per_question": 2.73,
-        "cost_per_question_usd": 0.00121
+        "seconds_per_question": 3.29,
+        "cost_per_question_usd": 0.00118
       },
       "questions": [
         {
@@ -123,7 +123,7 @@
           "tolerance": 0.0,
           "note": "",
           "value": "164 USD millions",
-          "answer": "Norvane's net income in FY2025 was USD 164 million.",
+          "answer": "Norvane's net income in FY2025 was 164 USD millions.",
           "insufficient": false,
           "cited": [
             "norvane_annual_report_2025.pdf p2 table",
@@ -137,8 +137,8 @@
             "norvane_annual_report_2025.pdf p2",
             "norvane_annual_report_2025.pdf p5"
           ],
-          "seconds": 3.73,
-          "cost_usd": 0.0012768999999999999,
+          "seconds": 5.87,
+          "cost_usd": 0.0012748,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -156,7 +156,7 @@
           "tolerance": 0.0,
           "note": "",
           "value": "496 USD millions",
-          "answer": "Gross profit in FY2024 was 496 USD millions.",
+          "answer": "The gross profit in FY2024 was 496 USD millions.",
           "insufficient": false,
           "cited": [
             "norvane_annual_report_2025.pdf p2 table"
@@ -167,8 +167,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p2"
           ],
-          "seconds": 2.22,
-          "cost_usd": 0.0012037999999999999,
+          "seconds": 4.65,
+          "cost_usd": 0.0012039,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -186,7 +186,7 @@
           "tolerance": 0.0,
           "note": "",
           "value": "248 USD millions",
-          "answer": "The Industrial Automation segment generated 248 USD millions in EMEA.",
+          "answer": "The Industrial Automation segment generated USD 248 million in EMEA.",
           "insufficient": false,
           "cited": [
             "norvane_annual_report_2025.pdf p3 table"
@@ -197,8 +197,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p3"
           ],
-          "seconds": 2.52,
-          "cost_usd": 0.0008183999999999999,
+          "seconds": 1.59,
+          "cost_usd": 0.0008163,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -216,7 +216,7 @@
           "tolerance": 0.0,
           "note": "Needs a comparison across a row, not a single cell.",
           "value": "Asia-Pacific",
-          "answer": "Energy Systems had its highest revenue in the Asia-Pacific region, with 178 USD millions.",
+          "answer": "Energy Systems achieved its highest revenue in the Asia-Pacific region with USD 178 million.",
           "insufficient": false,
           "cited": [
             "norvane_annual_report_2025.pdf p3 table"
@@ -227,8 +227,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p3"
           ],
-          "seconds": 1.65,
-          "cost_usd": 0.0008663,
+          "seconds": 4.16,
+          "cost_usd": 0.0008617,
           "correct": true,
           "exact": null,
           "source_ok": true,
@@ -257,8 +257,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p5"
           ],
-          "seconds": 2.56,
-          "cost_usd": 0.0011695,
+          "seconds": 2.1,
+          "cost_usd": 0.0011704,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -287,8 +287,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p5"
           ],
-          "seconds": 2.28,
-          "cost_usd": 0.0018292999999999998,
+          "seconds": 2.54,
+          "cost_usd": 0.0018280999999999998,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -306,7 +306,7 @@
           "tolerance": 0.0,
           "note": "Borderless table.",
           "value": "5,420",
-          "answer": "Norvane had 5,420 employees in 2021.",
+          "answer": "In 2021, Norvane had 5,420 employees according to the five-year summary.",
           "insufficient": false,
           "cited": [
             "norvane_annual_report_2025.pdf p5 table"
@@ -317,8 +317,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p5"
           ],
-          "seconds": 2.75,
-          "cost_usd": 0.0015318999999999999,
+          "seconds": 3.51,
+          "cost_usd": 0.001194,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -347,8 +347,8 @@
           "gold_sources": [
             "hx_series_pump_manual.pdf p1"
           ],
-          "seconds": 2.27,
-          "cost_usd": 0.0010355,
+          "seconds": 3.65,
+          "cost_usd": 0.0009746,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -377,8 +377,8 @@
           "gold_sources": [
             "hx_series_pump_manual.pdf p2"
           ],
-          "seconds": 3.81,
-          "cost_usd": 0.0010244000000000002,
+          "seconds": 1.58,
+          "cost_usd": 0.0009635,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -396,7 +396,7 @@
           "tolerance": 0.0,
           "note": "Borderless table.",
           "value": "8,000",
-          "answer": "The mechanical seal should be replaced after 8,000 operating hours.",
+          "answer": "The mechanical seal should be replaced after 8,000 operating hours according to the maintenance intervals table.",
           "insufficient": false,
           "cited": [
             "hx_series_pump_manual.pdf p3 table"
@@ -407,7 +407,7 @@
           "gold_sources": [
             "hx_series_pump_manual.pdf p3"
           ],
-          "seconds": 4.75,
+          "seconds": 1.43,
           "cost_usd": 0.0009341,
           "correct": true,
           "exact": true,
@@ -437,8 +437,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p2"
           ],
-          "seconds": 2.65,
-          "cost_usd": 0.0012597,
+          "seconds": 4.46,
+          "cost_usd": 0.0012327,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -456,7 +456,7 @@
           "tolerance": 0.0,
           "note": "Table of text cells.",
           "value": "Motor overtemperature",
-          "answer": "Controller error code E07 indicates motor overtemperature.",
+          "answer": "Error code E07 means that a motor overtemperature has occurred.",
           "insufficient": false,
           "cited": [
             "hx_series_pump_manual.pdf p4 table"
@@ -467,8 +467,8 @@
           "gold_sources": [
             "hx_series_pump_manual.pdf p4"
           ],
-          "seconds": 1.58,
-          "cost_usd": 0.0005742999999999999,
+          "seconds": 1.02,
+          "cost_usd": 0.0005817999999999999,
           "correct": true,
           "exact": null,
           "source_ok": true,
@@ -485,7 +485,7 @@
           "unit": "USD millions",
           "tolerance": 12.0,
           "note": "Bar chart without data labels: must be read off the axis.",
-          "value": "365 USD millions",
+          "value": "365 million USD",
           "answer": "Revenue in the third quarter of FY2025 was approximately 365 USD millions.",
           "insufficient": false,
           "cited": [
@@ -497,8 +497,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p4"
           ],
-          "seconds": 2.69,
-          "cost_usd": 0.0014898,
+          "seconds": 3.74,
+          "cost_usd": 0.0014873999999999998,
           "correct": true,
           "exact": null,
           "source_ok": true,
@@ -527,8 +527,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p4"
           ],
-          "seconds": 2.82,
-          "cost_usd": 0.001487,
+          "seconds": 4.45,
+          "cost_usd": 0.0014846,
           "correct": true,
           "exact": null,
           "source_ok": true,
@@ -546,7 +546,7 @@
           "tolerance": 0.0,
           "note": "Vector line chart with printed data labels.",
           "value": "12.1%",
-          "answer": "According to the operating margin chart, the operating margin in 2021 was 12.1%.",
+          "answer": "The operating margin in 2021 was 12.1%.",
           "insufficient": false,
           "cited": [
             "norvane_annual_report_2025.pdf p5 figure"
@@ -557,8 +557,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p5"
           ],
-          "seconds": 3.2,
-          "cost_usd": 0.0008535,
+          "seconds": 2.97,
+          "cost_usd": 0.0008372,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -576,7 +576,7 @@
           "tolerance": 0.0,
           "note": "Pie chart with printed labels.",
           "value": "38%",
-          "answer": "According to the headcount breakdown by function for FY2025, the share of employees who work in Engineering is 38%.",
+          "answer": "According to Figure 2, the share of employees in Engineering at year end FY2025 is 38%.",
           "insufficient": false,
           "cited": [
             "norvane_annual_report_2025.pdf p4 figure"
@@ -587,8 +587,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p4"
           ],
-          "seconds": 1.69,
-          "cost_usd": 0.000842,
+          "seconds": 3.28,
+          "cost_usd": 0.0008366999999999999,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -606,7 +606,7 @@
           "tolerance": 1.5,
           "note": "Performance curve: follow the right line to the axis.",
           "value": "18 m",
-          "answer": "At a flow of 40 m3/h, the HX-200 delivers a head of approximately 18 m.",
+          "answer": "At a flow of 40 m3/h, the HX-200 pump delivers a head of approximately 18 m.",
           "insufficient": false,
           "cited": [
             "hx_series_pump_manual.pdf p3 figure"
@@ -617,8 +617,8 @@
           "gold_sources": [
             "hx_series_pump_manual.pdf p3"
           ],
-          "seconds": 2.28,
-          "cost_usd": 0.0013662000000000001,
+          "seconds": 2.98,
+          "cost_usd": 0.0013075,
           "correct": true,
           "exact": null,
           "source_ok": true,
@@ -647,8 +647,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p6"
           ],
-          "seconds": 2.72,
-          "cost_usd": 0.0015402,
+          "seconds": 4.17,
+          "cost_usd": 0.0015378,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -666,7 +666,7 @@
           "tolerance": 0.0,
           "note": "Scanned page.",
           "value": "153.0 USD millions",
-          "answer": "The total capital expenditure in FY2025 was 153.0 USD millions.",
+          "answer": "The total capital expenditure for FY2025 was 153.0 USD millions.",
           "insufficient": false,
           "cited": [
             "norvane_annual_report_2025.pdf p6 table"
@@ -677,8 +677,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p6"
           ],
-          "seconds": 3.13,
-          "cost_usd": 0.0015365,
+          "seconds": 4.83,
+          "cost_usd": 0.0015505999999999999,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -695,8 +695,8 @@
           "unit": "",
           "tolerance": 0.0,
           "note": "Control: plain prose.",
-          "value": "27 countries",
-          "answer": "Norvane Industries operates in 27 countries as of the end of fiscal 2025.",
+          "value": "27",
+          "answer": "Norvane Industries operates in 27 countries.",
           "insufficient": false,
           "cited": [
             "norvane_annual_report_2025.pdf p1 text"
@@ -707,8 +707,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p1"
           ],
-          "seconds": 3.24,
-          "cost_usd": 0.0015309,
+          "seconds": 2.74,
+          "cost_usd": 0.0014985,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -737,8 +737,8 @@
         },
         "source_correctness": {
           "n": 20,
-          "hits": 18,
-          "rate": 0.9
+          "hits": 17,
+          "rate": 0.85
         },
         "retrieval_hit": {
           "n": 20,
@@ -772,7 +772,7 @@
             "rate": 1.0
           }
         },
-        "seconds_per_question": 3.19,
+        "seconds_per_question": 2.83,
         "cost_per_question_usd": 0.00063
       },
       "questions": [
@@ -786,7 +786,7 @@
           "tolerance": 0.0,
           "note": "",
           "value": "164 USD millions",
-          "answer": "Norvane's net income in FY2025 was 164 million US dollars.",
+          "answer": "Norvane's net income in FY2025 was USD 164 million.",
           "insufficient": false,
           "cited": [
             "norvane_annual_report_2025.pdf p2 text",
@@ -800,8 +800,8 @@
             "norvane_annual_report_2025.pdf p2",
             "norvane_annual_report_2025.pdf p5"
           ],
-          "seconds": 1.61,
-          "cost_usd": 0.0006328999999999999,
+          "seconds": 3.5,
+          "cost_usd": 0.0006303999999999999,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -819,7 +819,7 @@
           "tolerance": 0.0,
           "note": "",
           "value": "496 USD millions",
-          "answer": "The gross profit in FY2024 was 496 USD millions.",
+          "answer": "In FY2024, the gross profit was 496 USD millions.",
           "insufficient": false,
           "cited": [
             "norvane_annual_report_2025.pdf p2 text"
@@ -830,8 +830,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p2"
           ],
-          "seconds": 2.38,
-          "cost_usd": 0.0006039,
+          "seconds": 2.54,
+          "cost_usd": 0.0006064,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -860,7 +860,7 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p3"
           ],
-          "seconds": 1.85,
+          "seconds": 7.15,
           "cost_usd": 0.0006117000000000001,
           "correct": true,
           "exact": true,
@@ -879,7 +879,7 @@
           "tolerance": 0.0,
           "note": "Needs a comparison across a row, not a single cell.",
           "value": "Asia-Pacific",
-          "answer": "In FY2025, Energy Systems had its highest revenue in the Asia-Pacific region with USD 178 million.",
+          "answer": "Energy Systems had its highest revenue in the Asia-Pacific region, generating 178 USD millions.",
           "insufficient": false,
           "cited": [
             "norvane_annual_report_2025.pdf p3 text"
@@ -890,8 +890,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p3"
           ],
-          "seconds": 1.35,
-          "cost_usd": 0.0006238999999999999,
+          "seconds": 3.33,
+          "cost_usd": 0.0006089,
           "correct": true,
           "exact": null,
           "source_ok": true,
@@ -920,7 +920,7 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p5"
           ],
-          "seconds": 1.54,
+          "seconds": 3.52,
           "cost_usd": 0.0006067000000000001,
           "correct": true,
           "exact": true,
@@ -939,7 +939,7 @@
           "tolerance": 0.0,
           "note": "Borderless table.",
           "value": "1.04 USD",
-          "answer": "The dividend per share paid for 2025 was USD 1.04.",
+          "answer": "The dividend per share paid for 2025 was 1.04 USD.",
           "insufficient": false,
           "cited": [
             "norvane_annual_report_2025.pdf p5 text"
@@ -950,7 +950,7 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p5"
           ],
-          "seconds": 1.81,
+          "seconds": 3.38,
           "cost_usd": 0.0006095,
           "correct": true,
           "exact": true,
@@ -980,7 +980,7 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p5"
           ],
-          "seconds": 2.28,
+          "seconds": 3.83,
           "cost_usd": 0.0006075999999999999,
           "correct": true,
           "exact": true,
@@ -999,7 +999,7 @@
           "tolerance": 0.0,
           "note": "",
           "value": "10.0 bar",
-          "answer": "The maximum pressure of the HX-250 pump is 10.0 bar.",
+          "answer": "The maximum pressure of the HX-250 pump is 10.0 bar according to the technical specifications table.",
           "insufficient": false,
           "cited": [
             "hx_series_pump_manual.pdf p1 text"
@@ -1010,8 +1010,8 @@
           "gold_sources": [
             "hx_series_pump_manual.pdf p1"
           ],
-          "seconds": 5.76,
-          "cost_usd": 0.0006215,
+          "seconds": 3.31,
+          "cost_usd": 0.0006365,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -1040,7 +1040,7 @@
           "gold_sources": [
             "hx_series_pump_manual.pdf p2"
           ],
-          "seconds": 1.3,
+          "seconds": 1.05,
           "cost_usd": 0.0006130999999999999,
           "correct": true,
           "exact": true,
@@ -1070,7 +1070,7 @@
           "gold_sources": [
             "hx_series_pump_manual.pdf p3"
           ],
-          "seconds": 2.76,
+          "seconds": 2.8,
           "cost_usd": 0.0007277999999999999,
           "correct": true,
           "exact": true,
@@ -1089,7 +1089,7 @@
           "tolerance": 0.0,
           "note": "Needs two cells and a subtraction.",
           "value": "32 USD millions",
-          "answer": "Operating income increased by 32 USD millions from FY2024 to FY2025 (223 USD millions minus 191 USD millions).",
+          "answer": "Operating income increased by 32 USD millions from FY2024 (191 USD millions) to FY2025 (223 USD millions).",
           "insufficient": false,
           "cited": [
             "norvane_annual_report_2025.pdf p2 text"
@@ -1100,7 +1100,7 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p2"
           ],
-          "seconds": 1.2,
+          "seconds": 3.36,
           "cost_usd": 0.0006867,
           "correct": true,
           "exact": true,
@@ -1119,7 +1119,7 @@
           "tolerance": 0.0,
           "note": "Table of text cells.",
           "value": "Motor overtemperature",
-          "answer": "According to Table 4, controller error code E07 means motor overtemperature.",
+          "answer": "Controller error code E07 means that the motor is overtemperature.",
           "insufficient": false,
           "cited": [
             "hx_series_pump_manual.pdf p4 text"
@@ -1130,8 +1130,8 @@
           "gold_sources": [
             "hx_series_pump_manual.pdf p4"
           ],
-          "seconds": 1.63,
-          "cost_usd": 0.0006102999999999999,
+          "seconds": 1.11,
+          "cost_usd": 0.0006027999999999999,
           "correct": true,
           "exact": null,
           "source_ok": true,
@@ -1148,8 +1148,8 @@
           "unit": "USD millions",
           "tolerance": 12.0,
           "note": "Bar chart without data labels: must be read off the axis.",
-          "value": "",
-          "answer": "The sources do not contain the answer to the revenue in the third quarter of FY2025.",
+          "value": "null",
+          "answer": "The sources do not contain the answer for the revenue in the third quarter of FY2025.",
           "insufficient": true,
           "cited": [
             "norvane_annual_report_2025.pdf p4 text"
@@ -1160,8 +1160,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p4"
           ],
-          "seconds": 1.59,
-          "cost_usd": 0.0006555999999999999,
+          "seconds": 0.97,
+          "cost_usd": 0.0006605999999999999,
           "correct": false,
           "exact": null,
           "source_ok": true,
@@ -1190,7 +1190,7 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p4"
           ],
-          "seconds": 3.49,
+          "seconds": 2.77,
           "cost_usd": 0.0006603,
           "correct": true,
           "exact": null,
@@ -1208,7 +1208,7 @@
           "unit": "%",
           "tolerance": 0.0,
           "note": "Vector line chart with printed data labels.",
-          "value": "12.1 %",
+          "value": "12.1%",
           "answer": "The operating margin in 2021 was 12.1 percent.",
           "insufficient": false,
           "cited": [
@@ -1220,8 +1220,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p5"
           ],
-          "seconds": 18.55,
-          "cost_usd": 0.0006222,
+          "seconds": 1.13,
+          "cost_usd": 0.0006197,
           "correct": true,
           "exact": true,
           "source_ok": true,
@@ -1239,22 +1239,18 @@
           "tolerance": 0.0,
           "note": "Pie chart with printed labels.",
           "value": "",
-          "answer": "The sources do not contain the specific share of employees working in Engineering.",
+          "answer": "The sources do not contain information about the share of employees who work in Engineering.",
           "insufficient": true,
-          "cited": [
-            "norvane_annual_report_2025.pdf p4 text"
-          ],
-          "cited_ids": [
-            "norvane-annual-report-2025-p004-chunk1"
-          ],
+          "cited": [],
+          "cited_ids": [],
           "gold_sources": [
             "norvane_annual_report_2025.pdf p4"
           ],
-          "seconds": 3.08,
-          "cost_usd": 0.0005805,
+          "seconds": 3.56,
+          "cost_usd": 0.000563,
           "correct": false,
           "exact": false,
-          "source_ok": true,
+          "source_ok": false,
           "source_kind_ok": false,
           "retrieved_ok": true,
           "in_evidence": false
@@ -1282,7 +1278,7 @@
           "gold_sources": [
             "hx_series_pump_manual.pdf p3"
           ],
-          "seconds": 1.95,
+          "seconds": 2.53,
           "cost_usd": 0.0006544,
           "correct": false,
           "exact": null,
@@ -1301,15 +1297,21 @@
           "tolerance": 0.0,
           "note": "Scanned page.",
           "value": "",
-          "answer": "The provided documents do not contain information regarding capital expenditure for machinery and equipment.",
+          "answer": "The provided sources do not contain information about the amount of capital expenditure that went to machinery and equipment in FY2025.",
           "insufficient": true,
-          "cited": [],
-          "cited_ids": [],
+          "cited": [
+            "norvane_annual_report_2025.pdf p1 text",
+            "norvane_annual_report_2025.pdf p1 text"
+          ],
+          "cited_ids": [
+            "norvane-annual-report-2025-p001-chunk1",
+            "norvane-annual-report-2025-p001-chunk2"
+          ],
           "gold_sources": [
             "norvane_annual_report_2025.pdf p6"
           ],
-          "seconds": 2.45,
-          "cost_usd": 0.0005629,
+          "seconds": 3.54,
+          "cost_usd": 0.0006279,
           "correct": false,
           "exact": false,
           "source_ok": false,
@@ -1327,7 +1329,7 @@
           "tolerance": 0.0,
           "note": "Scanned page.",
           "value": "",
-          "answer": "The provided sources do not contain information about total capital expenditure in FY2025.",
+          "answer": "The provided sources do not contain information regarding total capital expenditure in FY2025.",
           "insufficient": true,
           "cited": [
             "norvane_annual_report_2025.pdf p1 text",
@@ -1340,7 +1342,7 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p6"
           ],
-          "seconds": 3.76,
+          "seconds": 2.2,
           "cost_usd": 0.0006067000000000001,
           "correct": false,
           "exact": false,
@@ -1359,7 +1361,7 @@
           "tolerance": 0.0,
           "note": "Control: plain prose.",
           "value": "27",
-          "answer": "Norvane operates in 27 countries as stated in the letter to shareholders.",
+          "answer": "Norvane operates in 27 countries according to its annual report letter to shareholders.",
           "insufficient": false,
           "cited": [
             "norvane_annual_report_2025.pdf p1 text"
@@ -1370,8 +1372,8 @@
           "gold_sources": [
             "norvane_annual_report_2025.pdf p1"
           ],
-          "seconds": 3.37,
-          "cost_usd": 0.0006477000000000001,
+          "seconds": 1.12,
+          "cost_usd": 0.0006502000000000001,
           "correct": true,
           "exact": true,
           "source_ok": true,

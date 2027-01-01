@@ -28,7 +28,9 @@ question ─► retrieve (dense + lexical) ─► load the ORIGINAL table / imag
    (`layout.py`). Text that sits inside a table or figure is not repeated as a passage.
 2. **Tables stay whole** (`tables.py`). One table is one retrieval unit, stored as Markdown
    and CSV. A table too large for one passage is split only between rows, with the header
-   repeated on every part.
+   repeated on every part. When one table stacks several groups under one header (a row
+   such as "WHITE ALONE" with no values), a leading `Group` column names each row's group,
+   carried over from the previous page when a page continues the table.
 3. **A vision model describes each chart and image** (`describe.py`, Claude or Gemini).
 4. **What is embedded is short text; what it links to is the original** (`store.py`). Table
    summaries (caption, column names, row labels), figure descriptions and passages go into
@@ -102,8 +104,8 @@ evidence handed to the answerer.
 
 Two runs, each using one model for figure descriptions and answers, with MiniLM embeddings
 and RapidOCR: `claude-opus-5-5` (effort `medium`) on 2026-12-24 and `gemini-3.5-flash-lite`,
-rerun on 2026-12-31 with the current retrieval. The Claude run used the earlier retrieval
-(plain fusion) and was not repeated, since it costs money. Within a run both pipelines used
+rerun on 2027-01-01 with the current retrieval and table parsing, on a freshly built index. The Claude run used the earlier
+retrieval (plain fusion) and was not repeated, since it costs money. Within a run both pipelines used
 the same model, so the difference comes from what each one retrieves and hands it. Full output:
 `eval_results/report-claude-opus-5-5-all-minilm-l6-v2.md` and
 `eval_results/report-gemini-3-5-flash-lite-all-minilm-l6-v2.md`.
@@ -115,17 +117,17 @@ the same model, so the difference comes from what each one retrieves and hands i
 | Chart questions | 5/5 | 2/5 | 5/5 | 2/5 |
 | Scanned-page questions | 2/2 | 0/2 | 2/2 | 0/2 |
 | Number exact match | 15/15 | 12/15 | 15/15 | 12/15 |
-| Source correctness | 20/20 | 18/20 | 20/20 | 18/20 |
+| Source correctness | 20/20 | 18/20 | 20/20 | 17/20 |
 | Right page retrieved | 20/20 | 18/20 | 20/20 | 18/20 |
-| Seconds per question | 5.0 | 3.4 | 2.7 | 3.2 |
+| Seconds per question | 5.0 | 3.4 | 3.3 | 2.8 |
 | Cost per question | $0.014 | $0.011 | $0.0012 | $0.0006 |
 | Cost per page ingested (figure descriptions) | about $0.005 | none | about $0.0003 | none |
 
 Costs are list prices (Gemini: paid tier; on its free tier the run cost nothing). The whole
 Claude run cost $0.55, the Gemini run about $0.04. Seconds per question depend heavily on the
-machine, which was overloaded during the first Gemini run (12.6 s and 22.5 s then). The first
-Gemini run, with plain fusion, scored the baseline 14/20, with 1/5 charts and 17/20 sources;
-the multimodal side was 20/20 both times.
+machine, which was overloaded during the first Gemini run (12.6 s and 22.5 s then). Over
+the three Gemini runs (2026-12-22/23, 2026-12-31, 2027-01-01) the multimodal side scored
+20/20 each time; the baseline scored 14 or 15 of 20, with 17 or 18 sources right.
 
 How to read this:
 
@@ -281,9 +283,62 @@ How to read this:
   sits on page 24, which continues the "WHITE ALONE" block without its label; page 24 ranked
   20th, and the model answered from page 23. F06 (page 39) and F09 (page 34) ranked 7th and
   9th, just outside the six, and H03's table still ranks 29th.
-- **What would help next:** putting the group label and table title into each continued
-  table's summary, so those 14 summaries stop being identical. This was found after the fresh
-  run, so testing it would need another fresh set.
+- **What would help next** is in the next section: naming each row's group, so those 14
+  pages stop looking identical.
+
+### Tables that continue across pages
+
+**The problem.** Table A-2 stacks more than a dozen groups over 14 rotated pages under one
+title and one header. A group is named only by a row with no values ("WHITE ALONE"), often
+broken over two or three lines, and each page starts with rows that continue the group from the page before,
+without naming it. To retrieval and to a model reading one page, the rows "2012 … 44,550" of
+"Black alone or in combination" and "2012 … 44,020" of "Black alone" look alike.
+
+**The change** (`tables.py`, `parse.py`). A table with such label rows gets a leading
+`Group` column naming each row's group; the label rows are dropped and a label broken over
+consecutive rows is joined. Rows above a page's first label take the last group of the same
+table on the previous page (same header, consecutive pages). The summary lists the groups
+first. Appendix captions ("Table A-2.") are now recognised, and a bare label takes the title
+block below it. Only rows whose label is in capitals with every other cell empty count, so
+the synthetic tables are unchanged (294/294 cells still match).
+
+**Fresh questions, before and after.** Ten questions (G01–G10) were written and committed
+before the change, all in Table A-2, most asking for a row above a page's first label or for
+a group that differs from a neighbour only by "or in combination". They were run once on the
+index built before the change and once on the rebuilt one, with the same code otherwise and
+`gemini-3.5-flash-lite`:
+
+| Fresh set G (10, all rotated) | Before | After |
+| --- | --- | --- |
+| Multimodal, answer correct | 5/10 | **10/10** |
+| Multimodal, cited page states the fact | 5/10 | **10/10** |
+| Answer-bearing element in the top six (offline) | 5/10 | **10/10** |
+| Text-only baseline, answer correct | 0/10 | 0/10 |
+
+The five misses before were all the confusion the change targets. G05 (Black alone, 2003)
+was answered with 13,970, the "alone or in combination" figure; G06 (Asian alone, 2008) with
+91,920 from the "alone or in combination" block; G02 (White alone, 2005) with 105,200, the
+"White alone, not Hispanic" mean.
+
+The same rebuilt index on the other sets, all of which have now been seen:
+
+| Census report, rebuilt index | Multimodal | Text-only baseline |
+| --- | --- | --- |
+| Original 12 (dev) | 12/12 | 11/12 |
+| Held-out 20 (seen) | 18/20 (was 16/20) | 2/20 |
+| Fresh F 10 (seen) | 9/10 (was 7/10) | 1/10 |
+| Fresh G 10 (run once) | **10/10** | 0/10 |
+
+The synthetic evaluation, rerun on a new index, kept 20/20 for the multimodal side. The
+remaining Census misses: H03 (2022 household count), where the right table is retrieved but
+the model answered nothing; H19, a digit misread (55,330 for 55,300) from the right page; and
+F06, the Theil index, whose upright table on page 39 is still not retrieved. Its title is not
+picked up as a caption because it sits too far above the table.
+
+How much to trust this: set G tests exactly the pattern the change was built for, in one
+table of one report. It shows the fix works on that pattern, not that it generalises. H and F
+improved too, but both had been seen before this change was designed. Reports:
+`eval_results/real-doc/*-after-group-labels.md`; ranks: `retrieval-check.md`.
 
 The synthetic evaluation with Gemini was rerun with this retrieval; the multimodal side kept
 20/20 (table above). Reports: `eval_results/real-doc/report-after-retrieval-fix.md`,
@@ -359,7 +414,7 @@ src/mmrag/samples.py   synthetic corpus with known ground truth
 src/mmrag/questions.py the 20 questions
 src/mmrag/evaluate.py  scoring, report, hand-check worksheet
 scripts/               real_doc_eval.py, real_doc_heldout.py, retrieval_check.py: Census tests
-tests/                 76 tests, all offline
+tests/                 79 tests, all offline
 ```
 
 ## Known limits
@@ -380,7 +435,10 @@ tests/                 76 tests, all offline
 - RapidOCR read every number on the scanned page correctly but dropped spaces between some
   words ("Machinery&equipment"). The table-fidelity check ignores spacing and punctuation,
   so it does not show this.
-- Tables that continue across pages are indexed as one table per page.
+- Tables that continue across pages are still indexed one part per page; only the group
+  label is carried over. A group label is recognised only in capitals, on a row with no
+  values. A caption set far above its table (the upright appendix pages, e.g. page 39) is
+  not picked up.
 - Borderless-table detection relies on consistent column gaps; merged cells and multi-line
   cells can shift a column.
 - Figure detection is geometric. A decorative vector graphic larger than 80 x 60 pt is

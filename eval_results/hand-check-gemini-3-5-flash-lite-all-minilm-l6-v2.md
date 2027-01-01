@@ -238,14 +238,14 @@ Table 4: Controller error codes
 
 ## C01. What was revenue in the third quarter of FY2025?
 
-- System answer: **365 USD millions**
+- System answer: **365 million USD**
 - Expected: 365.0 USD millions
 - Cited: norvane_annual_report_2025.pdf p4 figure
 - [ ] Checked against the document by hand
 
 Figure image: `originals/norvane-annual-report-2025/norvane-annual-report-2025-p004-figure1.png`
 
-> Bar chart titled "Quarterly revenue, FY2025" with the vertical axis representing "Revenue (USD millions)" scaled from 0 to 450 with major gridlines every 50 units and minor gridlines every 10 units. The horizontal axis displays four quarters of fiscal year 2025: Q1, Q2, Q3, and Q4. The revenue values for each quarter are as follows: Q1 is ~318 million, Q2 is ~342 million, Q3 is ~365 million, and Q4 is ~387 million.
+> Figure 1 is a bar chart titled "Quarterly revenue, FY2025". The vertical axis represents revenue in USD millions, ranging from 0 to 450 in increments of 50, with minor grid lines every 10 units. The horizontal axis shows four quarters: Q1, Q2, Q3, and Q4. The revenue values for each quarter are as follows: Q1 is ~318 million, Q2 is ~342 million, Q3 is ~365 million, and Q4 is ~387 million.
 
 ## C02. Which quarter of FY2025 had the highest revenue?
 
@@ -256,7 +256,7 @@ Figure image: `originals/norvane-annual-report-2025/norvane-annual-report-2025-p
 
 Figure image: `originals/norvane-annual-report-2025/norvane-annual-report-2025-p004-figure1.png`
 
-> Bar chart titled "Quarterly revenue, FY2025" with the vertical axis representing "Revenue (USD millions)" scaled from 0 to 450 with major gridlines every 50 units and minor gridlines every 10 units. The horizontal axis displays four quarters of fiscal year 2025: Q1, Q2, Q3, and Q4. The revenue values for each quarter are as follows: Q1 is ~318 million, Q2 is ~342 million, Q3 is ~365 million, and Q4 is ~387 million.
+> Figure 1 is a bar chart titled "Quarterly revenue, FY2025". The vertical axis represents revenue in USD millions, ranging from 0 to 450 in increments of 50, with minor grid lines every 10 units. The horizontal axis shows four quarters: Q1, Q2, Q3, and Q4. The revenue values for each quarter are as follows: Q1 is ~318 million, Q2 is ~342 million, Q3 is ~365 million, and Q4 is ~387 million.
 
 ## C03. What was the operating margin in 2021?
 
@@ -267,7 +267,7 @@ Figure image: `originals/norvane-annual-report-2025/norvane-annual-report-2025-p
 
 Figure image: `originals/norvane-annual-report-2025/norvane-annual-report-2025-p005-figure1.png`
 
-> This line chart illustrates the operating margin percentage from fiscal year 2019 to 2025. The horizontal axis represents the years, while the vertical axis shows the operating margin ranging from 8 to 18 percent. A single blue line with circular markers displays the following data points: 2019 at 11.2%, 2020 at 9.8%, 2021 at 12.1%, 2022 at 13.0%, 2023 at 13.7%, 2024 at 14.7%, and 2025 at 15.8%.
+> Line chart titled "Figure 3: Operating margin by fiscal year (percent)" showing operating margin percentages from 2019 to 2025. The horizontal axis represents the fiscal year, and the vertical axis represents the operating margin in percent, ranging from 8 to 18. The data points are: 2019: 11.2, 2020: 9.8, 2021: 12.1, 2022: 13.0, 2023: 13.7, 2024: 14.7, 2025: 15.8.
 
 ## C04. What share of employees work in Engineering?
 
@@ -278,7 +278,7 @@ Figure image: `originals/norvane-annual-report-2025/norvane-annual-report-2025-p
 
 Figure image: `originals/norvane-annual-report-2025/norvane-annual-report-2025-p004-figure2.png`
 
-> Figure 2 is a pie chart titled "Headcount by function, FY2025" showing the share of employees by function at year end FY2025. The categories and their corresponding headcount percentages are: Engineering 38%, Manufacturing 31%, Sales & Marketing 14%, Services 11%, and Corporate 6%.
+> Figure 2 is a pie chart titled "Headcount by function, FY2025" showing the share of employees by function at year end FY2025. The categories and their corresponding percentages are: Engineering 38%, Manufacturing 31%, Sales & Marketing 14%, Services 11%, and Corporate 6%.
 
 ## C05. What head does the HX-200 deliver at a flow of 40 m3/h?
 
@@ -289,12 +289,7 @@ Figure image: `originals/norvane-annual-report-2025/norvane-annual-report-2025-p
 
 Figure image: `originals/hx-series-pump-manual/hx-series-pump-manual-p003-figure1.png`
 
-> A line graph shows head in meters against flow in cubic meters per hour for three pump models in the HX series at 2,900 rpm: HX-200 (blue), HX-250 (orange), and HX-300 (green). The horizontal axis shows flow ranging from 0 to 100 m3/h, with grid lines every 5 units. The vertical axis shows head ranging from 0 to 50 m, with grid lines every 1 unit. 
-
-Data points read from the chart:
-- HX-200: (0, ~30), (10, ~29), (20, ~27), (30, ~23), (40, ~18), (50, ~11), (60, ~3), (63.5, 0)
-- HX-250: (0, ~38), (10, ~37.5), (20, ~36), (30, ~34), (40, ~30), (50, ~25.5), (60, ~20), (70, ~13.5), (80, ~7), (87, 0)
-- HX-300: (0, ~46), (10, ~45.5), (20, ~44.5), (30, ~42.5), (40, ~40), (50, ~37), (60, ~33), (70, ~28.5), (80, ~23.5), (90, ~18), (100, ~11)
+> A line chart shows Head (m) on the vertical axis against Flow (m3/h) on the horizontal axis for three models in the HX series at 2,900 rpm. The legend lists HX-200 (blue), HX-250 (orange), and HX-300 (green). For HX-200, head starts at ~30 m at 0 m3/h and decreases to 0 m at ~63.5 m3/h. For HX-250, head starts at ~38 m at 0 m3/h and decreases to 0 m at ~87 m3/h. For HX-300, head starts at ~46 m at 0 m3/h and decreases to ~11 m at 100 m3/h.
 
 ## S01. How much capital expenditure went to machinery and equipment in FY2025?
 
@@ -334,7 +329,7 @@ Table4:Capital expenditurebycategory,FY2025(USDmillions)
 
 ## X01. In how many countries does Norvane operate?
 
-- System answer: **27 countries**
+- System answer: **27**
 - Expected: 27.0
 - Cited: norvane_annual_report_2025.pdf p1 text
 - [ ] Checked against the document by hand

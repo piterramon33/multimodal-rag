@@ -124,3 +124,39 @@ def test_soft_hyphen_and_the_break_after_it_are_removed():
     assert join_soft_hyphens("house\u00adholds") == "households"
     assert join_soft_hyphens("well-known 2023–24") == "well-known 2023–24"
     assert clean_rows([["Number (thou\u00ad\n sands)", "131,400"]]) == [["Number (thousands)", "131,400"]]
+
+
+def test_label_groups_names_each_rows_group_and_carries_the_last_one():
+    frame = tables.to_frame([
+        ["Group and year", "Number", "Median"],
+        ["1981", "82,370", "60,210"],          # continues the group that ended the last page
+        ["1980", "81,000", "59,900"],
+        ["BLACK ALONE OR IN", "", ""],         # a label broken over two rows
+        ["COMBINATION", "", ""],
+        ["2024", "19,740", "56,290"],
+    ])
+    out, last = tables.label_groups(frame, carry="ALL RACES")
+    assert list(out.columns) == ["Group", "Group and year", "Number", "Median"]
+    assert out["Group"].tolist() == ["ALL RACES", "ALL RACES", "BLACK ALONE OR IN COMBINATION"]
+    assert out["Group and year"].tolist() == ["1981", "1980", "2024"]
+    assert last == "BLACK ALONE OR IN COMBINATION"
+    summary = tables.summarize(out, "Table A-2.")
+    assert "Groups: ALL RACES, BLACK ALONE OR IN COMBINATION." in summary
+    assert "Rows (3): 1981, 1980, 2024." in summary
+
+
+def test_label_groups_leaves_ordinary_tables_alone():
+    frame = tables.to_frame([
+        ["Model", "Flow", "Head"],
+        ["HX-250", "250", "18"],
+        ["Mixed case label", "", ""],          # not upper case: not a group label
+        ["HX-400", "400", "22"],
+    ])
+    out, last = tables.label_groups(frame)
+    assert out.equals(frame) and last == ""
+
+
+def test_appendix_table_numbers_are_captions():
+    from mmrag.parse import CAPTION
+    assert CAPTION.match("Table A-2.") and CAPTION.match("Table B4 Income") and CAPTION.match("Figure 3")
+    assert not CAPTION.match("Tables are listed below")

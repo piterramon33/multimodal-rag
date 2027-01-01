@@ -156,15 +156,66 @@ def split_rows(frame: pd.DataFrame, max_chars: int = 6000) -> list[pd.DataFrame]
     return parts
 
 
+GROUP = "Group"
+
+
+def _group_label(row: Sequence[str]) -> str:
+    """A row naming a group of the rows below it: an upper-case label and no values."""
+    first = str(row[0]).strip()
+    if not first or any(str(cell).strip() for cell in row[1:]) or is_numeric_cell(first):
+        return ""
+    letters = [c for c in first if c.isalpha()]
+    return first if letters and all(c.isupper() for c in letters) else ""
+
+
+def label_groups(frame: pd.DataFrame, carry: str = "") -> tuple[pd.DataFrame, str]:
+    """Name each row's group in a leading "Group" column; return the frame and the last group.
+
+    Statistical tables stack several groups under one header: a row "WHITE ALONE" with no
+    values, then that group's years. On a page that continues such a table, the rows above the
+    first label belong to the group that ended the previous page; ``carry`` names it. Without
+    the column, those rows look identical across pages and groups, to retrieval and to a model
+    reading the table. Label rows are dropped; a label broken over consecutive rows
+    ("BLACK ALONE OR IN" / "COMBINATION") is joined. A table with no label rows and no carry
+    is returned unchanged.
+    """
+    if frame.shape[1] < 3 or GROUP in frame.columns:
+        return frame, ""
+    rows = frame.values.tolist()
+    labels = [_group_label(row) for row in rows]
+    if not any(labels) and not carry:
+        return frame, ""
+    keep, groups, current, joining = [], [], carry, False
+    for position, label in enumerate(labels):
+        if label:
+            current = f"{current} {label}" if joining else label
+            joining = True
+            continue
+        joining = False
+        keep.append(position)
+        groups.append(current)
+    out = frame.iloc[keep].copy()
+    out.insert(0, GROUP, groups)
+    return out.reset_index(drop=True), current
+
+
 def summarize(frame: pd.DataFrame, caption: str = "", max_labels: int = 40) -> str:
     """Deterministic retrieval summary: what the table is about and which rows/columns it has.
 
     Row and column labels are what a question about a cell mentions ("HX-250", "net income",
-    "FY2025"), so they carry retrieval better than the numbers themselves.
+    "FY2025"), so they carry retrieval better than the numbers themselves. A table with a
+    "Group" column (``label_groups``) names its groups first: on pages that continue one long
+    table they are what tells the pages apart.
     """
     columns = [str(c) for c in frame.columns]
-    labels = [str(v) for v in frame.iloc[:, 0].tolist() if str(v)][:max_labels]
     parts = [caption.rstrip(".") + "." if caption else "Table."]
+    if columns and columns[0] == GROUP:
+        groups = list(dict.fromkeys(str(g) for g in frame[GROUP] if str(g)))
+        if groups:
+            parts.append(f"Groups: {', '.join(groups)}.")
+        columns = columns[1:]
+        frame = frame.drop(columns=GROUP)
+    labels = [str(v) for v in frame.iloc[:, 0].tolist() if str(v)][:max_labels]
     parts.append(f"Columns: {', '.join(columns)}.")
     if labels:
         parts.append(f"Rows ({len(frame)}): {', '.join(labels)}.")

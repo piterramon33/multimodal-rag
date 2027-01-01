@@ -1,0 +1,584 @@
+{
+  "document": {
+    "doc_id": "p60-286",
+    "source": "p60-286.pdf",
+    "pages": 58,
+    "texts": 143,
+    "tables": 38,
+    "figures": 8,
+    "scanned_pages": [],
+    "parse_seconds": 376.2682154999493,
+    "describe_seconds": 22.386989699996775,
+    "index_seconds": 48.29466520001006,
+    "baseline_seconds": 101.13860930000374,
+    "describer": "gemini-3.5-flash-lite",
+    "ocr": "rapidocr",
+    "llm_calls": 8,
+    "input_tokens": 11319,
+    "output_tokens": 2151,
+    "cost_usd": 0.0087732,
+    "fallback_descriptions": 0,
+    "warnings": [],
+    "parse_seconds_per_page": 6.487383025861194,
+    "cost_per_page": 0.00015126206896551723
+  },
+  "answerer": "gemini-3.5-flash-lite",
+  "rows": [
+    {
+      "mode": "multimodal",
+      "qid": "G01",
+      "question": "How many households of all races were there in 1980, in thousands?",
+      "gold": 82370,
+      "gold_pages": [
+        23
+      ],
+      "rotated": true,
+      "value": "82,370",
+      "answer": "In 1980, there were 82,370 thousand households of all races.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p23 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        9,
+        21,
+        22,
+        23,
+        50,
+        51
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0057684,
+      "seconds": 2.9
+    },
+    {
+      "mode": "multimodal",
+      "qid": "G02",
+      "question": "What was the mean income of White alone households in 2005, in 2024 dollars?",
+      "gold": 101200,
+      "gold_pages": [
+        24
+      ],
+      "rotated": true,
+      "value": "101,200 USD",
+      "answer": "In 2005, the mean income of White alone households was 101,200 USD.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p24 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        9,
+        23,
+        24,
+        25,
+        27,
+        29
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0065918,
+      "seconds": 1.5
+    },
+    {
+      "mode": "multimodal",
+      "qid": "G03",
+      "question": "What was the median income of White, not Hispanic households in 1998, in 2024 dollars?",
+      "gold": 76620,
+      "gold_pages": [
+        26
+      ],
+      "rotated": true,
+      "value": "76,620 USD",
+      "answer": "In 1998, the median income of White, not Hispanic households was $76,620 (in 2024 inflation-adjusted dollars).",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p26 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        9,
+        23,
+        24,
+        25,
+        26
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0057151,
+      "seconds": 1.9
+    },
+    {
+      "mode": "multimodal",
+      "qid": "G04",
+      "question": "What was the median income of Black alone or in combination households in 2012, in 2024 dollars?",
+      "gold": 44550,
+      "gold_pages": [
+        27
+      ],
+      "rotated": true,
+      "value": "44,550 dollars",
+      "answer": "The median income of Black alone or in combination households in 2012 was 44,550 dollars.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p27 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        9,
+        26,
+        27,
+        28,
+        29
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0055907,
+      "seconds": 1.7
+    },
+    {
+      "mode": "multimodal",
+      "qid": "G05",
+      "question": "How many Black alone households were there in 2003, in thousands?",
+      "gold": 13630,
+      "gold_pages": [
+        28
+      ],
+      "rotated": true,
+      "value": "13,630",
+      "answer": "In 2003, there were 13,630 thousand Black alone households.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p28 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        9,
+        21,
+        26,
+        27,
+        28
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0051344,
+      "seconds": 1.6
+    },
+    {
+      "mode": "multimodal",
+      "qid": "G06",
+      "question": "What was the median income of Asian alone households in 2008, in 2024 dollars?",
+      "gold": 92020,
+      "gold_pages": [
+        30
+      ],
+      "rotated": true,
+      "value": "92,020 USD",
+      "answer": "The median income of Asian alone households in 2008 was $92,020.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p30 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        9,
+        27,
+        29,
+        30,
+        31,
+        32
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.006261699999999999,
+      "seconds": 1.9
+    },
+    {
+      "mode": "multimodal",
+      "qid": "G07",
+      "question": "What was the median income of American Indian and Alaska Native alone households in 2015, in 2024 dollars?",
+      "gold": 51430,
+      "gold_pages": [
+        32
+      ],
+      "rotated": true,
+      "value": "51,430 USD",
+      "answer": "The median income for American Indian and Alaska Native alone households in 2015 was 51,430 USD.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p32 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        27,
+        29,
+        30,
+        31,
+        32
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.006294599999999999,
+      "seconds": 2.4
+    },
+    {
+      "mode": "multimodal",
+      "qid": "G08",
+      "question": "What was the mean income of White alone, not Hispanic households in 2012, in 2024 dollars?",
+      "gold": 102800,
+      "gold_pages": [
+        25
+      ],
+      "rotated": true,
+      "value": "102,800 USD",
+      "answer": "The mean income of White alone, not Hispanic households in 2012 was 102,800 USD.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p25 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        9,
+        23,
+        25,
+        26,
+        27,
+        29
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0069682,
+      "seconds": 2.2
+    },
+    {
+      "mode": "multimodal",
+      "qid": "G09",
+      "question": "What was the median income of all households in 1970, in 2024 dollars?",
+      "gold": 59040,
+      "gold_pages": [
+        23,
+        38
+      ],
+      "rotated": true,
+      "value": "59,040 dollars",
+      "answer": "The median income of all households in 1970 was 59,040 dollars in 2024 inflation-adjusted dollars.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p23 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        9,
+        21,
+        22,
+        23,
+        25
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0053234,
+      "seconds": 2.0
+    },
+    {
+      "mode": "multimodal",
+      "qid": "G10",
+      "question": "What was the median income of Asian alone or in combination households in 2010, in 2024 dollars?",
+      "gold": 88210,
+      "gold_pages": [
+        29
+      ],
+      "rotated": true,
+      "value": "88,210 USD",
+      "answer": "In 2010, the median income of Asian alone or in combination households was $88,210.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p29 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        9,
+        27,
+        29,
+        30,
+        31,
+        32
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0062726,
+      "seconds": 4.1
+    },
+    {
+      "mode": "text_only",
+      "qid": "G01",
+      "question": "How many households of all races were there in 1980, in thousands?",
+      "gold": 82370,
+      "gold_pages": [
+        23
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "I am sorry, but the sources do not contain the number of households of all races in 1980.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        22,
+        23,
+        28,
+        33
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0009498999999999999,
+      "seconds": 2.6
+    },
+    {
+      "mode": "text_only",
+      "qid": "G02",
+      "question": "What was the mean income of White alone households in 2005, in 2024 dollars?",
+      "gold": 101200,
+      "gold_pages": [
+        24
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "The sources do not contain the mean income of White alone households in 2005.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        22,
+        24,
+        26,
+        29,
+        32
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0009876,
+      "seconds": 1.1
+    },
+    {
+      "mode": "text_only",
+      "qid": "G03",
+      "question": "What was the median income of White, not Hispanic households in 1998, in 2024 dollars?",
+      "gold": 76620,
+      "gold_pages": [
+        26
+      ],
+      "rotated": true,
+      "value": "null",
+      "answer": "I am sorry, but the provided sources do not contain the median income for White, not Hispanic households in the year 1998.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        7,
+        9,
+        22,
+        23,
+        26,
+        28
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0009847999999999999,
+      "seconds": 1.5
+    },
+    {
+      "mode": "text_only",
+      "qid": "G04",
+      "question": "What was the median income of Black alone or in combination households in 2012, in 2024 dollars?",
+      "gold": 44550,
+      "gold_pages": [
+        27
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "I am sorry, but the provided sources do not contain the median income for Black alone or in combination households in 2012.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        22,
+        24,
+        29,
+        30
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.0009803,
+      "seconds": 4.3
+    },
+    {
+      "mode": "text_only",
+      "qid": "G05",
+      "question": "How many Black alone households were there in 2003, in thousands?",
+      "gold": 13630,
+      "gold_pages": [
+        28
+      ],
+      "rotated": true,
+      "value": "13,970",
+      "answer": "There were 13,970 thousand Black alone households in 2003.",
+      "insufficient": false,
+      "correct": false,
+      "cited": [
+        "p27 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        21,
+        27,
+        29,
+        35
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.0010423,
+      "seconds": 1.1
+    },
+    {
+      "mode": "text_only",
+      "qid": "G06",
+      "question": "What was the median income of Asian alone households in 2008, in 2024 dollars?",
+      "gold": 92020,
+      "gold_pages": [
+        30
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "I am sorry, but the sources do not provide the median income for Asian alone households in the specific year 2008.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p9 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        21,
+        22,
+        24,
+        29
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.0009841000000000001,
+      "seconds": 1.9
+    },
+    {
+      "mode": "text_only",
+      "qid": "G07",
+      "question": "What was the median income of American Indian and Alaska Native alone households in 2015, in 2024 dollars?",
+      "gold": 51430,
+      "gold_pages": [
+        32
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "Data for American Indians and Alaska Natives alone are not shown separately in this table.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p45 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        29,
+        31,
+        35,
+        45
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.0009746,
+      "seconds": 3.6
+    },
+    {
+      "mode": "text_only",
+      "qid": "G08",
+      "question": "What was the mean income of White alone, not Hispanic households in 2012, in 2024 dollars?",
+      "gold": 102800,
+      "gold_pages": [
+        25
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "I am sorry, but the provided sources do not contain the mean income of White alone, not Hispanic households in 2012.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        22,
+        24,
+        26,
+        29,
+        32
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.0010085,
+      "seconds": 2.0
+    },
+    {
+      "mode": "text_only",
+      "qid": "G09",
+      "question": "What was the median income of all households in 1970, in 2024 dollars?",
+      "gold": 59040,
+      "gold_pages": [
+        23,
+        38
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "I am sorry, but the provided sources do not contain the median income of all households in the year 1970.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        11,
+        21,
+        22,
+        50
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.0009225,
+      "seconds": 3.0
+    },
+    {
+      "mode": "text_only",
+      "qid": "G10",
+      "question": "What was the median income of Asian alone or in combination households in 2010, in 2024 dollars?",
+      "gold": 88210,
+      "gold_pages": [
+        29
+      ],
+      "rotated": true,
+      "value": "",
+      "answer": "I am sorry, but the provided sources do not contain the median income of Asian alone or in combination households in the year 2010.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        9,
+        21,
+        22,
+        29,
+        50
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0009529,
+      "seconds": 3.2
+    }
+  ]
+}

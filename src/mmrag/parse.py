@@ -27,7 +27,8 @@ from .models import FIGURE, TABLE, TEXT, Element, ParsedDocument
 from .ocr import split_markdown
 from .text import is_numeric_cell, slugify
 
-CAPTION = re.compile(r"^\s*(table|figure|fig\.?|chart|exhibit|graph)\s*\d+", re.IGNORECASE)
+# "Table 3", "Figure 2", and appendix numbering such as "Table A-2" or "Table B4".
+CAPTION = re.compile(r"^\s*(table|figure|fig\.?|chart|exhibit|graph)\s*(?:[A-Z]-?)?\d+", re.IGNORECASE)
 Box = tuple[float, float, float, float]
 
 
@@ -58,6 +59,9 @@ class _Builder:
         self.text_chunk_chars = text_chunk_chars
         self.dpi = dpi
         self._counts: dict[tuple[int, str], int] = {}
+        # Last group of each table header seen, with its page, so the next page of the same
+        # table can name the group its first rows continue (tables.label_groups).
+        self._groups: dict[tuple[str, ...], tuple[int, str]] = {}
 
     def _next_id(self, page: int, kind: str) -> str:
         self._counts[(page, kind)] = self._counts.get((page, kind), 0) + 1
@@ -91,6 +95,11 @@ class _Builder:
     ) -> None:
         """One element per table. An oversized table is split between rows, header repeated."""
         frame = tables.to_frame(rows)
+        header = tuple(str(c) for c in frame.columns)
+        last_page, carry = self._groups.get(header, (-1, ""))
+        frame, last_group = tables.label_groups(frame, carry if last_page == page - 1 else "")
+        if last_group:
+            self._groups[header] = (page, last_group)
         parts = tables.split_rows(frame, self.max_table_chars)
         base = self._next_id(page, TABLE)
         for number, part in enumerate(parts, start=1):
@@ -160,7 +169,18 @@ def _take_caption(blocks: list[tuple[Box, str]], used: set[int], box: Box, prefe
     if best is None:
         return ""
     used.add(best[1])
-    return " ".join(blocks[best[1]][1].split())
+    caption = " ".join(blocks[best[1]][1].split())
+    if len(caption) <= 16:
+        # A bare label ("Table A-2.") whose title is the next block down: take the title too.
+        label_box = blocks[best[1]][0]
+        for index, (block, text) in enumerate(blocks):
+            gap = block[1] - label_box[3]
+            if (index not in used and -2 <= gap <= 14 and len(text) <= 240 and not CAPTION.match(text)
+                    and min(block[2], label_box[2]) - max(block[0], label_box[0]) > 0):
+                used.add(index)
+                caption = f"{caption} {' '.join(text.split())}"
+                break
+    return caption
 
 
 _LEADER = re.compile(r"(?:\s*\.){2,}\s*$")  # dot leaders after a row label: "All households . . . ."
