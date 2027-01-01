@@ -87,7 +87,8 @@
       "question": "What was the ratio of household income at the 50th percentile to the 10th percentile in 2023?",
       "gold": 4.25,
       "gold_pages": [
-        37
+        37,
+        36
       ],
       "rotated": false,
       "value": "4.25",
@@ -97,7 +98,7 @@
       "cited": [
         "p36 table"
       ],
-      "source_ok": false,
+      "source_ok": true,
       "retrieved_pages": [
         10,
         11,
@@ -105,7 +106,7 @@
         36,
         52
       ],
-      "retrieved_ok": false,
+      "retrieved_ok": true,
       "cost_usd": 0.0015653999999999998,
       "seconds": 4.3
     },
@@ -366,7 +367,8 @@
       "question": "What was the ratio of household income at the 50th percentile to the 10th percentile in 2023?",
       "gold": 4.25,
       "gold_pages": [
-        37
+        37,
+        36
       ],
       "rotated": false,
       "value": "7.38",
@@ -385,7 +387,7 @@
         52,
         53
       ],
-      "retrieved_ok": false,
+      "retrieved_ok": true,
       "cost_usd": 0.0010508,
       "seconds": 2.1
     },

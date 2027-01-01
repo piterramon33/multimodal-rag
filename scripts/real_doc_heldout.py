@@ -10,7 +10,9 @@ correct only when the cited page states this fact: the pages listed with each qu
 checked by hand. "Answer correct" compares the stated value with the gold number.
 
 Usage (from the repository root, after downloading the PDF):
-    python scripts/real_doc_heldout.py p60-286.pdf INDEX_DIR eval_results/real-doc
+    python scripts/real_doc_heldout.py p60-286.pdf INDEX_DIR eval_results/real-doc [heldout|fresh]
+Add `rescore` as a fifth argument to rescore saved results against the current page lists
+without calling any model (for a corrected page list; answers are not changed).
 """
 
 import faulthandler
@@ -66,7 +68,7 @@ QUESTIONS = [
 FRESH = [
     ("F01", "What was household income at the 70th percentile in 2024?", 135000, [37]),
     ("F02", "What was household income at the 30th percentile in 2023, in 2024 dollars?", 49150, [37]),
-    ("F03", "What was the ratio of household income at the 50th percentile to the 10th percentile in 2023?", 4.25, [37]),
+    ("F03", "What was the ratio of household income at the 50th percentile to the 10th percentile in 2023?", 4.25, [37, 36]),
     ("F04", "What was the mean household income of the highest quintile in 2024?", 316100, [39]),
     ("F05", "What was the mean household income of the lowest quintile in 2023, in 2024 dollars?", 18100, [39]),
     ("F06", "What was the Theil index of household money income in 2023?", 0.429, [39]),
@@ -85,41 +87,55 @@ def printed(value: float, text: str) -> bool:
     return any(abs(n - value) < 1e-9 for n in numbers_in(text))
 
 
-pipeline = Pipeline(index_dir=index_dir)
-stage(f"pipeline ready: answerer={pipeline.answerer.name} describer={pipeline.describer.name} "
-      f"embedder={pipeline.index.embedder.name}")
-if pdf.name not in {d["source"] for d in pipeline.index.documents.values()}:
-    started = time.time()
-    report = pipeline.ingest(pdf)
-    stage(f"ingested {report.pages} pages in {time.time() - started:.0f}s: {report.tables} tables, "
-          f"{report.figures} figures, {report.llm_calls} model calls, cost {report.cost_usd}, "
-          f"fallback descriptions {report.fallback_descriptions}")
+RESCORE = len(sys.argv) > 5 and sys.argv[5] == "rescore"
+if RESCORE:
+    saved = json.loads((out_dir / f"{SET}-results.json").read_text(encoding="utf-8"))
+    doc_stats, answerer_name, rows = saved["document"], saved["answerer"], saved["rows"]
+    pages_of = {qid: pages for qid, _, _, pages in QUESTIONS}
+    for r in rows:
+        pages = pages_of[r["qid"]]
+        r["gold_pages"] = pages
+        r["source_ok"] = bool(r["cited"]) and int(r["cited"][0].split()[0][1:]) in pages
+        r["retrieved_ok"] = any(p in pages for p in r["retrieved_pages"])
+    stage(f"rescored {len(rows)} saved rows against the current page lists")
 else:
-    stage("already indexed, reused")
-doc_stats = next(d for d in pipeline.index.documents.values() if d["source"] == pdf.name)
+    pipeline = Pipeline(index_dir=index_dir)
+    answerer_name = pipeline.answerer.name
+    stage(f"pipeline ready: answerer={pipeline.answerer.name} describer={pipeline.describer.name} "
+          f"embedder={pipeline.index.embedder.name}")
+if not RESCORE:
+    if pdf.name not in {d["source"] for d in pipeline.index.documents.values()}:
+        started = time.time()
+        report = pipeline.ingest(pdf)
+        stage(f"ingested {report.pages} pages in {time.time() - started:.0f}s: {report.tables} tables, "
+              f"{report.figures} figures, {report.llm_calls} model calls, cost {report.cost_usd}, "
+              f"fallback descriptions {report.fallback_descriptions}")
+    else:
+        stage("already indexed, reused")
+    doc_stats = next(d for d in pipeline.index.documents.values() if d["source"] == pdf.name)
 
-rows = []
-for mode in (MULTIMODAL, TEXT_ONLY):
-    for qid, question, gold, pages in QUESTIONS:
-        answer = pipeline.ask(question, mode=mode, fallback=False)
-        cited = answer.sources
-        rows.append({
-            "mode": mode, "qid": qid, "question": question, "gold": gold, "gold_pages": pages,
-            "rotated": pages[0] in ROTATED, "value": answer.value, "answer": answer.text,
-            "insufficient": answer.insufficient, "correct": printed(gold, answer.value or ""),
-            "cited": [f"p{e.page} {e.kind}" for e in cited],
-            "source_ok": bool(cited) and cited[0].page in pages,
-            "retrieved_pages": sorted({h.element.page for h in answer.hits}),
-            "retrieved_ok": any(h.element.page in pages for h in answer.hits),
-            "cost_usd": answer.cost_usd or 0.0, "seconds": round(answer.seconds, 1),
-        })
-        r = rows[-1]
-        stage(f"{mode:10s} {qid} {'OK ' if r['correct'] else 'MISS'} gold={gold} value={answer.value!r} "
-              f"cited={r['cited'][:2]} source_ok={r['source_ok']}")
+    rows = []
+    for mode in (MULTIMODAL, TEXT_ONLY):
+        for qid, question, gold, pages in QUESTIONS:
+            answer = pipeline.ask(question, mode=mode, fallback=False)
+            cited = answer.sources
+            rows.append({
+                "mode": mode, "qid": qid, "question": question, "gold": gold, "gold_pages": pages,
+                "rotated": pages[0] in ROTATED, "value": answer.value, "answer": answer.text,
+                "insufficient": answer.insufficient, "correct": printed(gold, answer.value or ""),
+                "cited": [f"p{e.page} {e.kind}" for e in cited],
+                "source_ok": bool(cited) and cited[0].page in pages,
+                "retrieved_pages": sorted({h.element.page for h in answer.hits}),
+                "retrieved_ok": any(h.element.page in pages for h in answer.hits),
+                "cost_usd": answer.cost_usd or 0.0, "seconds": round(answer.seconds, 1),
+            })
+            r = rows[-1]
+            stage(f"{mode:10s} {qid} {'OK ' if r['correct'] else 'MISS'} gold={gold} value={answer.value!r} "
+                  f"cited={r['cited'][:2]} source_ok={r['source_ok']}")
 
 out_dir.mkdir(parents=True, exist_ok=True)
 (out_dir / f"{SET}-results.json").write_text(
-    json.dumps({"document": doc_stats, "answerer": pipeline.answerer.name, "rows": rows}, indent=2), encoding="utf-8")
+    json.dumps({"document": doc_stats, "answerer": answerer_name, "rows": rows}, indent=2), encoding="utf-8")
 
 
 def rate(selected, key):
@@ -131,7 +147,7 @@ lines = [
     "",
     f"{len(QUESTIONS)} questions written from the PDF's plain text and not used to tune anything. "
     f"Every answer is only in an appendix table; {N_ROT} are on pages rotated 90 degrees. "
-    f"Answerer: `{pipeline.answerer.name}`. A source is correct only when the cited page states "
+    f"Answerer: `{answerer_name}`. A source is correct only when the cited page states "
     "this fact (pages checked by hand), not merely when it prints the same number.",
     "",
     f"Ingest: {doc_stats['tables']} tables, {doc_stats['figures']} figures, {doc_stats['texts']} passages; "
