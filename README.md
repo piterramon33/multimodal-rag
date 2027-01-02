@@ -348,6 +348,49 @@ The synthetic evaluation with Gemini was rerun with this retrieval; the multimod
 20/20 (table above). Reports: `eval_results/real-doc/report-after-retrieval-fix.md`,
 `heldout-report-after-retrieval-fix.md` and `fresh-report.md`.
 
+### Second real document: BLS consumer expenditures
+
+To see whether the Census results carry over to another publisher, the same pipeline was run,
+with no code changes, on BLS Report 1119, *Consumer expenditures in 2024* (August 2026,
+public domain; `scripts/second_doc_eval.py` says where to download it). It is a web page
+printed to 8 upright pages: five tables, one of which (Table 2) continues onto the next page
+with its header repeated, rows with empty "no data reported" cells, negative values, and three
+charts drawn as vector graphics. The charts repeat the values of Tables 2 and 5, so no question
+depends on a chart alone.
+
+Thirteen questions were written from the PDF's plain text and committed (`c4d8394`) before
+the system saw the document, then run once with Gemini. Twelve are answered only in a table,
+one only in the notes. A source counts only if the cited page states the fact.
+
+| Metric | Multimodal | Text-only baseline |
+| --- | --- | --- |
+| Answer correct, all 13 | **12/13** | 6/13 |
+| Answer correct, table questions (12) | **11/12** | 5/12 |
+| Cited page states the fact | **12/13** | 7/13 |
+| A retrieved page states the fact | 12/13 | 11/13 |
+
+Ingest took 332 s for 8 pages and 4 model calls (about 0.003 USD at list price; free tier
+here). The text-only baseline usually retrieved the right page but could not read the value
+out of the flattened table, so it answered "not in the sources" rather than guessing.
+
+What the run also showed, none of it fixed yet:
+
+- **Page frames taken for figures.** The printed page has a border drawn as vector paths.
+  On pages 6 to 8 that border (about 89% of the page, just under the 90% "page background"
+  cut-off) became one whole-page figure, so the continuation of Table 5 and the notes were
+  never indexed as a table or text. B08, B09 and B13 were still answered correctly, because
+  the vision model read the page image, but that is luck, not the intended path.
+- **Vector charts missed.** The three charts were not detected as figures. On pages 3 and 5
+  their paths were most likely clustered together with the page border and then dropped as
+  background. Only the cover photo was described.
+- **Continued table without its caption.** The part of Table 2 on page 2 is stored as
+  "Table." with no title. B04 (total spending in 2022, printed only there) missed because
+  page 2 was never retrieved; the model answered with the 2024 figure from page 1 instead.
+- The cells holding two numbers ("66,928 72,973") were split correctly, and the empty cells
+  keep their "[2]" marker, which in this report means "no data reported".
+
+Report: `eval_results/second-doc/report.md`.
+
 ### Offline runs (no vision model)
 
 These runs used **no vision model** and RapidOCR for the scanned
@@ -417,15 +460,19 @@ src/mmrag/pipeline.py  ingest / ask, and the text-only baseline
 src/mmrag/samples.py   synthetic corpus with known ground truth
 src/mmrag/questions.py the 20 questions
 src/mmrag/evaluate.py  scoring, report, hand-check worksheet
-scripts/               real_doc_eval.py, real_doc_heldout.py, retrieval_check.py: Census tests
+scripts/               real_doc_eval.py, real_doc_heldout.py, retrieval_check.py: Census tests;
+                       second_doc_eval.py: BLS test
 tests/                 80 tests, all offline
 ```
 
 ## Known limits
 
-- Testing covers the synthetic corpus, written alongside the parser, and one real 58-page
-  report. The 294/294 table fidelity is measured on the synthetic tables only. Other real
-  layouts (merged body cells, tables split across pages) are untested.
+- Testing covers the synthetic corpus, written alongside the parser, a real 58-page Census
+  report and an 8-page BLS report. The 294/294 table fidelity is measured on the synthetic
+  tables only. Merged body cells are untested.
+- Vector page borders can be taken for a whole-page figure, and vector charts clustered with
+  such a border are missed (BLS report, pages 3 to 8). A table part that continues on the
+  next page does not inherit its caption.
 - Retrieval is still the weak point on the real report. Several misses are table parts
   that were not retrieved, and near-identical continued tables (Table A-2 over 14 pages) are
   confused with each other. Near-tied scores make the top six sensitive to index changes.

@@ -1,0 +1,731 @@
+{
+  "document": {
+    "doc_id": "consumer-expenditures2024",
+    "source": "consumer_expenditures2024.pdf",
+    "pages": 8,
+    "texts": 14,
+    "tables": 6,
+    "figures": 4,
+    "scanned_pages": [],
+    "parse_seconds": 204.9694058,
+    "describe_seconds": 18.717909199999667,
+    "index_seconds": 31.37791560000005,
+    "baseline_seconds": 74.30344380000042,
+    "describer": "gemini-3.5-flash-lite",
+    "ocr": "rapidocr",
+    "llm_calls": 4,
+    "input_tokens": 5175,
+    "output_tokens": 566,
+    "cost_usd": 0.0029675,
+    "fallback_descriptions": 0,
+    "warnings": [],
+    "parse_seconds_per_page": 25.621175725,
+    "cost_per_page": 0.0003709375
+  },
+  "answerer": "gemini-3.5-flash-lite",
+  "rows": [
+    {
+      "mode": "multimodal",
+      "qid": "B01",
+      "question": "What were average annual expenditures on dairy products in 2024, in dollars?",
+      "gold": 631,
+      "gold_pages": [
+        2
+      ],
+      "where": "table",
+      "value": "631",
+      "answer": "In 2024, the average annual expenditure on dairy products was 631 dollars.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p2 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0020273,
+      "seconds": 11.2
+    },
+    {
+      "mode": "multimodal",
+      "qid": "B02",
+      "question": "By what percent did spending on public and other transportation change from 2022 to 2023?",
+      "gold": 29.7,
+      "gold_pages": [
+        2
+      ],
+      "where": "table",
+      "value": "29.7",
+      "answer": "Spending on public and other transportation changed by 29.7 percent from 2022 to 2023.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p2 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.001524,
+      "seconds": 8.0
+    },
+    {
+      "mode": "multimodal",
+      "qid": "B03",
+      "question": "How many consumer units were there in 2023, in thousands?",
+      "gold": 134556,
+      "gold_pages": [
+        1
+      ],
+      "where": "table, shared cell",
+      "value": "134,556",
+      "answer": "According to the Consumer Expenditure Surveys, there were 134,556 thousand consumer units in 2023.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p1 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        4,
+        6,
+        7,
+        8
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0018945,
+      "seconds": 8.9
+    },
+    {
+      "mode": "multimodal",
+      "qid": "B04",
+      "question": "What were average annual expenditures of all consumer units in 2022, in dollars?",
+      "gold": 72973,
+      "gold_pages": [
+        2
+      ],
+      "where": "table, shared cell",
+      "value": "78,535 USD",
+      "answer": "The average annual expenditures for all consumer units in 2022 are not explicitly listed in the provided table, but the report notes a 2023 spending level of $78,535 and states that spending rose 5.7 percent in 2023.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p1 text",
+        "p1 table"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.0016122,
+      "seconds": 14.6
+    },
+    {
+      "mode": "multimodal",
+      "qid": "B05",
+      "question": "What was the 2024 inflation rate for beef, in percent?",
+      "gold": 5.4,
+      "gold_pages": [
+        3
+      ],
+      "where": "table",
+      "value": "5.4 percent",
+      "answer": "The 2024 inflation rate for beef was 5.4 percent.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p3 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        3,
+        6
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0010919,
+      "seconds": 12.2
+    },
+    {
+      "mode": "multimodal",
+      "qid": "B06",
+      "question": "What percent of total annual expenditures went to shelter in 2024?",
+      "gold": 20.8,
+      "gold_pages": [
+        4
+      ],
+      "where": "table",
+      "value": "20.8",
+      "answer": "In 2024, shelter accounted for 20.8 percent of total annual expenditures.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p4 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0021063,
+      "seconds": 10.6
+    },
+    {
+      "mode": "multimodal",
+      "qid": "B07",
+      "question": "By how many dollars did housing expenditures change from 2023 to 2024 for the third income quintile?",
+      "gold": 1419,
+      "gold_pages": [
+        5
+      ],
+      "where": "table",
+      "value": "1,419",
+      "answer": "Housing expenditures for the third income quintile increased by 1,419 USD from 2023 to 2024.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p5 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0013020999999999998,
+      "seconds": 12.2
+    },
+    {
+      "mode": "multimodal",
+      "qid": "B08",
+      "question": "By what percent did education spending change from 2023 to 2024 for the second income quintile?",
+      "gold": -21.6,
+      "gold_pages": [
+        6
+      ],
+      "where": "continued table",
+      "value": "-21.6",
+      "answer": "Education spending for the second income quintile changed by -21.6 percent from 2023 to 2024.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p6 figure"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0015685999999999999,
+      "seconds": 9.6
+    },
+    {
+      "mode": "multimodal",
+      "qid": "B09",
+      "question": "By how many dollars did cash contributions change from 2023 to 2024 for the highest income quintile?",
+      "gold": -410,
+      "gold_pages": [
+        6
+      ],
+      "where": "continued table",
+      "value": "-410",
+      "answer": "For the highest income quintile, cash contributions changed by -410 dollars from 2023 to 2024.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p6 figure"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0014905,
+      "seconds": 13.2
+    },
+    {
+      "mode": "multimodal",
+      "qid": "B10",
+      "question": "By what percent did income before taxes grow from 2020 to 2021?",
+      "gold": 3.7,
+      "gold_pages": [
+        1
+      ],
+      "where": "table",
+      "value": "3.7 percent",
+      "answer": "Income before taxes grew by 3.7 percent from 2020 to 2021.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p1 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0014588,
+      "seconds": 15.9
+    },
+    {
+      "mode": "multimodal",
+      "qid": "B11",
+      "question": "By what percent did apparel and services spending change from 2023 to 2024 for the fourth income quintile?",
+      "gold": -18.2,
+      "gold_pages": [
+        5
+      ],
+      "where": "table",
+      "value": "-18.2",
+      "answer": "Apparel and services spending for the fourth income quintile changed by -18.2 percent from 2023 to 2024.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p5 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0012902,
+      "seconds": 9.3
+    },
+    {
+      "mode": "multimodal",
+      "qid": "B12",
+      "question": "What were average annual expenditures on gasoline and other fuels in 2024, in dollars?",
+      "gold": 2645,
+      "gold_pages": [
+        2
+      ],
+      "where": "table, empty cells",
+      "value": "2,645",
+      "answer": "The average annual expenditures on gasoline and other fuels in 2024 were $2,645.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p2 table"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0020379,
+      "seconds": 5.5
+    },
+    {
+      "mode": "multimodal",
+      "qid": "B13",
+      "question": "What was average vehicle insurance spending in 2024, in dollars?",
+      "gold": 1993,
+      "gold_pages": [
+        7
+      ],
+      "where": "notes text",
+      "value": "$1,993",
+      "answer": "Average vehicle insurance spending in 2024 was $1,993.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p7 figure",
+        "p3 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0018391,
+      "seconds": 22.6
+    },
+    {
+      "mode": "text_only",
+      "qid": "B01",
+      "question": "What were average annual expenditures on dairy products in 2024, in dollars?",
+      "gold": 631,
+      "gold_pages": [
+        2
+      ],
+      "where": "table",
+      "value": "631",
+      "answer": "In 2024, average annual expenditures on dairy products were 631 dollars.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p2 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0008629,
+      "seconds": 9.5
+    },
+    {
+      "mode": "text_only",
+      "qid": "B02",
+      "question": "By what percent did spending on public and other transportation change from 2022 to 2023?",
+      "gold": 29.7,
+      "gold_pages": [
+        2
+      ],
+      "where": "table",
+      "value": "",
+      "answer": "The provided sources do not contain information about the percent change in spending on public and other transportation from 2022 to 2023.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p3 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.000713,
+      "seconds": 18.4
+    },
+    {
+      "mode": "text_only",
+      "qid": "B03",
+      "question": "How many consumer units were there in 2023, in thousands?",
+      "gold": 134556,
+      "gold_pages": [
+        1
+      ],
+      "where": "table, shared cell",
+      "value": "134,556",
+      "answer": "There were 134,556 thousand consumer units in 2023.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p1 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        2,
+        6,
+        8
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0007385,
+      "seconds": 9.6
+    },
+    {
+      "mode": "text_only",
+      "qid": "B04",
+      "question": "What were average annual expenditures of all consumer units in 2022, in dollars?",
+      "gold": 72973,
+      "gold_pages": [
+        2
+      ],
+      "where": "table, shared cell",
+      "value": "78,535 USD",
+      "answer": "The average annual expenditures of all consumer units in 2022 were $78,535 in 2023 levels, but checking Table 2 across multiple reports or earlier data isn't directly shown in full, although text mentions 2023 levels were $78,535 and 2024 rose $1,377 to $78,535. Wait, looking at the exact table values in the source text, let's verify if 2022 is explicitly stated. The sources do not contain the explicit 2022 total expenditure value.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p1 text"
+      ],
+      "source_ok": false,
+      "retrieved_pages": [
+        1,
+        4,
+        6
+      ],
+      "retrieved_ok": false,
+      "cost_usd": 0.001046,
+      "seconds": 12.1
+    },
+    {
+      "mode": "text_only",
+      "qid": "B05",
+      "question": "What was the 2024 inflation rate for beef, in percent?",
+      "gold": 5.4,
+      "gold_pages": [
+        3
+      ],
+      "where": "table",
+      "value": "5.4",
+      "answer": "The inflation rate for beef in 2024 was 5.4 percent.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p3 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        3,
+        7
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0007676,
+      "seconds": 17.0
+    },
+    {
+      "mode": "text_only",
+      "qid": "B06",
+      "question": "What percent of total annual expenditures went to shelter in 2024?",
+      "gold": 20.8,
+      "gold_pages": [
+        4
+      ],
+      "where": "table",
+      "value": "",
+      "answer": "The sources do not provide the specific percentage of total annual expenditures that went to shelter in 2024.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0007017,
+      "seconds": 11.5
+    },
+    {
+      "mode": "text_only",
+      "qid": "B07",
+      "question": "By how many dollars did housing expenditures change from 2023 to 2024 for the third income quintile?",
+      "gold": 1419,
+      "gold_pages": [
+        5
+      ],
+      "where": "table",
+      "value": "null",
+      "answer": "The sources do not provide the dollar change in housing expenditures for the third income quintile from 2023 to 2024.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [
+        "p5 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0007227,
+      "seconds": 10.7
+    },
+    {
+      "mode": "text_only",
+      "qid": "B08",
+      "question": "By what percent did education spending change from 2023 to 2024 for the second income quintile?",
+      "gold": -21.6,
+      "gold_pages": [
+        6
+      ],
+      "where": "continued table",
+      "value": "",
+      "answer": "I am sorry, but the provided sources do not contain information on the percentage change in education spending for the second income quintile from 2023 to 2024.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        1,
+        5,
+        6
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.000741,
+      "seconds": 12.3
+    },
+    {
+      "mode": "text_only",
+      "qid": "B09",
+      "question": "By how many dollars did cash contributions change from 2023 to 2024 for the highest income quintile?",
+      "gold": -410,
+      "gold_pages": [
+        6
+      ],
+      "where": "continued table",
+      "value": "-410 dollars",
+      "answer": "Cash contributions for the highest income quintile changed by -410 dollars from 2023 to 2024.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p6 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        5,
+        6,
+        7
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0008071,
+      "seconds": 7.1
+    },
+    {
+      "mode": "text_only",
+      "qid": "B10",
+      "question": "By what percent did income before taxes grow from 2020 to 2021?",
+      "gold": 3.7,
+      "gold_pages": [
+        1
+      ],
+      "where": "table",
+      "value": "3.7",
+      "answer": "Income before taxes grew by 3.7 percent from 2020 to 2021.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p1 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0008853999999999999,
+      "seconds": 2.1
+    },
+    {
+      "mode": "text_only",
+      "qid": "B11",
+      "question": "By what percent did apparel and services spending change from 2023 to 2024 for the fourth income quintile?",
+      "gold": -18.2,
+      "gold_pages": [
+        5
+      ],
+      "where": "table",
+      "value": "",
+      "answer": "I am sorry, but the sources do not provide the percentage change in apparel and services spending specifically for the fourth income quintile.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        4,
+        5,
+        6
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0006756,
+      "seconds": 9.1
+    },
+    {
+      "mode": "text_only",
+      "qid": "B12",
+      "question": "What were average annual expenditures on gasoline and other fuels in 2024, in dollars?",
+      "gold": 2645,
+      "gold_pages": [
+        2
+      ],
+      "where": "table, empty cells",
+      "value": "",
+      "answer": "I am sorry, but the provided sources do not contain the average annual expenditures on gasoline and other fuels in 2024.",
+      "insufficient": true,
+      "correct": false,
+      "cited": [],
+      "source_ok": false,
+      "retrieved_pages": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0008515,
+      "seconds": 5.2
+    },
+    {
+      "mode": "text_only",
+      "qid": "B13",
+      "question": "What was average vehicle insurance spending in 2024, in dollars?",
+      "gold": 1993,
+      "gold_pages": [
+        7
+      ],
+      "where": "notes text",
+      "value": "$1,993",
+      "answer": "The average vehicle insurance spending in 2024 was $1,993.",
+      "insufficient": false,
+      "correct": true,
+      "cited": [
+        "p7 text"
+      ],
+      "source_ok": true,
+      "retrieved_pages": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "retrieved_ok": true,
+      "cost_usd": 0.0006961999999999999,
+      "seconds": 3.5
+    }
+  ]
+}
