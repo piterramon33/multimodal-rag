@@ -369,25 +369,36 @@ one only in the notes. A source counts only if the cited page states the fact.
 | Cited page states the fact | **12/13** | 7/13 |
 | A retrieved page states the fact | 12/13 | 11/13 |
 
-Ingest took 332 s for 8 pages and 4 model calls (about 0.003 USD at list price; free tier
-here). The text-only baseline usually retrieved the right page but could not read the value
-out of the flattened table, so it answered "not in the sources" rather than guessing.
+Ingest made 4 model calls (about 0.003 USD at list price; free tier here) and took 332 s of
+wall time on this overloaded machine, model calls included. In most of its misses the
+text-only baseline had retrieved the right page but could not read the value out of the
+flattened table, and answered "not in the sources"; for B04 it gave the 2024 figure instead.
 
-What the run also showed, none of it fixed yet:
+What the run also showed, none of it fixed yet (diagnosed afterwards with PyMuPDF, no model
+calls):
 
-- **Page frames taken for figures.** The printed page has a border drawn as vector paths.
-  On pages 6 to 8 that border (about 89% of the page, just under the 90% "page background"
-  cut-off) became one whole-page figure, so the continuation of Table 5 and the notes were
-  never indexed as a table or text. B08, B09 and B13 were still answered correctly, because
-  the vision model read the page image, but that is luck, not the intended path.
-- **Vector charts missed.** The three charts were not detected as figures. On pages 3 and 5
-  their paths were most likely clustered together with the page border and then dropped as
-  background. Only the cover photo was described.
-- **Continued table without its caption.** The part of Table 2 on page 2 is stored as
-  "Table." with no title. B04 (total spending in 2022, printed only there) missed because
-  page 2 was never retrieved; the model answered with the 2024 figure from page 1 instead.
+- **A table lost on page 6.** The printed page has a border drawn as vector paths, covering
+  89% of the page. On page 6, `find_tables` takes that whole border as a single one-cell
+  table holding Table 5's continuation, the text and Chart 3. It is discarded for having fewer
+  than two rows, and with no table left, the border's drawing cluster becomes one whole-page
+  figure. The continuation of Table 5 was never indexed as a table. B08 and B09 were still
+  answered correctly, from the vision model's description of that page image, which is not
+  the intended path.
+- **Notes pages stored as images.** Pages 7 and 8 have no table, and their border became a
+  whole-page figure in the same way; B13 (answered only in the notes) came through it.
+- **Vector charts missed.** On pages 3 and 5 each chart's paths are clustered together with
+  the page border, and that cluster is dropped as "the grid of a ruled table" because the
+  page's ruled table lies inside it. Only the cover photo was described.
+- **B04 missed on retrieval.** Total spending in 2022 is printed only in the part of Table 2
+  on page 2, and page 2 was not among the six retrieved parts; the model gave the 2024 figure
+  from page 1. That part is stored without its caption ("Table."), but B01, B02 and B12
+  retrieved the same part, so the missing caption is a suspect, not a verified cause.
 - The cells holding two numbers ("66,928 72,973") were split correctly, and the empty cells
   keep their "[2]" marker, which in this report means "no data reported".
+
+So 3 of the 12 multimodal hits (B08, B09, B13) came through a whole-page image, not through
+the table and text path. These 13 questions have now been seen; a before/after test of any
+fix needs new questions written first.
 
 Report: `eval_results/second-doc/report.md`.
 
@@ -470,9 +481,10 @@ tests/                 80 tests, all offline
 - Testing covers the synthetic corpus, written alongside the parser, a real 58-page Census
   report and an 8-page BLS report. The 294/294 table fidelity is measured on the synthetic
   tables only. Merged body cells are untested.
-- Vector page borders can be taken for a whole-page figure, and vector charts clustered with
-  such a border are missed (BLS report, pages 3 to 8). A table part that continues on the
-  next page does not inherit its caption.
+- A page border drawn as vector paths breaks parsing (BLS report): `find_tables` can take the
+  border as a one-cell table and drop the real table inside it, the border can become a
+  whole-page figure, and vector charts clustered with it are dropped. A table part that
+  continues on the next page does not inherit its caption.
 - Retrieval is still the weak point on the real report. Several misses are table parts
   that were not retrieved, and near-identical continued tables (Table A-2 over 14 pages) are
   confused with each other. Near-tied scores make the top six sensitive to index changes.
